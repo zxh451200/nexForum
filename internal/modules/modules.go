@@ -22,6 +22,7 @@ import (
 	_ "nexforum--git/internal/modules/notification"
 	_ "nexforum--git/internal/modules/org"
 	_ "nexforum--git/internal/modules/poll"
+	_ "nexforum--git/internal/modules/pluginmarket"
 	_ "nexforum--git/internal/modules/preference"
 	_ "nexforum--git/internal/modules/publicportal"
 	_ "nexforum--git/internal/modules/reaction"

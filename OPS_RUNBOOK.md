@@ -296,3 +296,41 @@ HTTPS_PROXY='https://<pac 代理>' NO_PROXY='127.0.0.1,localhost,::1' ./bin/nexf
 ```
 
 5. 未提供凭据时 `google` 不会出现在 `/api/v1/auth/providers`，不影响其他登录方式。
+
+
+## 15. 插件市场（目录配置与信任边界）
+
+```
+NEXFORUM_PLUGIN_MARKET_URL=https://market.example.com/catalog.json   # 必须是 HTTPS
+NEXFORUM_PLUGIN_MARKET_INSECURE=1   # 仅本地联调：允许 http / 私网地址
+NEXFORUM_PLUGIN_ROOT=.               # 可选：项目根（读取 plugins/*/plugin.yaml 判断已安装）
+NEXFORUM_PLUGIN_INBOX=data/plugin-inbox  # 可选：下载落盘目录
+```
+
+目录 JSON（`version` 固定 1，`downloadUrl` 只给服务端用）：
+
+```json
+{
+  "version": 1,
+  "plugins": [
+    {
+      "id": "hello-market",
+      "name": "Hello Market",
+      "summary": "示例插件",
+      "author": "NexForum",
+      "license": "MIT",
+      "versions": [
+        {"version": "1.1.0", "downloadUrl": "https://cdn.example.com/hello-1.1.0.zip",
+         "sha256": "<64 hex>", "size": 12345, "requiresNexadmin": ">=1.0.0", "changelog": "..."}
+      ]
+    }
+  ]
+}
+```
+
+流程与边界：
+1. 超管打开 `/plugin-market` → 下载并校验 → 包落在 `data/plugin-inbox/<id>-<version>.zip`。
+2. 在项目根执行 `go run ./cmd/nexadmin plugin install data/plugin-inbox/<file>`，然后重新编译并重启。
+3. 服务端**不解压、不执行**下载的包；不存在“下载即生效”。插件与主程序同进程，只安装可信来源。
+4. 目录被篡改的风险由 HTTPS + 目录内固定 sha256 承担；默认拒绝 http、回环与私网下载地址（SSRF 防护）。本地联调才开 `NEXFORUM_PLUGIN_MARKET_INSECURE=1`。
+5. 主题资源当前同样编译进二进制，未提供运行时安装；如需主题市场要先设计资源加载路径。
