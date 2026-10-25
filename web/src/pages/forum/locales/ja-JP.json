@@ -183,6 +183,27 @@
         "hidden": "非表示",
         "deleted": "削除済み"
       }
+    },
+    "translate": {
+      "action": "AI 翻訳",
+      "title": "AI 翻訳",
+      "desc": "このトピックを別の言語に翻訳します。訳文はトピックの翻訳一覧に保存されます。",
+      "target": "翻訳先の言語",
+      "submit": "翻訳する",
+      "submitting": "翻訳中…",
+      "success": "翻訳が完了しました",
+      "failed": "翻訳に失敗しました。後でもう一度お試しください",
+      "show": "訳文を表示",
+      "original": "原文を表示",
+      "badge": "訳文・{{lang}}",
+      "provider": "{{provider}} による生成",
+      "lang": {
+        "zh-CN": "簡体字中国語",
+        "en-US": "英語",
+        "ja-JP": "日本語",
+        "ar-SA": "アラビア語"
+      },
+      "providerAi": "AI"
     }
   }
 }

@@ -23,6 +23,20 @@
     "disabled": "动态验证码已关闭",
     "codeInvalid": "验证码不正确",
     "setupFailed": "生成密钥失败",
-    "loadFailed": "安全设置加载失败"
+    "loadFailed": "安全设置加载失败",
+    "recoveryTitle": "恢复码",
+    "recoveryHint": "手机丢失或认证器不可用时，可用一次性恢复码登录。每个恢复码只能使用一次。",
+    "recoveryRemaining": "剩余 {{count}} 个",
+    "recoveryNone": "尚未生成",
+    "recoveryGenerate": "生成恢复码",
+    "recoveryRegenerate": "重新生成恢复码",
+    "recoveryGenerateHint": "输入当前 6 位动态验证码后生成；重新生成会让旧恢复码立即失效。",
+    "recoveryCodesTitle": "请立即保存这些恢复码",
+    "recoveryCodesOnce": "这组恢复码只显示一次，关闭后无法再次查看。",
+    "recoveryCopy": "复制全部",
+    "recoveryDownload": "下载 TXT",
+    "recoveryGenerated": "已生成 {{count}} 个恢复码",
+    "recoveryCopied": "已复制到剪贴板",
+    "recoveryFailed": "生成恢复码失败，请稍后重试"
   }
 }

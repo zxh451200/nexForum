@@ -40,7 +40,13 @@ func (s *Service) Status(ctx context.Context, uid idgen.ID) (map[string]any, err
 	if err != nil {
 		return nil, err
 	}
-	return map[string]any{"totpEnabled": totp, "emailVerified": verified, "emailRequired": requireEmailVerify()}, nil
+	var recovery int64
+	if totp {
+		if recovery, err = s.RecoveryRemaining(ctx, uid); err != nil {
+			return nil, err
+		}
+	}
+	return map[string]any{"totpEnabled": totp, "emailVerified": verified, "emailRequired": requireEmailVerify(), "recoveryRemaining": recovery}, nil
 }
 
 func (s *Service) Setup(ctx context.Context, uid idgen.ID, username string) (map[string]any, error) {
@@ -85,10 +91,75 @@ func (s *Service) Disable(ctx context.Context, uid idgen.ID, code string) error 
 		return response.NotFound("error.not_found")
 	}
 	if row.Enabled && !verifyTOTP(row.Secret, code, time.Now().UTC()) {
-		return response.BadRequest("error.bad_request").WithMsg("验证码不正确")
+		ok, err := s.consumeRecoveryCode(ctx, uid, code)
+		if err != nil {
+			return err
+		}
+		if !ok {
+			return response.BadRequest("error.bad_request").WithMsg("验证码不正确")
+		}
 	}
-	return s.db.WithContext(ctx).Model(&TwoFA{}).Where("user_id = ?", int64(uid)).
-		Updates(map[string]any{"enabled": false, "secret": ""}).Error
+	return s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Model(&TwoFA{}).Where("user_id = ?", int64(uid)).
+			Updates(map[string]any{"enabled": false, "secret": ""}).Error; err != nil {
+			return err
+		}
+		return tx.Where("user_id = ?", int64(uid)).Delete(&RecoveryCode{}).Error
+	})
+}
+
+// RecoveryRemaining 返回该用户尚未使用的恢复码数量。
+func (s *Service) RecoveryRemaining(ctx context.Context, uid idgen.ID) (int64, error) {
+	var n int64
+	err := s.db.WithContext(ctx).Model(&RecoveryCode{}).
+		Where("user_id = ? AND used_at IS NULL", int64(uid)).Count(&n).Error
+	return n, err
+}
+
+// GenerateRecoveryCodes 校验当前动态验证码后整组替换恢复码；明文只返回这一次。
+func (s *Service) GenerateRecoveryCodes(ctx context.Context, uid idgen.ID, code string) ([]string, error) {
+	var row TwoFA
+	if err := s.db.WithContext(ctx).Where("user_id = ?", int64(uid)).Take(&row).Error; err != nil || !row.Enabled {
+		return nil, response.BadRequest("error.bad_request").WithMsg("请先启用动态验证码")
+	}
+	if !verifyTOTP(row.Secret, code, time.Now().UTC()) {
+		return nil, response.BadRequest("error.bad_request").WithMsg("验证码不正确")
+	}
+	codes := make([]string, 0, recoveryCodeQty)
+	rows := make([]RecoveryCode, 0, recoveryCodeQty)
+	for i := 0; i < recoveryCodeQty; i++ {
+		c, err := newRecoveryCode()
+		if err != nil {
+			return nil, err
+		}
+		codes = append(codes, c)
+		rows = append(rows, RecoveryCode{UserID: uid, CodeHash: tokenHash(normalizeRecoveryCode(c))})
+	}
+	err := s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Where("user_id = ?", int64(uid)).Delete(&RecoveryCode{}).Error; err != nil {
+			return err
+		}
+		return tx.Create(&rows).Error
+	})
+	if err != nil {
+		return nil, err
+	}
+	return codes, nil
+}
+
+// consumeRecoveryCode 原子消费一次性恢复码：只有当 used_at 仍为空时更新成功。
+func (s *Service) consumeRecoveryCode(ctx context.Context, uid idgen.ID, code string) (bool, error) {
+	normalized := normalizeRecoveryCode(code)
+	if len(normalized) != recoveryCodeLen {
+		return false, nil
+	}
+	res := s.db.WithContext(ctx).Model(&RecoveryCode{}).
+		Where("user_id = ? AND code_hash = ? AND used_at IS NULL", int64(uid), tokenHash(normalized)).
+		Update("used_at", time.Now().UTC())
+	if res.Error != nil {
+		return false, res.Error
+	}
+	return res.RowsAffected == 1, nil
 }
 
 // Guard 是登录守卫：先校验 TOTP（如启用），再按需校验邮箱验证。
@@ -96,9 +167,15 @@ func (s *Service) Guard(ctx context.Context, u *auth.User, otp string) error {
 	var row TwoFA
 	if err := s.db.WithContext(ctx).Where("user_id = ?", int64(u.ID)).Take(&row).Error; err == nil && row.Enabled {
 		if !verifyTOTP(row.Secret, otp, time.Now().UTC()) {
-			e := response.Unauthorized("auth.totp_required").WithMsg("请输入动态验证码")
-			e.Reason = "TOTP_REQUIRED"
-			return e
+			used, cerr := s.consumeRecoveryCode(ctx, u.ID, otp)
+			if cerr != nil {
+				return cerr
+			}
+			if !used {
+				e := response.Unauthorized("auth.totp_required").WithMsg("请输入动态验证码或恢复码")
+				e.Reason = "TOTP_REQUIRED"
+				return e
+			}
 		}
 	} else if err != nil && err != gorm.ErrRecordNotFound {
 		return err

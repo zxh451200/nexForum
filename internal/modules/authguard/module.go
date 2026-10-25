@@ -56,6 +56,8 @@ func (module) Register(r *gin.RouterGroup, d *core.Deps) {
 	r.POST("/security/2fa/setup", h.Setup)
 	r.POST("/security/2fa/enable", h.Enable)
 	r.POST("/security/2fa/disable", h.Disable)
+	r.GET("/security/2fa/recovery", h.RecoveryStatus)
+	r.POST("/security/2fa/recovery", h.GenerateRecovery)
 	r.POST("/security/email/resend", h.Resend)
 	d.Public.GET("/public/email/verify", h.VerifyEmail)
 }

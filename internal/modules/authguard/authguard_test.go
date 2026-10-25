@@ -46,3 +46,51 @@ func TestPublicVerifyPath(t *testing.T) {
 		t.Fatal("sanity")
 	}
 }
+
+func TestRecoveryCodeFormatAndNormalize(t *testing.T) {
+	seen := map[string]struct{}{}
+	for i := 0; i < 200; i++ {
+		c, err := newRecoveryCode()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(c) != recoveryCodeLen+1 || c[recoveryCodeLen/2] != '-' {
+			t.Fatalf("format = %q", c)
+		}
+		for j, r := range c {
+			if j == recoveryCodeLen/2 {
+				continue
+			}
+			if !strings.ContainsRune(recoveryAlphabet, r) {
+				t.Fatalf("unexpected char %q in %q", r, c)
+			}
+		}
+		if _, dup := seen[c]; dup {
+			t.Fatalf("duplicate code %q", c)
+		}
+		seen[c] = struct{}{}
+
+		flat := strings.ReplaceAll(c, "-", "")
+		if got := normalizeRecoveryCode(strings.ToLower(c)); got != flat {
+			t.Fatalf("normalize lower(%q) = %q, want %q", c, got, flat)
+		}
+		spaced := flat[:5] + " " + flat[5:]
+		if got := normalizeRecoveryCode(" " + spaced + "\n"); got != flat {
+			t.Fatalf("normalize spaced(%q) = %q, want %q", spaced, got, flat)
+		}
+	}
+}
+
+func TestRecoveryCodeHashIsStableAndDistinct(t *testing.T) {
+	a, _ := newRecoveryCode()
+	b, _ := newRecoveryCode()
+	if tokenHash(normalizeRecoveryCode(strings.ToLower(a))) != tokenHash(normalizeRecoveryCode(a)) {
+		t.Error("case-insensitive normalization must hash identically")
+	}
+	if tokenHash(normalizeRecoveryCode(a)) == tokenHash(normalizeRecoveryCode(b)) {
+		t.Error("distinct codes must not collide")
+	}
+	if normalizeRecoveryCode("short") == "short" {
+		t.Error("normalize should keep short input for length check")
+	}
+}

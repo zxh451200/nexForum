@@ -252,5 +252,9 @@ config/config.yaml
 # SSO 签名私钥（运行时生成，绝不入库）
 data/sso-keys/
 
-# 本地运行数据（密钥、上传、备份、E2E 产物、本地 OAuth 测试凭据、dex.exe）
-data/
+# 本地运行数据（密钥、上传、备份、本地 OAuth 测试凭据、dex.exe）
+data/*
+# E2E 脚本是源码，保留；截图/日志不入库
+!data/e2e/
+data/e2e/screenshots/
+data/e2e/*.png

@@ -258,6 +258,7 @@ HTTPS_PROXY='https://<pac 给出的 host:port>' NO_PROXY='127.0.0.1,localhost,::
 
 - 代理证书需被系统信任（Go 在 Windows 上用系统根证书）。
 - 只需为 GitHub/Google 这类境外域名配代理；本地回调仍是 localhost 直连，用 `NO_PROXY` 排除。
+- **国内 AI 域名必须排除代理**：如 `NO_PROXY=...,.bigmodel.cn`。否则智谱等 OpenAI 兼容端点会被代理拦截（实测直连 200、走代理 000），表现为 `/assistant/*` 一律 502。
 
 ### Google OAuth 接入步骤（客户端待创建）
 

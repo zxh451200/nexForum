@@ -5,11 +5,17 @@ export interface SecurityStatus {
   totpEnabled: boolean
   emailVerified: boolean
   emailRequired: boolean
+  recoveryRemaining: number
 }
 
 export interface SetupResult {
   secret: string
   otpauthUrl: string
+}
+
+export interface RecoveryCodes {
+  codes: string[]
+  remaining: number
 }
 
 const KEY = ['security'] as const
@@ -38,6 +44,14 @@ export function useDisable2FA() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (code: string) => api.post('/security/2fa/disable', { code }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
+  })
+}
+
+export function useGenerateRecovery() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (code: string) => api.post<RecoveryCodes>('/security/2fa/recovery', { code }),
     onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
   })
 }

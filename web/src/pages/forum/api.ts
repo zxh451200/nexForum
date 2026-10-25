@@ -501,3 +501,22 @@ export function useCreatePoll() {
       qc.invalidateQueries({ queryKey: forumKeys.poll(topicId) }),
   })
 }
+
+export interface TopicTranslationResult {
+  lang: string
+  title: string
+  content: string
+  provider: string
+  status: string
+}
+
+export function useTranslateTopic() {
+  return useMutation({
+    mutationFn: ({ topicId, targetLang }: { topicId: string; targetLang: string }) =>
+      api.post<TopicTranslationResult>(
+        '/assistant/translate-topic',
+        { topicId, targetLang },
+        { silent: true },
+      ),
+  })
+}

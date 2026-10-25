@@ -8,6 +8,7 @@ import {
   CircleAlert,
   FileQuestionMark,
   History,
+  Languages,
   Lock,
   MessageSquare,
   Paperclip,
@@ -43,6 +44,7 @@ import {
   useTopic,
   useTopicAttachments,
   useTopicRevisions,
+  type TopicTranslationResult,
 } from './api'
 import { findCategoryName, formatDateTime, formatFileSize } from './format'
 import { useBlockStatus, useSetBlock } from '../blocks/api'
@@ -51,6 +53,7 @@ import { PollCard } from './PollCard'
 import { PollCreateDialog } from './PollCreateDialog'
 import { ReplySection } from './ReplySection'
 import { RevisionHistoryDialog } from './RevisionHistoryDialog'
+import { TopicTranslateDialog } from './TopicTranslateDialog'
 
 function DetailSkeleton() {
   const { t } = useTranslation()
@@ -100,11 +103,17 @@ export default function TopicDetailPage() {
   const [following, setFollowing] = useState(false)
   const [pollOpen, setPollOpen] = useState(false)
   const [revisionOpen, setRevisionOpen] = useState(false)
+  const [translateOpen, setTranslateOpen] = useState(false)
+  const [translation, setTranslation] = useState<TopicTranslationResult | null>(null)
+  const [showTranslation, setShowTranslation] = useState(false)
 
   useEffect(() => {
     setFollowing(false)
     setPollOpen(false)
     setRevisionOpen(false)
+    setTranslateOpen(false)
+    setTranslation(null)
+    setShowTranslation(false)
   }, [topic?.id])
 
   useEffect(() => {
@@ -203,6 +212,10 @@ export default function TopicDetailPage() {
     !pollQuery.isError &&
     !pollQuery.data &&
     (!me?.id || me.id === topic.authorId)
+  const canTranslate = !!me?.id && (isSelf || isSuper) && !!topic.content
+  const translated = showTranslation && !!translation
+  const displayedTitle = translated && translation ? translation.title : topic.title
+  const displayedContent = translated && translation ? translation.content : topic.content
 
   const toggleLike = async () => {
     try {
@@ -287,9 +300,15 @@ export default function TopicDetailPage() {
               </Badge>
             ) : null}
             {categoryName ? <Badge variant="secondary">{categoryName}</Badge> : null}
+            {translated && translation ? (
+              <Badge variant="info" className="gap-1">
+                <Languages className="size-3" aria-hidden="true" />
+                {t('forum.translate.badge', { lang: translation.lang })}
+              </Badge>
+            ) : null}
           </div>
           <h1 className="break-words text-xl font-semibold leading-snug text-foreground" dir="auto">
-            {topic.title}
+            {displayedTitle}
           </h1>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
             {topic.authorId ? (
@@ -325,9 +344,9 @@ export default function TopicDetailPage() {
           </div>
         </CardHeader>
         <CardContent>
-          {topic.content ? (
+          {displayedContent ? (
             <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground" dir="auto">
-              {topic.content}
+              {displayedContent}
             </p>
           ) : (
             <p className="text-sm text-muted-foreground">{t('forum.topic.noContent')}</p>
@@ -448,6 +467,31 @@ export default function TopicDetailPage() {
             {t('forum.revision.show')}
           </Button>
         ) : null}
+
+        {translation ? (
+          <Button
+            type="button"
+            variant={showTranslation ? 'secondary' : 'outline'}
+            className="min-h-11"
+            aria-pressed={showTranslation}
+            onClick={() => setShowTranslation((value) => !value)}
+          >
+            <Languages aria-hidden="true" />
+            {showTranslation ? t('forum.translate.original') : t('forum.translate.show')}
+          </Button>
+        ) : null}
+
+        {canTranslate ? (
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-11"
+            onClick={() => setTranslateOpen(true)}
+          >
+            <Languages aria-hidden="true" />
+            {t('forum.translate.action')}
+          </Button>
+        ) : null}
       </div>
 
       {pollQuery.data ? <PollCard key={pollQuery.data.id} topicId={topic.id} poll={pollQuery.data} /> : null}
@@ -463,6 +507,18 @@ export default function TopicDetailPage() {
 
       {canCreatePoll ? (
         <PollCreateDialog open={pollOpen} onOpenChange={setPollOpen} topicId={topic.id} />
+      ) : null}
+
+      {canTranslate ? (
+        <TopicTranslateDialog
+          open={translateOpen}
+          onOpenChange={setTranslateOpen}
+          topic={{ id: topic.id, contentLang: topic.contentLang }}
+          onTranslated={(result) => {
+            setTranslation(result)
+            setShowTranslation(true)
+          }}
+        />
       ) : null}
 
       <RevisionHistoryDialog

@@ -23,6 +23,20 @@
     "disabled": "2段階認証を無効にしました",
     "codeInvalid": "コードが正しくありません",
     "setupFailed": "シークレットの生成に失敗しました",
-    "loadFailed": "セキュリティ設定の読み込みに失敗しました"
+    "loadFailed": "セキュリティ設定の読み込みに失敗しました",
+    "recoveryTitle": "リカバリーコード",
+    "recoveryHint": "電話や認証アプリを失った場合、1回限りのリカバリーコードでログインできます。各コードは1回のみ有効です。",
+    "recoveryRemaining": "残り {{count}} 個",
+    "recoveryNone": "未生成",
+    "recoveryGenerate": "リカバリーコードを生成",
+    "recoveryRegenerate": "リカバリーコードを再生成",
+    "recoveryGenerateHint": "現在の6桁コードを入力して生成します。再生成すると以前のコードはすべて無効になります。",
+    "recoveryCodesTitle": "これらのコードを今すぐ保存してください",
+    "recoveryCodesOnce": "このコードは一度しか表示されません。閉じると再表示できません。",
+    "recoveryCopy": "すべてコピー",
+    "recoveryDownload": "TXTをダウンロード",
+    "recoveryGenerated": "リカバリーコードを {{count}} 個生成しました",
+    "recoveryCopied": "クリップボードにコピーしました",
+    "recoveryFailed": "リカバリーコードの生成に失敗しました。後でもう一度お試しください"
   }
 }

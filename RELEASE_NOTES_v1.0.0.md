@@ -9,8 +9,8 @@
 
 | 平台 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|
-| Windows amd64 | `bin/nexforum-server` | 33 MB | `3fbcecae2b91825088bd8fcaffcb48ca1d6f4fb797bb8c482b30373efc79b941` |
-| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `e058ee22fd5d89e13a7d367fb8990223ae50f03294e838ae0d16b11e8d133466` |
+| Windows amd64 | `bin/nexforum-server` | 33 MB | `e40be320be408f87e45b74e523d5b1777fc752ee187c87181cad5b0e8d79123d` |
+| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `db007ad847239acc623c28e042408b3338b4467c73713e18b6083efbb0845078` |
 
 产物已嵌入前端 `web/dist`（`-tags embedweb`）并强制 `VITE_MOCK=false`，单进程即可提供 SPA + API。
 构建脚本：`VERSION=1.0.0 ./build-release.sh`。
@@ -98,6 +98,8 @@
 - 新增能力：最佳答案 UI、公开用户主页、警告/禁言/封禁、分类权限矩阵、Slug/分类落地页；真实 PG 冒烟通过
 - 语义检索：配置本地假 embeddings 上游，Go/Rust 查询各自命中且 score=1.0
 - 2FA/邮箱：启用后无 OTP 登录返回 TOTP_REQUIRED，正确 OTP 登录成功；关闭后恢复；邮箱验证状态/重发/无效 token 失败页通过
+- AI 翻译：主题详情新增「AI 翻译」入口（作者/超管），可选 4 种目标语言，译文即时展示并可一键切回原文，同时写入译文列表；真实 GLM 验证 6/6
+- 2FA 恢复码：启用后可生成 10 个一次性恢复码（XXXXX-XXXXX，只显示一次），支持复制/下载；登录与关闭 2FA 均可使用恢复码，用后即失效；关闭 2FA 会清空全部恢复码。API 全流程 + 页面 `verify_recovery_ui.py` 9/9 通过
 - 真实 SMTP：QQ 邮箱 465 隐式 TLS，`smtpcheck` 返回 SEND_OK；后端验证邮件/订阅回复/摘要邮件实际发出且无失败日志
 - 真实 LLM：GLM 4.7 Flash 对话 PONG、摘要 200、RAG 回答 `Nebula [1]`（1 条引用）；主模型 1305 繁忙时自动回退 `glm-4-flash`；embedding 账号余额不足，语义检索 503 降级
 - 第三方 OIDC：本地 Dex issuer/client 完成授权码+PKCE，Dex 登录后进入 `/dashboard`，token 正常签发（`verify_oidc.py` PASS）

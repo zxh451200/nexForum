@@ -27,3 +27,12 @@ type EmailVerification struct {
 }
 
 func (EmailVerification) TableName() string { return "biz_email_verification" }
+
+type RecoveryCode struct {
+	database.TenantModel
+	UserID   idgen.ID   `gorm:"column:user_id;not null"`
+	CodeHash string     `gorm:"column:code_hash;size:64;not null"`
+	UsedAt   *time.Time `gorm:"column:used_at"`
+}
+
+func (RecoveryCode) TableName() string { return "biz_user_2fa_recovery" }

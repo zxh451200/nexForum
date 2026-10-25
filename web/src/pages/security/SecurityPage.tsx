@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { KeyRound, MailCheck, ShieldCheck, ShieldOff } from 'lucide-react'
+import { Copy, Download, KeyRound, LifeBuoy, MailCheck, ShieldCheck, ShieldOff } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { EmptyState } from '@/framework/components/EmptyState'
@@ -14,6 +14,7 @@ import {
   errorMessage,
   useDisable2FA,
   useEnable2FA,
+  useGenerateRecovery,
   useResendEmail,
   useSecurityStatus,
   useSetup2FA,
@@ -25,8 +26,11 @@ export default function SecurityPage() {
   const setup = useSetup2FA()
   const enable = useEnable2FA()
   const disable = useDisable2FA()
+  const recovery = useGenerateRecovery()
   const resend = useResendEmail()
   const [code, setCode] = useState('')
+  const [recoveryCode, setRecoveryCode] = useState('')
+  const [codes, setCodes] = useState<string[] | null>(null)
 
   const onSetup = async () => {
     try {
@@ -50,10 +54,40 @@ export default function SecurityPage() {
       await disable.mutateAsync(code)
       toast.success(t('security.disabled'))
       setCode('')
+      setCodes(null)
       void status.refetch()
     } catch (e) {
       toast.error(errorMessage(e, t('security.codeInvalid')))
     }
+  }
+  const onGenerateRecovery = async () => {
+    try {
+      const res = await recovery.mutateAsync(recoveryCode)
+      setCodes(res.codes)
+      setRecoveryCode('')
+      toast.success(t('security.recoveryGenerated', { count: res.codes.length }))
+      void status.refetch()
+    } catch (e) {
+      toast.error(errorMessage(e, t('security.recoveryFailed')))
+    }
+  }
+  const onCopy = async () => {
+    if (!codes) return
+    try {
+      await navigator.clipboard.writeText(codes.join('\n'))
+      toast.success(t('security.recoveryCopied'))
+    } catch (e) {
+      toast.error(errorMessage(e, t('security.recoveryFailed')))
+    }
+  }
+  const onDownload = () => {
+    if (!codes) return
+    const url = URL.createObjectURL(new Blob([codes.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'nexforum-recovery-codes.txt'
+    a.click()
+    URL.revokeObjectURL(url)
   }
   const onResend = async () => {
     try {
@@ -120,6 +154,66 @@ export default function SecurityPage() {
               ) : null}
             </CardContent>
           </Card>
+
+          {status.data?.totpEnabled ? (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <LifeBuoy className="size-4" aria-hidden="true" />
+                  {t('security.recoveryTitle')}
+                  <Badge variant={status.data.recoveryRemaining > 0 ? 'success' : 'warning'}>
+                    {status.data.recoveryRemaining > 0
+                      ? t('security.recoveryRemaining', { count: status.data.recoveryRemaining })
+                      : t('security.recoveryNone')}
+                  </Badge>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-sm text-muted-foreground">{t('security.recoveryHint')}</p>
+                {codes ? (
+                  <div className="space-y-2 rounded-md border border-border bg-muted/40 p-3">
+                    <p className="text-sm font-medium">{t('security.recoveryCodesTitle')}</p>
+                    <p className="text-xs text-muted-foreground">{t('security.recoveryCodesOnce')}</p>
+                    <ul className="grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-sm">
+                      {codes.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-wrap gap-2">
+                      <Button type="button" variant="outline" className="min-h-11" onClick={() => void onCopy()}>
+                        <Copy aria-hidden="true" />
+                        {t('security.recoveryCopy')}
+                      </Button>
+                      <Button type="button" variant="outline" className="min-h-11" onClick={onDownload}>
+                        <Download aria-hidden="true" />
+                        {t('security.recoveryDownload')}
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <p className="text-xs text-muted-foreground">{t('security.recoveryGenerateHint')}</p>
+                    <Label htmlFor="recovery-totp">{t('security.code')}</Label>
+                    <Input
+                      id="recovery-totp"
+                      value={recoveryCode}
+                      onChange={(e) => setRecoveryCode(e.target.value)}
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                    />
+                    <Button
+                      type="button"
+                      className="min-h-11"
+                      onClick={() => void onGenerateRecovery()}
+                      disabled={recovery.isPending || recoveryCode.trim().length === 0}
+                    >
+                      {status.data.recoveryRemaining > 0 ? t('security.recoveryRegenerate') : t('security.recoveryGenerate')}
+                    </Button>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          ) : null}
 
           <Card>
             <CardHeader>

@@ -23,6 +23,20 @@
     "disabled": "Two-factor disabled",
     "codeInvalid": "Invalid code",
     "setupFailed": "Failed to generate secret",
-    "loadFailed": "Failed to load security settings"
+    "loadFailed": "Failed to load security settings",
+    "recoveryTitle": "Recovery codes",
+    "recoveryHint": "Use a one-time recovery code if you lose your phone or authenticator. Each code works once.",
+    "recoveryRemaining": "{{count}} left",
+    "recoveryNone": "None yet",
+    "recoveryGenerate": "Generate recovery codes",
+    "recoveryRegenerate": "Regenerate recovery codes",
+    "recoveryGenerateHint": "Enter your current 6-digit code to generate. Regenerating invalidates all previous codes.",
+    "recoveryCodesTitle": "Save these codes now",
+    "recoveryCodesOnce": "These codes are shown only once and cannot be viewed again.",
+    "recoveryCopy": "Copy all",
+    "recoveryDownload": "Download TXT",
+    "recoveryGenerated": "Generated {{count}} recovery codes",
+    "recoveryCopied": "Copied to clipboard",
+    "recoveryFailed": "Failed to generate recovery codes, please retry"
   }
 }

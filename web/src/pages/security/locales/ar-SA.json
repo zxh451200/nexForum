@@ -23,6 +23,20 @@
     "disabled": "تم إيقاف التحقق بخطوتين",
     "codeInvalid": "الرمز غير صحيح",
     "setupFailed": "فشل إنشاء المفتاح",
-    "loadFailed": "فشل تحميل إعدادات الأمان"
+    "loadFailed": "فشل تحميل إعدادات الأمان",
+    "recoveryTitle": "رموز الاسترداد",
+    "recoveryHint": "استخدم رمز استرداد لمرة واحدة إذا فقدت هاتفك أو تطبيق المصادقة. كل رمز يعمل مرة واحدة فقط.",
+    "recoveryRemaining": "متبقي {{count}}",
+    "recoveryNone": "لا توجد بعد",
+    "recoveryGenerate": "إنشاء رموز الاسترداد",
+    "recoveryRegenerate": "إعادة إنشاء رموز الاسترداد",
+    "recoveryGenerateHint": "أدخل الرمز الحالي المكون من 6 أرقام للإنشاء. إعادة الإنشاء تلغي جميع الرموز السابقة.",
+    "recoveryCodesTitle": "احفظ هذه الرموز الآن",
+    "recoveryCodesOnce": "تُعرض هذه الرموز مرة واحدة فقط ولا يمكن رؤيتها مجددًا.",
+    "recoveryCopy": "نسخ الكل",
+    "recoveryDownload": "تنزيل TXT",
+    "recoveryGenerated": "تم إنشاء {{count}} رمز استرداد",
+    "recoveryCopied": "تم النسخ إلى الحافظة",
+    "recoveryFailed": "فشل إنشاء رموز الاسترداد، حاول لاحقًا"
   }
 }

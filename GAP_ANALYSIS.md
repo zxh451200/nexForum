@@ -703,3 +703,20 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - 卡点（Google 侧硬限制，无法脚本代劳）：账号未开启两步验证 → Cloud Console 全部路由被重定向到 `/enable-mfa`；同时 myaccount.google.com 返回「我们无法验证您的身份」，需要在手机上确认或回到常用网络。
 - 代码/配置已就绪：`pkg/oauth` 内置 `google`（预设 authorize/token/userinfo/jwks 端点），`auth.providers.google` 已写入 `config/config.yaml`，回调 `http://localhost:28080/login/oauth/google`；未注入凭据时该 provider 自动隐藏。
 - 待办：开启 2SV → 创建 Web 应用客户端（Test users 加登录账号）→ 注入 `GOOGLE_CLIENT_ID/SECRET` → 按 GitHub 同样方式跑真实登录验收。
+
+
+### 2026-10-25 续：2FA 恢复码（已完成 ✅）
+
+- 迁移 049（三引擎）：`biz_user_2fa_recovery`（code_hash/used_at，租户+用户索引、code_hash 唯一）。
+- 生成需当前 TOTP；整组替换 10 个，明文只返回一次；`used_at` 条件更新保证一次性消费（并发下只有一个请求成功）。
+- 登录守卫：TOTP 失败后尝试恢复码；关闭 2FA 也接受恢复码，并在关闭时清空全部恢复码。
+- 验证：API 流程（无 OTP→401、恢复码登录 200、重复使用 401、TOTP 登录 200、剩余 9、恢复码关闭 200、状态复原）；页面 `data/e2e/verify_recovery_ui.py` 9/9（含截图 `data/e2e/screenshots/security_recovery_codes.png`）。
+- 注意：恢复码为账号级凭证，界面默认只显示一次；未做「导出后再次查看」是刻意设计。
+
+
+### 2026-10-25 续：AI 翻译前端入口（已完成 ✅）
+
+- 主题详情页新增「AI 翻译」按钮（仅作者/超管，与后端权限一致），对话框选择目标语言（zh-CN/en-US/ja-JP/ar-SA），默认避开原文语言。
+- 译文即时替换标题与正文并显示「译文 · 语言」徽标，可一键「显示原文」；结果同时由后端写入主题译文表。
+- 真实 GLM 联调：`data/e2e/verify_translate_ui.py` 6/6（含标题切换/还原、无异常 console error、数据清理）。
+- 运维注意：后端为 GitHub 配 `HTTPS_PROXY` 时，必须把国内 AI 域名放进 `NO_PROXY`（如 `.bigmodel.cn`），否则智谱请求也会被代理拦截（实测直连 200、走代理 000）。

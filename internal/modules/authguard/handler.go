@@ -80,6 +80,40 @@ func (h *Handler) codeAction(c *gin.Context, fn func(idgen.ID, string) error) {
 	response.OK(c, gin.H{"ok": true})
 }
 
+// RecoveryStatus 返回剩余未使用的恢复码数量。
+func (h *Handler) RecoveryStatus(c *gin.Context) {
+	cl, ok := claims(c)
+	if !ok {
+		return
+	}
+	n, err := h.svc.RecoveryRemaining(c.Request.Context(), cl.UserID)
+	if err != nil {
+		response.Fail(c, err)
+		return
+	}
+	response.OK(c, gin.H{"remaining": n})
+}
+
+// GenerateRecovery 校验当前动态验证码后整组替换恢复码，明文只返回这一次。
+func (h *Handler) GenerateRecovery(c *gin.Context) {
+	cl, ok := claims(c)
+	if !ok {
+		return
+	}
+	var body struct {
+		Code string `json:"code" binding:"required"`
+	}
+	if !response.BindJSON(c, &body) {
+		return
+	}
+	codes, err := h.svc.GenerateRecoveryCodes(c.Request.Context(), cl.UserID, body.Code)
+	if err != nil {
+		response.Fail(c, err)
+		return
+	}
+	response.OK(c, gin.H{"codes": codes, "remaining": len(codes)})
+}
+
 func (h *Handler) Resend(c *gin.Context) {
 	cl, ok := claims(c)
 	if !ok {
