@@ -776,3 +776,10 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - 审计中间件接入：`authguard` enable/disable、category permissions/delete、report decide/delete、pluginmarket download；setup 与 recovery 因响应含密钥/明文码不接。
 - 验证：`verify_ai_history_audit.py` 8/8（历史、隐私、评价更新、越权 404、审计落库、UI）；回归 pages 37/37、i18n 8/8、admin 28/28、recovery 9/9。
 - 仍不做：sqlc/OTel/outbox（ADR-0012）、`sys_dict` 种子中文、主题市场（需运行时资源加载，未设计）、AI 对话原文留存（隐私取舍）。
+
+
+### 2026-10-26 续：AI 评测集与全新库迁移（已完成 ✅）
+
+- AI 评测：启动时幂等种入 6 条用例（rag 中/英无答案、moderate 正常/广告/提示注入/多语言），真实 GLM 运行 **6/6**；无答案用例不调用模型，成本可控。
+- 全新库：`nexforum_fresh` 空库执行 `migrate` → 70 个迁移、81 张表、rc=0，验证 049（恢复码）/050（用量索引）/051（反馈）等追加迁移自包含；验证后删库。
+- 工具：`data/ops/dbadmin create|drop|count <db>`（仅允许 [a-z0-9_] 库名）。

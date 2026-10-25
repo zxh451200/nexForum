@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
 
 	"nexforum--git/core"
 	"nexforum--git/core/middleware"
@@ -14,6 +15,9 @@ func init() { core.RegisterBuiltin(module{}) }
 type module struct{}
 
 func (module) Name() string { return "aiassist" }
+
+func (module) Seed(db *gorm.DB) error          { return seedEvalCases(db) }
+func (module) SeedOnStartup(db *gorm.DB) error { return seedEvalCases(db) }
 
 // Register 注册论坛 AI 助手路由。状态匿名可读；补全需登录并限流。
 // 不复用 /ai/*（框架已占用），避免路由冲突。

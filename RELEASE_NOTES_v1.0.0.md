@@ -9,8 +9,8 @@
 
 | 平台 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|
-| Windows amd64 | `bin/nexforum-server` | 33 MB | `fbb3f6f29aa55a204732c18600359eadc6df611acf7b42146815bc5d313b825a` |
-| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `3bd06d128de2cf57d796e1b21c20ece742052aa47cc783bb0ce5482234c74cd8` |
+| Windows amd64 | `bin/nexforum-server` | 33 MB | `3812d67184228ba0b6cf3e89dd869e9087f285a5088162830dbe8b4cf263453a` |
+| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `11c7edc59186581c84faefb2ad09febf2b4a2f4e97461845dd9bd855a879df94` |
 
 产物已嵌入前端 `web/dist`（`-tags embedweb`）并强制 `VITE_MOCK=false`，单进程即可提供 SPA + API。
 构建脚本：`VERSION=1.0.0 ./build-release.sh`。
@@ -106,6 +106,8 @@
 - 第三方 OIDC：本地 Dex issuer/client 完成授权码+PKCE，Dex 登录后进入 `/dashboard`，token 正常签发（`verify_oidc.py` PASS）
 - GitHub OAuth：真实 OAuth App（callback `http://localhost:28080/login/oauth/github`）完成「授权 → code 换 token → 邮箱匹配本地账号 → 落 `/dashboard`」，`/auth/me` 返回 `github-e2e`；后端经 `HTTPS_PROXY` 访问 github.com
 - 安全修复：公开搜索的**回复**结果原先只按 status 过滤，私有分类下主题的回复可被匿名搜到；现按「公开分类 + 已发布主题 + 非组织主题」过滤（与主题分支一致）。真实数据验证：私有回复 total=0、公开回复 total=1
+- AI 评测集：启动时幂等种入 6 条用例（中/英无答案、正常、垃圾广告、提示注入、多语言），真实 GLM 运行 **6/6** 通过
+- 全新库迁移：在空库 `nexforum_fresh` 从零执行 **70 个迁移 / 81 张表**，rc=0（验证 049/050/051 等追加迁移自包含）
 - AI 历史与反馈：`GET /assistant/history`（仅元数据，不含提示词/正文）+ `POST /assistant/feedback`（up/down，只能评价本人调用）；助手页回答后可直接评价，历史列表可补评；`verify_ai_history_audit.py` 8/8
 - 操作审计：2FA 开关、分类权限矩阵/删除、举报处置/删除、插件下载接入 `sys_oper_log`（模块/操作人/IP/参数脱敏/结果）；setup 与恢复码接口刻意不接（响应含密钥/明文码）
 - 互动 5 类：👍😮🎉💡❤️，同一用户对同一目标只保留一种（切换自动清除旧类型）；汇总接口返回 kinds/myKinds，旧 `mine/count` 兼容；`verify_reactions_queue_quota.py` 覆盖
