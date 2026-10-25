@@ -10,6 +10,7 @@ import (
 	"nexforum--git/core"
 	"nexforum--git/core/auth"
 	"nexforum--git/core/event"
+	"nexforum--git/core/middleware"
 	"nexforum--git/core/seed"
 	"nexforum--git/core/tenant"
 )
@@ -32,13 +33,16 @@ func (module) Seed(db *gorm.DB) error          { return seedMenus(db) }
 func (module) SeedOnStartup(db *gorm.DB) error { return seedMenus(db) }
 
 func (module) Register(r *gin.RouterGroup, d *core.Deps) {
-	svc := NewService(d.DB, d.Log)
+	svc := NewService(d.DB, d.Log, d.Cache)
 	h := NewHandler(svc)
 
 	auth.SetLoginGuard(func(ctx context.Context, u *auth.User, otp string) error {
 		return svc.Guard(ctx, u, otp)
 	})
 	event.Subscribe(event.SubscriberFunc(func(e event.Event) {
+		if e.Name != event.UserCreated { // 只有新建用户才发验证邮件，更新/停用/删除不能重置验证状态
+			return
+		}
 		data, ok := e.Data.(event.UserData)
 		if !ok || data.ID == 0 {
 			return
@@ -52,12 +56,13 @@ func (module) Register(r *gin.RouterGroup, d *core.Deps) {
 		}()
 	}))
 
+	lim := middleware.RateLimit(d.Cache, d.Log, "authguard", middleware.ByUser(), 10, time.Minute)
 	r.GET("/security/status", h.Status)
-	r.POST("/security/2fa/setup", h.Setup)
-	r.POST("/security/2fa/enable", h.Enable)
-	r.POST("/security/2fa/disable", h.Disable)
+	r.POST("/security/2fa/setup", lim, h.Setup)
+	r.POST("/security/2fa/enable", lim, h.Enable)
+	r.POST("/security/2fa/disable", lim, h.Disable)
 	r.GET("/security/2fa/recovery", h.RecoveryStatus)
-	r.POST("/security/2fa/recovery", h.GenerateRecovery)
-	r.POST("/security/email/resend", h.Resend)
+	r.POST("/security/2fa/recovery", lim, h.GenerateRecovery)
+	r.POST("/security/email/resend", lim, h.Resend)
 	d.Public.GET("/public/email/verify", h.VerifyEmail)
 }

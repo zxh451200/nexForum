@@ -1,11 +1,12 @@
 import type { CategoryNode } from './api'
+import { activeTimeZone } from '@/lib/timezone'
 
 /** 按界面语言格式化绝对时间；无效值返回占位符。 */
 export function formatDateTime(locale: string, value?: string | null): string {
   if (!value) return '—'
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '—'
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(date)
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: activeTimeZone() }).format(date)
 }
 
 /** 从 HTML / 纯文本内容提取可读摘要，用于卡片预览（渲染端仍会转义）。 */

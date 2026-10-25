@@ -37,6 +37,8 @@
     "recoveryDownload": "تنزيل TXT",
     "recoveryGenerated": "تم إنشاء {{count}} رمز استرداد",
     "recoveryCopied": "تم النسخ إلى الحافظة",
-    "recoveryFailed": "فشل إنشاء رموز الاسترداد، حاول لاحقًا"
+    "recoveryFailed": "فشل إنشاء رموز الاسترداد، حاول لاحقًا",
+    "password": "كلمة المرور الحالية",
+    "passwordPlaceholder": "أدخل كلمة المرور الحالية"
   }
 }

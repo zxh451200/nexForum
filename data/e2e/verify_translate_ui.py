@@ -134,8 +134,16 @@ def main() -> int:
             page.screenshot(path=str(SHOTS / "forum_translation.png"), full_page=True)
 
             if translated:
-                page.get_by_role("button", name="关闭", exact=True).click()
-                page.wait_for_timeout(400)
+                # 用 Esc 关闭翻译弹窗：若公告弹窗晚到，Esc 会先关它，随后再按一次关翻译弹窗
+                for _ in range(2):
+                    page.keyboard.press("Escape")
+                    page.wait_for_timeout(350)
+                    if page.locator("button", has_text="Close").count() > 0:
+                        page.locator("button", has_text="Close").first.click()
+                        page.wait_for_timeout(250)
+                if page.locator("[role=dialog]").count() > 0:
+                    page.locator("[role=dialog]").last.get_by_role("button", name="关闭").click()
+                    page.wait_for_timeout(300)
                 page.locator("button", has_text="显示原文").first.click()
                 page.wait_for_timeout(500)
                 title_back = page.locator("h1").first.inner_text()

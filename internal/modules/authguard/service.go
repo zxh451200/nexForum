@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -16,17 +17,21 @@ import (
 	"gorm.io/gorm/clause"
 
 	"nexforum--git/core/auth"
+	"nexforum--git/core/cache"
 	"nexforum--git/core/response"
 	"nexforum--git/internal/modules/notification"
 	"nexforum--git/pkg/idgen"
 )
 
 type Service struct {
-	db  *gorm.DB
-	log *zap.Logger
+	db    *gorm.DB
+	log   *zap.Logger
+	cache cache.Cache
 }
 
-func NewService(db *gorm.DB, log *zap.Logger) *Service { return &Service{db: db, log: log} }
+func NewService(db *gorm.DB, log *zap.Logger, c cache.Cache) *Service {
+	return &Service{db: db, log: log, cache: c}
+}
 
 func (s *Service) Status(ctx context.Context, uid idgen.ID) (map[string]any, error) {
 	var row TwoFA
@@ -49,7 +54,10 @@ func (s *Service) Status(ctx context.Context, uid idgen.ID) (map[string]any, err
 	return map[string]any{"totpEnabled": totp, "emailVerified": verified, "emailRequired": requireEmailVerify(), "recoveryRemaining": recovery}, nil
 }
 
-func (s *Service) Setup(ctx context.Context, uid idgen.ID, username string) (map[string]any, error) {
+func (s *Service) Setup(ctx context.Context, uid idgen.ID, username, password string) (map[string]any, error) {
+	if err := s.checkPassword(ctx, uid, password); err != nil {
+		return nil, err
+	}
 	var row TwoFA
 	err := s.db.WithContext(ctx).Where("user_id = ?", int64(uid)).Take(&row).Error
 	if err != nil && err != gorm.ErrRecordNotFound {
@@ -85,7 +93,10 @@ func (s *Service) Enable(ctx context.Context, uid idgen.ID, code string) error {
 	return s.db.WithContext(ctx).Model(&TwoFA{}).Where("user_id = ?", int64(uid)).Update("enabled", true).Error
 }
 
-func (s *Service) Disable(ctx context.Context, uid idgen.ID, code string) error {
+func (s *Service) Disable(ctx context.Context, uid idgen.ID, code, password string) error {
+	if err := s.checkPassword(ctx, uid, password); err != nil {
+		return err
+	}
 	var row TwoFA
 	if err := s.db.WithContext(ctx).Where("user_id = ?", int64(uid)).Take(&row).Error; err != nil {
 		return response.NotFound("error.not_found")
@@ -166,24 +177,33 @@ func (s *Service) consumeRecoveryCode(ctx context.Context, uid idgen.ID, code st
 func (s *Service) Guard(ctx context.Context, u *auth.User, otp string) error {
 	var row TwoFA
 	if err := s.db.WithContext(ctx).Where("user_id = ?", int64(u.ID)).Take(&row).Error; err == nil && row.Enabled {
+		if s.locked(ctx, u.ID) {
+			e := response.New(423, "auth.totp_locked").WithMsg("尝试次数过多，请 15 分钟后再试")
+			e.Reason = "TOTP_LOCKED"
+			return e
+		}
 		if !verifyTOTP(row.Secret, otp, time.Now().UTC()) {
 			used, cerr := s.consumeRecoveryCode(ctx, u.ID, otp)
 			if cerr != nil {
 				return cerr
 			}
 			if !used {
+				s.fail(ctx, u.ID)
 				e := response.Unauthorized("auth.totp_required").WithMsg("请输入动态验证码或恢复码")
 				e.Reason = "TOTP_REQUIRED"
 				return e
 			}
 		}
+		s.resetFailures(ctx, u.ID)
 	} else if err != nil && err != gorm.ErrRecordNotFound {
 		return err
 	}
 	if requireEmailVerify() {
-		var ev EmailVerification
-		err := s.db.WithContext(ctx).Where("user_id = ?", int64(u.ID)).Take(&ev).Error
-		if err == nil && ev.VerifiedAt == nil && ev.Email != "" {
+		ok, err := s.EmailVerified(ctx, u.ID)
+		if err != nil {
+			return err
+		}
+		if !ok {
 			e := response.Unauthorized("auth.email_unverified").WithMsg("请先验证邮箱后再登录")
 			e.Reason = "EMAIL_UNVERIFIED"
 			return e
@@ -192,11 +212,25 @@ func (s *Service) Guard(ctx context.Context, u *auth.User, otp string) error {
 	return nil
 }
 
+// EmailVerified 无邮箱（纯 SSO 账号）视为无需验证；开启强制验证后，有邮箱但从未发起验证视为未验证。
 func (s *Service) EmailVerified(ctx context.Context, uid idgen.ID) (bool, error) {
+	var user struct {
+		Email string `gorm:"column:email"`
+	}
+	if err := s.db.WithContext(ctx).Table("sys_user").Select("email").
+		Where("id = ? AND deleted_at IS NULL", int64(uid)).Take(&user).Error; err != nil {
+		if err == gorm.ErrRecordNotFound {
+			return false, nil
+		}
+		return false, err
+	}
+	if strings.TrimSpace(user.Email) == "" {
+		return true, nil
+	}
 	var ev EmailVerification
 	err := s.db.WithContext(ctx).Where("user_id = ?", int64(uid)).Take(&ev).Error
 	if err == gorm.ErrRecordNotFound {
-		return true, nil
+		return !requireEmailVerify(), nil
 	}
 	if err != nil {
 		return false, err
@@ -209,10 +243,20 @@ func (s *Service) SendVerification(ctx context.Context, uid idgen.ID) error {
 	var user struct {
 		Email string `gorm:"column:email"`
 	}
-	if err := s.db.WithContext(ctx).Table("sys_user").Select("email").Where("id = ?", int64(uid)).Take(&user).Error; err != nil {
+	if err := s.db.WithContext(ctx).Table("sys_user").Select("email").
+		Where("id = ? AND deleted_at IS NULL", int64(uid)).Take(&user).Error; err != nil {
+		if err == gorm.ErrRecordNotFound {
+			return nil
+		}
 		return err
 	}
 	if strings.TrimSpace(user.Email) == "" {
+		return nil
+	}
+	// 已验证且邮箱未变：重发没有意义，不能把 verified_at 冲掉。
+	var prev EmailVerification
+	prevErr := s.db.WithContext(ctx).Where("user_id = ?", int64(uid)).Take(&prev).Error
+	if prevErr == nil && prev.VerifiedAt != nil && strings.EqualFold(prev.Email, user.Email) {
 		return nil
 	}
 	buf := make([]byte, 24)
@@ -226,9 +270,14 @@ func (s *Service) SendVerification(ctx context.Context, uid idgen.ID) error {
 		UserID: uid, Email: user.Email, TokenHash: hash,
 		ExpiresAt: now.Add(24 * time.Hour), SentAt: now,
 	}
+	// 邮箱变化才重置 verified_at；同邮箱重发必须保留已验证状态。
+	cols := []string{"email", "token_hash", "expires_at", "sent_at", "updated_at"}
+	if prevErr == nil && prev.Email != "" && !strings.EqualFold(prev.Email, user.Email) {
+		cols = append(cols, "verified_at")
+	}
 	if err := s.db.WithContext(ctx).Clauses(clause.OnConflict{
 		Columns:   []clause.Column{{Name: "tenant_id"}, {Name: "user_id"}},
-		DoUpdates: clause.AssignmentColumns([]string{"email", "token_hash", "expires_at", "sent_at", "verified_at", "updated_at"}),
+		DoUpdates: clause.AssignmentColumns(cols),
 	}).Create(&row).Error; err != nil {
 		return err
 	}
@@ -272,4 +321,65 @@ func tokenHash(token string) string {
 func requireEmailVerify() bool {
 	v := strings.ToLower(strings.TrimSpace(os.Getenv("NEXFORUM_REQUIRE_EMAIL_VERIFY")))
 	return v == "1" || v == "true" || v == "yes" || v == "on"
+}
+
+// checkPassword 对敏感操作做密码复验；纯 SSO 账号（无密码哈希）跳过。
+func (s *Service) checkPassword(ctx context.Context, uid idgen.ID, password string) error {
+	var u struct {
+		Password string `gorm:"column:password"`
+	}
+	if err := s.db.WithContext(ctx).Table("sys_user").Select("password").
+		Where("id = ? AND deleted_at IS NULL", int64(uid)).Take(&u).Error; err != nil {
+		if err == gorm.ErrRecordNotFound {
+			return response.NotFound("error.not_found")
+		}
+		return err
+	}
+	if strings.TrimSpace(u.Password) == "" {
+		return nil
+	}
+	if !auth.CheckPassword(u.Password, password) {
+		return response.BadRequest("auth.password_invalid").WithMsg("密码不正确")
+	}
+	return nil
+}
+
+const otpFailLimit = 5
+
+func otpFailKey(ctx context.Context, uid idgen.ID) string {
+	return cache.Key(ctx, "authguard", "otp-fail", fmt.Sprint(int64(uid)))
+}
+
+func (s *Service) fail(ctx context.Context, uid idgen.ID) {
+	if s.cache == nil {
+		return
+	}
+	key := otpFailKey(ctx, uid)
+	if c, ok := s.cache.(cache.Counter); ok {
+		_, _, _ = c.Incr(ctx, key, 15*time.Minute)
+		return
+	}
+	var n int64
+	if raw, err := s.cache.Get(ctx, key); err == nil {
+		n, _ = strconv.ParseInt(raw, 10, 64)
+	}
+	_ = s.cache.Set(ctx, key, strconv.FormatInt(n+1, 10), 15*time.Minute)
+}
+
+func (s *Service) locked(ctx context.Context, uid idgen.ID) bool {
+	if s.cache == nil {
+		return false
+	}
+	raw, err := s.cache.Get(ctx, otpFailKey(ctx, uid))
+	if err != nil {
+		return false
+	}
+	n, _ := strconv.ParseInt(raw, 10, 64)
+	return n >= otpFailLimit
+}
+
+func (s *Service) resetFailures(ctx context.Context, uid idgen.ID) {
+	if s.cache != nil {
+		_ = s.cache.Del(ctx, otpFailKey(ctx, uid))
+	}
 }

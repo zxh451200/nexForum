@@ -37,6 +37,8 @@
     "recoveryDownload": "下载 TXT",
     "recoveryGenerated": "已生成 {{count}} 个恢复码",
     "recoveryCopied": "已复制到剪贴板",
-    "recoveryFailed": "生成恢复码失败，请稍后重试"
+    "recoveryFailed": "生成恢复码失败，请稍后重试",
+    "password": "当前密码",
+    "passwordPlaceholder": "请输入当前密码"
   }
 }

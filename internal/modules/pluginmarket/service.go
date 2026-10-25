@@ -18,6 +18,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 
 	"go.uber.org/zap"
@@ -278,7 +279,7 @@ func (s *Service) Download(ctx context.Context, userID string, id, version strin
 	rel := filepath.ToSlash(dst)
 	return &DownloadResult{
 		ID: id, Version: want, Path: rel, Size: int64(len(body)), SHA256: got,
-		InstallCommand: "go run ./cmd/nexadmin plugin install " + rel,
+		InstallCommand: "go run ./cmd/nexadmin plugin install " + shellQuote(rel),
 		NeedRebuild:    true,
 	}, nil
 }
@@ -335,13 +336,43 @@ func fetchBytes(ctx context.Context, raw string, limit int64) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	dialer := &net.Dialer{
+		Timeout: 10 * time.Second,
+		// 连接前对解析后的真实 IP 复检：先解析再放行会有 DNS rebinding 窗口。
+		Control: func(_, address string, _ syscall.RawConn) error {
+			if insecureAllowed() {
+				return nil
+			}
+			host, _, err := net.SplitHostPort(address)
+			if err != nil {
+				return err
+			}
+			if blockedIP(net.ParseIP(host)) {
+				return fmt.Errorf("blocked address %s", host)
+			}
+			return nil
+		},
+	}
 	client := &http.Client{
 		Timeout: 60 * time.Second,
+		Transport: &http.Transport{
+			Proxy:                 http.ProxyFromEnvironment,
+			DialContext:           dialer.DialContext,
+			TLSHandshakeTimeout:   15 * time.Second,
+			ResponseHeaderTimeout: 30 * time.Second,
+		},
 		CheckRedirect: func(r *http.Request, via []*http.Request) error {
 			if len(via) >= 3 {
 				return errors.New("too many redirects")
 			}
-			return checkDownloadURL(r.URL.String())
+			if err := checkDownloadURL(r.URL.String()); err != nil {
+				return err
+			}
+			// 重定向同样要过私网校验，否则可用 302 绕过首跳的 SSRF 防护。
+			if !insecureAllowed() {
+				return ensurePublicHost(ctx, r.URL.Hostname())
+			}
+			return nil
 		},
 	}
 	resp, err := client.Do(req)
@@ -362,7 +393,35 @@ func fetchBytes(ctx context.Context, raw string, limit int64) ([]byte, error) {
 	return data, nil
 }
 
-// ensurePublicHost 阻断回环/内网/链路本地地址，降低目录被篡改后的 SSRF 风险。
+var blockedCIDRs = func() []*net.IPNet {
+	list := []string{"100.64.0.0/10", "198.18.0.0/15", "0.0.0.0/8", "240.0.0.0/4"}
+	out := make([]*net.IPNet, 0, len(list))
+	for _, raw := range list {
+		_, n, err := net.ParseCIDR(raw)
+		if err == nil {
+			out = append(out, n)
+		}
+	}
+	return out
+}()
+
+func blockedIP(ip net.IP) bool {
+	if ip == nil {
+		return true
+	}
+	if ip.IsLoopback() || ip.IsPrivate() || ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
+		ip.IsUnspecified() || ip.IsMulticast() {
+		return true
+	}
+	for _, n := range blockedCIDRs {
+		if n.Contains(ip) {
+			return true
+		}
+	}
+	return false
+}
+
+// ensurePublicHost 是做预检；真正的防护在 Dialer.Control 对实际连接 IP 复检（防 DNS rebinding）。
 func ensurePublicHost(ctx context.Context, host string) error {
 	if host == "" {
 		return errors.New("empty host")
@@ -372,12 +431,19 @@ func ensurePublicHost(ctx context.Context, host string) error {
 		return err
 	}
 	for _, a := range addrs {
-		ip := a.IP
-		if ip.IsLoopback() || ip.IsPrivate() || ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() || ip.IsUnspecified() {
+		if blockedIP(a.IP) {
 			return fmt.Errorf("blocked host %s", host)
 		}
 	}
 	return nil
+}
+
+// shellQuote 让复制出来的安装命令在含空格/特殊字符的路径下仍然安全（POSIX 单引号）。
+func shellQuote(s string) string {
+	if ok, _ := regexp.MatchString(`^[A-Za-z0-9_./:\-]+$`, s); ok {
+		return s
+	}
+	return "'" + strings.ReplaceAll(s, "'", "'\\''") + "'"
 }
 
 func installedVersions() map[string]string {

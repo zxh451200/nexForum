@@ -520,3 +520,17 @@ export function useTranslateTopic() {
       ),
   })
 }
+
+
+export interface WriteSuggestion {
+  titles: string[]
+  body: string
+  provider: string
+}
+
+export function useWriteSuggestion() {
+  return useMutation({
+    mutationFn: (input: { title?: string; content?: string; direction?: string; lang?: string }) =>
+      api.post<WriteSuggestion>('/assistant/write-suggestion', input, { silent: true }),
+  })
+}

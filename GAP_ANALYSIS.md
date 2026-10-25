@@ -737,3 +737,15 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - 处理：以框架 en-US 为源，用 GLM（glm-4-flash，逐批 JSON 校验 + 占位符一致性校验 + 失败二分重试）翻译 1433 条；补 `plugin.menu`、`plugin.btn.license`、`sysMenu.btn.edit` 三个所有语言都缺的键；区分 `sysConfig.menu` 与 `settings.menu`（ja/ar 原先都叫“系统设置”）；统一 ar 的 `dict` 术语（قواميس）与 backup/cacheMonitor/sso/tenantPkg 的菜单/标题。
 - 结果：ja/ar 各 1636 键，含目标文字的值 1588 / 1602；`verify_admin_i18n.py` **28/28**（侧栏分组、三个管理页标题、无英文短语、ar RTL 无横向溢出、无异常 console error），页面 37/37、i18n 8/8 回归通过。
 - 未处理：`sys_dict` 等业务数据里的字典项名称仍是种子中文（属于内容而非 UI 文案）；ar 复数规则尚未补 `_zero/_two/_few/_many`（缺省走 `_other`）。
+
+
+### 2026-10-26 续：无人值守收口（安全加固 / 时区 / AI 起稿）
+
+- 2FA：`setup`/`disable` 需当前密码复验（纯 SSO 无密码账号跳过）；OTP 连续失败 5 次锁 15 分钟（cache 计数）；安全接口 10 次/分钟限流；已验证邮箱不会被“重发/用户更新”清空，事件订阅只处理 `user.created`。
+- 搜索：回复结果按所属主题的公开分类过滤（此前只过滤主题）；真实数据验证私有回复 total=0。
+- 插件市场：目录与包下载在 `Dialer.Control` 里对实际连接 IP 复检，拦截回环/私网/链路本地/100.64-10/198.18-15；重定向逐跳复检；安装命令对含空格/特殊字符路径做 shell 转义。
+- 时区：新增 `web/src/lib/timezone.ts`，论坛/收藏/关注/订阅/举报/用户管理/私信/Webhook 统一按 `nex-timezone` 格式化；偏好页保存时同步该键。
+- AI 起稿：`POST /assistant/write-suggestion`（严格 JSON、失败重试一次、正文长度校验）+ 发帖页 UI；真实 GLM 验证 7/7（含两个时区渲染差异断言）。
+- ar 复数：补 `_zero/_two/_few/_many/_other`（分钟/次数）。
+- OpenAPI：新增 plugin-market 2 条、2FA recovery 2 条、write-suggestion 1 条；`check_openapi.py` 132 路径/185 操作。
+- 仍未做（如实记录）：邮件退订链接、审核队列表（现有举报/申诉覆盖）、5 类 reaction 扩展、sqlc/OTel/outbox（与框架 GORM 架构偏离，已在 ADR 记录）、`sys_dict` 数据仍是种子中文、主题市场（资源编译进二进制）。

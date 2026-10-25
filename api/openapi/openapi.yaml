@@ -1103,6 +1103,26 @@ paths:
       responses:
         '200': { $ref: '#/components/responses/Ok' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /assistant/write-suggestion:
+    post:
+      tags: [AI]
+      summary: 发帖页 AI 起稿（3 个标题候选 + 正文草稿，不落库）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string, maxLength: 255 }
+                content: { type: string, maxLength: 20000 }
+                direction: { type: string, maxLength: 500 }
+                lang: { type: string, maxLength: 35 }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '502': { $ref: '#/components/responses/BadGateway' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
   /assistant/translate-topic:
     post:
       tags: [AI]
@@ -1909,9 +1929,19 @@ paths:
   /security/2fa/setup:
     post:
       tags: [Security]
-      summary: 生成 TOTP 密钥与 otpauth URL（未启用）
+      summary: 生成 TOTP 密钥与 otpauth URL（需当前密码复验）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password: { type: string, format: password }
       responses:
         '200': { $ref: '#/components/responses/Ok' }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '409': { $ref: '#/components/responses/Conflict' }
   /security/2fa/enable:
     post:
@@ -1932,7 +1962,29 @@ paths:
   /security/2fa/disable:
     post:
       tags: [Security]
-      summary: 校验动态码并关闭 2FA
+      summary: 校验动态码或恢复码并关闭 2FA（需当前密码复验）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code, password]
+              properties:
+                code: { type: string }
+                password: { type: string, format: password }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /security/2fa/recovery:
+    get:
+      tags: [Security]
+      summary: 剩余未使用的恢复码数量
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+    post:
+      tags: [Security]
+      summary: 校验当前动态码后整组重新生成 10 个恢复码（明文只返回一次）
       requestBody:
         required: true
         content:
@@ -1944,6 +1996,35 @@ paths:
                 code: { type: string }
       responses:
         '200': { $ref: '#/components/responses/Ok' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /plugin-market/catalog:
+    get:
+      tags: [Plugin]
+      summary: 插件市场目录（超管；合并本地已安装版本）
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '502': { $ref: '#/components/responses/BadGateway' }
+  /plugin-market/download:
+    post:
+      tags: [Plugin]
+      summary: 按目录 sha256 校验下载插件包（超管；不解压不执行）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: { type: string, maxLength: 48 }
+                version: { type: string, maxLength: 32 }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '502': { $ref: '#/components/responses/BadGateway' }
   /security/email/resend:
     post:
       tags: [Security]
@@ -2051,6 +2132,11 @@ components:
           schema: { $ref: '#/components/schemas/ErrorEnvelope' }
     ServiceUnavailable:
       description: AI 未配置或上游不可用
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    BadGateway:
+      description: 上游服务（目录/模型/第三方）返回异常
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorEnvelope' }

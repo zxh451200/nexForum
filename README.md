@@ -61,7 +61,7 @@ make web       # cd web && npm run dev
 - [x] 前端页面（手写模块第一批）：私信 `/dm`（会话+消息+已读）与偏好设置 `/preferences`（语言/时区/通知开关）
   - 已完成浏览器级验证（登录、偏好保存+刷新持久化、私信收发）；本地连真实后端需 `VITE_MOCK=false npm run dev`
   - 修复 App 壳缺失 `QueryClientProvider`/`Toaster` 导致登录页空白的问题
-- [x] 前端页面（第二批）：组织 `/orgs` 与运营分析 `/analytics` — **Playwright 复核 7/7 PASS**（截图见 `data/e2e/screenshots/`，脚本 `data/e2e/verify_pages.py`）
+- [x] 前端页面（第二批）：组织 `/orgs` 与运营分析 `/analytics` — **Playwright 复核 7/7 PASS**（截图见 `data/e2e/screenshots/`，脚本 `data/e2e/verify_pages.py`；最新全量 **37/37 PASS**）
 - [x] 前端页面（第三批）：AI 助手 `/assistant`、我的数据 `/account`、Webhook `/webhooks` — **Playwright 全流程 13/13 PASS**（真实后端 + `VITE_MOCK=false`，0 console error）
 - [x] 社区互动：点赞 `/reactions`、收藏 `/bookmarks`、关注 `/follows`（含关注动态）、主题投票 `/topics/:id/poll` + 投票/撤票；唯一索引幂等，租户隔离
 - [x] 公开门户与 SEO：服务端渲染 `/public/portal/topics|topic/:id|wiki/:slug`（canonical、hreflang、JSON-LD、XSS 转义）、sitemap.xml、robots.txt、RSS；nginx 映射见 `OPS_RUNBOOK.md`
@@ -73,6 +73,12 @@ make web       # cd web && npm run dev
 - [x] 主题合并：`POST /topics/:id/merge`（仅超管；移动回复、清理源互动、目标统计重算、源主题 portal 301 跳转），管理页 `/moderation`
 - [x] 邮件订阅：主题/分类订阅、站内通知 + 邮件（偏好开关）、断链清理；页面 `/subscriptions`
 - [x] 举报申诉：被处置内容作者可申诉，管理员接受后恢复内容并重算统计；页面 `/appeals`
+- [x] 2FA 恢复码：`/security` 生成 10 个一次性恢复码（只显示一次、sha256 存储、并发一次性消费），登录/关闭 2FA 均可用；关闭 2FA 自动清空
+- [x] AI 起稿：发帖页生成 3 个标题候选 + 正文草稿（`/assistant/write-suggestion`），一键填入表单
+- [x] 时区：日期/时间按用户偏好时区格式化（`nex-timezone`），跨时区渲染已验证
+- [x] AI 翻译入口：主题详情「AI 翻译」仅作者/超管，4 种目标语言，译文即时展示并可切回原文，同时写入译文表
+- [x] 插件市场：`/plugin-market`（仅超管）读取可信 HTTPS 目录、sha256 校验下载、给出 CLI 安装命令；不解压不执行包内代码，默认拦截私网/回环（SSRF）
+- [x] 管理端 i18n：框架 39 个模块与侧栏分组的 ja/ar 文案全量本地化（各 1636 键，占位符校验 + 页面验收 28/28）
 - [x] 附件生命周期：定时清理目标已不存在的附件行与对象（`NEXFORUM_ATTACHMENT_CLEAN_INTERVAL`，默认 6h）
 - [x] ADR：`adr/`（0001–0008；规范建议的 `docs/architecture/adr/` 属框架区不可写）
 - [x] 发布产物：`build-release.sh` → `bin/nexforum-server` / `bin/nexforum-server-linux-amd64`（32–33MB，强制 `VITE_MOCK=false`，嵌入 SPA；启动/登录/门户/sitemap 实测 200）

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { History } from 'lucide-react'
+import { History, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { FormGrid, FormGridFull, FormLayout } from '@/framework/components/FormLayout'
@@ -18,6 +18,7 @@ import {
   errorMessage,
   uploadAttachment,
   useCreateTopic,
+  useWriteSuggestion,
   type CategoryNode,
 } from './api'
 
@@ -78,13 +79,17 @@ function removeStoredDraft() {
 }
 
 export function TopicCreateDialog({ open, onOpenChange, categories, onCreated }: TopicCreateDialogProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const create = useCreateTopic()
   const [files, setFiles] = useState<File[]>([])
   const [uploading, setUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState<{ done: number; total: number } | null>(null)
   const [restored, setRestored] = useState(false)
   const [hasDraft, setHasDraft] = useState(false)
+  const [aiOpen, setAiOpen] = useState(false)
+  const [aiDirection, setAiDirection] = useState('')
+  const ai = useWriteSuggestion()
+  const resetAI = ai.reset
   const saveTimer = useRef<number | undefined>(undefined)
   const submitted = useRef(false)
 
@@ -110,6 +115,9 @@ export function TopicCreateDialog({ open, onOpenChange, categories, onCreated }:
     form.reset(draft ?? empty)
     setRestored(!!draft)
     setHasDraft(!!draft)
+    setAiOpen(false)
+    setAiDirection('')
+    resetAI()
     setFiles([])
     setUploading(false)
     setUploadProgress(null)
@@ -132,7 +140,7 @@ export function TopicCreateDialog({ open, onOpenChange, categories, onCreated }:
       // 关闭弹窗时把最后 500ms 内的改动也落盘；提交成功则不再恢复草稿
       if (!submitted.current) persistDraft(form.getValues())
     }
-  }, [open, form])
+  }, [open, form, resetAI])
 
   const clearDraft = () => {
     window.clearTimeout(saveTimer.current)
@@ -303,6 +311,93 @@ export function TopicCreateDialog({ open, onOpenChange, categories, onCreated }:
                 </FormItem>
               )}
             />
+            <FormGridFull>
+              <div className="space-y-2 rounded-md border border-dashed border-border p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm text-muted-foreground">{t('forum.create.aiHint')}</p>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="min-h-11"
+                    aria-expanded={aiOpen}
+                    onClick={() => setAiOpen((value) => !value)}
+                  >
+                    <Sparkles aria-hidden="true" />
+                    {t('forum.create.aiTitle')}
+                  </Button>
+                </div>
+                {aiOpen ? (
+                  <div className="space-y-2">
+                    <Label htmlFor="topic-ai-direction">{t('forum.create.aiDirection')}</Label>
+                    <Input
+                      id="topic-ai-direction"
+                      value={aiDirection}
+                      onChange={(event) => setAiDirection(event.target.value)}
+                      placeholder={t('forum.create.aiDirectionPlaceholder')}
+                      maxLength={500}
+                    />
+                    <Button
+                      type="button"
+                      className="min-h-11"
+                      disabled={ai.isPending}
+                      onClick={() => {
+                        const values = form.getValues()
+                        ai.mutate(
+                          {
+                            title: values.title,
+                            content: values.content,
+                            direction: aiDirection,
+                            lang: i18n.language,
+                          },
+                          {
+                            onError: (error) => toast.error(errorMessage(error, t('forum.create.aiFailed'))),
+                          },
+                        )
+                      }}
+                    >
+                      {ai.isPending ? t('forum.create.aiGenerating') : t('forum.create.aiGenerate')}
+                    </Button>
+                    {ai.data ? (
+                      <div className="space-y-2">
+                        <Label>{t('forum.create.aiTitles')}</Label>
+                        <div className="flex flex-wrap gap-2">
+                          {ai.data.titles.map((title) => (
+                            <Button
+                              key={title}
+                              type="button"
+                              variant="secondary"
+                              className="min-h-11 max-w-full whitespace-normal text-start"
+                              onClick={() => {
+                                form.setValue('title', title, { shouldValidate: true, shouldDirty: true })
+                                toast.success(t('forum.create.aiApplied'))
+                              }}
+                            >
+                              {title}
+                            </Button>
+                          ))}
+                        </div>
+                        <Label>{t('forum.create.aiBody')}</Label>
+                        <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded-md bg-background p-2 text-xs">
+                          {ai.data.body}
+                        </pre>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="min-h-11"
+                          onClick={() => {
+                            if (!ai.data) return
+                            form.setValue('content', ai.data.body, { shouldValidate: true, shouldDirty: true })
+                            toast.success(t('forum.create.aiApplied'))
+                          }}
+                        >
+                          {t('forum.create.aiApplyBody')}
+                        </Button>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            </FormGridFull>
             <FormGridFull>
               <div className="space-y-2">
                 <Label htmlFor={attachmentId}>{t('forum.create.attachmentsLabel')}</Label>

@@ -112,7 +112,18 @@
       "draftCleared": "تم مسح المسودة",
       "clearDraft": "مسح المسودة",
       "attachmentsLabel": "المرفقات (اختياري)",
-      "uploadingAttachments": "جارٍ رفع المرفقات ({{done}}/{{total}})…"
+      "uploadingAttachments": "جارٍ رفع المرفقات ({{done}}/{{total}})…",
+      "aiTitle": "مسودة بالذكاء الاصطناعي",
+      "aiHint": "أدخل اتجاهًا مختصرًا ليقترح الذكاء الاصطناعي 3 عناوين ومسودة نص يمكنك تعديلها.",
+      "aiDirection": "اتجاه الكتابة (اختياري)",
+      "aiDirectionPlaceholder": "مثال: التعريف بدعم اللغات الجديد",
+      "aiGenerate": "إنشاء",
+      "aiGenerating": "جارٍ الإنشاء…",
+      "aiFailed": "فشل إنشاء المسودة، حاول لاحقًا",
+      "aiTitles": "عناوين مقترحة",
+      "aiBody": "مسودة النص",
+      "aiApplyBody": "استخدام هذا النص",
+      "aiApplied": "تم الإدراج، يمكنك المتابعة"
     },
     "attachment": {
       "sectionTitle": "المرفقات",

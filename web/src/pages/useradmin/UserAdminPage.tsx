@@ -39,6 +39,7 @@ import {
   type SanctionKind,
   type UserSanction,
 } from './api'
+import { activeTimeZone } from '@/lib/timezone'
 
 interface WarningFormValues {
   reason: string
@@ -57,7 +58,7 @@ function formatDateTime(locale: string, value?: string | null): string {
   if (!value) return '-'
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '-'
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(date)
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: activeTimeZone() }).format(date)
 }
 
 function ListSkeleton() {

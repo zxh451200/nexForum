@@ -9,11 +9,12 @@ import { Button } from '@/framework/ui/button'
 import { Card, CardContent } from '@/framework/ui/card'
 import { Skeleton } from '@/framework/ui/skeleton'
 import { errorMessage, useBlockedUsers, useSetBlock, type BlockedUser } from './api'
+import { activeTimeZone } from '@/lib/timezone'
 
 function formatDateTime(locale: string, value: string): string {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '—'
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(date)
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: activeTimeZone() }).format(date)
 }
 
 function ListSkeleton() {

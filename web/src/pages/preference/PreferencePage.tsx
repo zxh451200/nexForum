@@ -7,6 +7,8 @@ import { Input } from '@/framework/ui/input'
 import { Label } from '@/framework/ui/label'
 import { Switch } from '@/framework/ui/switch'
 import { usePreference, useSavePreference, type Preference } from './api'
+import { TZ_KEY } from '@/lib/timezone'
+
 
 export default function PreferencePage() {
   const { t } = useTranslation()
@@ -15,7 +17,9 @@ export default function PreferencePage() {
   const [form, setForm] = useState<Preference | null>(null)
 
   useEffect(() => {
-    if (query.data) setForm(query.data)
+    if (!query.data) return
+    setForm(query.data)
+    if (query.data.timezone) localStorage.setItem(TZ_KEY, query.data.timezone)
   }, [query.data])
 
   if (!form) return <PageContainer><p className="p-6 text-sm text-muted-foreground">{t('common.loading')}</p></PageContainer>
@@ -26,6 +30,7 @@ export default function PreferencePage() {
   const submit = async () => {
     try {
       await save.mutateAsync(form)
+      if (form.timezone) localStorage.setItem(TZ_KEY, form.timezone)
       toast.success(t('preference.saved'))
     } catch {
       toast.error(t('preference.saveFailed'))

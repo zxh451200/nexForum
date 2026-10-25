@@ -29,12 +29,15 @@ export default function SecurityPage() {
   const recovery = useGenerateRecovery()
   const resend = useResendEmail()
   const [code, setCode] = useState('')
+  const [setupPassword, setSetupPassword] = useState('')
+  const [disablePassword, setDisablePassword] = useState('')
   const [recoveryCode, setRecoveryCode] = useState('')
   const [codes, setCodes] = useState<string[] | null>(null)
 
   const onSetup = async () => {
     try {
-      await setup.mutateAsync()
+      await setup.mutateAsync(setupPassword)
+      setSetupPassword('')
     } catch (e) {
       toast.error(errorMessage(e, t('security.setupFailed')))
     }
@@ -51,9 +54,10 @@ export default function SecurityPage() {
   }
   const onDisable = async () => {
     try {
-      await disable.mutateAsync(code)
+      await disable.mutateAsync({ code, password: disablePassword })
       toast.success(t('security.disabled'))
       setCode('')
+      setDisablePassword('')
       setCodes(null)
       void status.refetch()
     } catch (e) {
@@ -86,8 +90,11 @@ export default function SecurityPage() {
     const a = document.createElement('a')
     a.href = url
     a.download = 'nexforum-recovery-codes.txt'
+    document.body.appendChild(a)
     a.click()
-    URL.revokeObjectURL(url)
+    a.remove()
+    // 立即 revoke 会让部分浏览器取消下载，导致一次性恢复码丢失
+    setTimeout(() => URL.revokeObjectURL(url), 10_000)
   }
   const onResend = async () => {
     try {
@@ -125,10 +132,26 @@ export default function SecurityPage() {
             <CardContent className="space-y-3">
               <p className="text-sm text-muted-foreground">{t('security.totpHint')}</p>
               {!status.data?.totpEnabled && !setup.data ? (
-                <Button type="button" className="min-h-11" onClick={() => void onSetup()} disabled={setup.isPending}>
-                  <ShieldCheck aria-hidden="true" />
-                  {t('security.setup')}
-                </Button>
+                <div className="space-y-2">
+                  <Label htmlFor="totp-setup-password">{t('security.password')}</Label>
+                  <Input
+                    id="totp-setup-password"
+                    type="password"
+                    autoComplete="current-password"
+                    value={setupPassword}
+                    onChange={(e) => setSetupPassword(e.target.value)}
+                    placeholder={t('security.passwordPlaceholder')}
+                  />
+                  <Button
+                    type="button"
+                    className="min-h-11"
+                    onClick={() => void onSetup()}
+                    disabled={setup.isPending || setupPassword.length === 0}
+                  >
+                    <ShieldCheck aria-hidden="true" />
+                    {t('security.setup')}
+                  </Button>
+                </div>
               ) : null}
               {setup.data ? (
                 <div className="space-y-2 rounded-md border border-border bg-muted/40 p-3 text-sm">
@@ -146,7 +169,22 @@ export default function SecurityPage() {
                 <div className="space-y-2">
                   <Label htmlFor="totp-disable">{t('security.code')}</Label>
                   <Input id="totp-disable" value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" autoComplete="one-time-code" />
-                  <Button type="button" variant="destructive" className="min-h-11" onClick={() => void onDisable()} disabled={disable.isPending || code.trim().length === 0}>
+                  <Label htmlFor="totp-disable-password">{t('security.password')}</Label>
+                  <Input
+                    id="totp-disable-password"
+                    type="password"
+                    autoComplete="current-password"
+                    value={disablePassword}
+                    onChange={(e) => setDisablePassword(e.target.value)}
+                    placeholder={t('security.passwordPlaceholder')}
+                  />
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    className="min-h-11"
+                    onClick={() => void onDisable()}
+                    disabled={disable.isPending || code.trim().length === 0 || disablePassword.length === 0}
+                  >
                     <ShieldOff aria-hidden="true" />
                     {t('security.disable')}
                   </Button>
@@ -229,9 +267,11 @@ export default function SecurityPage() {
             </CardHeader>
             <CardContent className="space-y-3">
               <p className="text-sm text-muted-foreground">{t('security.emailHint')}</p>
-              <Button type="button" variant="outline" className="min-h-11" onClick={() => void onResend()} disabled={resend.isPending}>
-                {t('security.resend')}
-              </Button>
+              {status.data?.emailVerified ? null : (
+                <Button type="button" variant="outline" className="min-h-11" onClick={() => void onResend()} disabled={resend.isPending}>
+                  {t('security.resend')}
+                </Button>
+              )}
             </CardContent>
           </Card>
         </div>

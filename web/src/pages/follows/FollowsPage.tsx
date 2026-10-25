@@ -22,6 +22,7 @@ import {
   type FollowItem,
 } from './api'
 import { useBlockedIds } from '../blocks/api'
+import { activeTimeZone } from '@/lib/timezone'
 
 type TabValue = 'mine' | 'feed'
 
@@ -29,7 +30,7 @@ function formatDateTime(locale: string, value?: string): string | null {
   if (!value) return null
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return null
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(date)
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: activeTimeZone() }).format(date)
 }
 
 function ListSkeleton() {

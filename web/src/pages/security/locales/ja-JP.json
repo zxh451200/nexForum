@@ -37,6 +37,8 @@
     "recoveryDownload": "TXTをダウンロード",
     "recoveryGenerated": "リカバリーコードを {{count}} 個生成しました",
     "recoveryCopied": "クリップボードにコピーしました",
-    "recoveryFailed": "リカバリーコードの生成に失敗しました。後でもう一度お試しください"
+    "recoveryFailed": "リカバリーコードの生成に失敗しました。後でもう一度お試しください",
+    "password": "現在のパスワード",
+    "passwordPlaceholder": "現在のパスワードを入力してください"
   }
 }

@@ -37,6 +37,8 @@
     "recoveryDownload": "Download TXT",
     "recoveryGenerated": "Generated {{count}} recovery codes",
     "recoveryCopied": "Copied to clipboard",
-    "recoveryFailed": "Failed to generate recovery codes, please retry"
+    "recoveryFailed": "Failed to generate recovery codes, please retry",
+    "password": "Current password",
+    "passwordPlaceholder": "Enter your current password"
   }
 }

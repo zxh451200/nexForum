@@ -27,7 +27,7 @@ export function useSecurityStatus() {
 export function useSetup2FA() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: () => api.post<SetupResult>('/security/2fa/setup'),
+    mutationFn: (password: string) => api.post<SetupResult>('/security/2fa/setup', { password }),
     onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
   })
 }
@@ -43,7 +43,8 @@ export function useEnable2FA() {
 export function useDisable2FA() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (code: string) => api.post('/security/2fa/disable', { code }),
+    mutationFn: ({ code, password }: { code: string; password: string }) =>
+      api.post('/security/2fa/disable', { code, password }),
     onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
   })
 }

@@ -42,7 +42,13 @@ func (h *Handler) Setup(c *gin.Context) {
 	if !ok {
 		return
 	}
-	v, err := h.svc.Setup(c.Request.Context(), cl.UserID, cl.Username)
+	var body struct {
+		Password string `json:"password" binding:"required,max=128"`
+	}
+	if !response.BindJSON(c, &body) {
+		return
+	}
+	v, err := h.svc.Setup(c.Request.Context(), cl.UserID, cl.Username, body.Password)
 	if err != nil {
 		response.Fail(c, err)
 		return
@@ -57,9 +63,22 @@ func (h *Handler) Enable(c *gin.Context) {
 }
 
 func (h *Handler) Disable(c *gin.Context) {
-	h.codeAction(c, func(id idgen.ID, code string) error {
-		return h.svc.Disable(c.Request.Context(), id, code)
-	})
+	cl, ok := claims(c)
+	if !ok {
+		return
+	}
+	var body struct {
+		Code     string `json:"code" binding:"required"`
+		Password string `json:"password" binding:"required,max=128"`
+	}
+	if !response.BindJSON(c, &body) {
+		return
+	}
+	if err := h.svc.Disable(c.Request.Context(), cl.UserID, body.Code, body.Password); err != nil {
+		response.Fail(c, err)
+		return
+	}
+	response.OK(c, gin.H{"ok": true})
 }
 
 func (h *Handler) codeAction(c *gin.Context, fn func(idgen.ID, string) error) {

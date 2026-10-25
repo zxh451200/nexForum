@@ -15,6 +15,7 @@ import {
   useEndpoints,
   type WebhookEndpoint,
 } from './api'
+import { formatDateTimeLocalized } from '@/lib/timezone'
 
 const eventOptions = ['reply.created', 'report.created'] as const
 
@@ -159,7 +160,7 @@ export default function WebhooksPage() {
                 <span className={d.status === 'success' ? 'text-primary' : 'text-destructive'}>{d.status}</span>
               </div>
               <div className="text-xs text-muted-foreground">
-                {new Date(d.createdAt).toLocaleString()} · attempts={d.attempts}
+                {formatDateTimeLocalized(undefined, d.createdAt, { dateStyle: 'medium', timeStyle: 'short' })} · attempts={d.attempts}
                 {d.lastError ? ` · ${d.lastError}` : ''}
               </div>
             </div>

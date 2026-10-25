@@ -13,3 +13,6 @@
 | [0006](0006-revisions-delete-cascade.md) | 编辑历史与删除级联 |
 | [0007](0007-governance-merge-appeals.md) | 主题合并与举报申诉 |
 | [0008](0008-external-integrations-config.md) | 外部服务经适配层与配置启用 |
+| [0009](0009-2fa-recovery-codes.md) | 2FA 恢复码与一次性消费 |
+| [0010](0010-plugin-market-trust.md) | 插件市场信任边界（校验下载，不执行代码） |
+| [0011](0011-user-timezone-formatting.md) | 按用户时区格式化绝对时间 |

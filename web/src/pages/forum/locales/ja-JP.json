@@ -112,7 +112,18 @@
       "draftCleared": "下書きを破棄しました",
       "clearDraft": "下書きを破棄",
       "attachmentsLabel": "添付ファイル（任意）",
-      "uploadingAttachments": "添付ファイルをアップロード中（{{done}}/{{total}}）…"
+      "uploadingAttachments": "添付ファイルをアップロード中（{{done}}/{{total}}）…",
+      "aiTitle": "AI 下書き",
+      "aiHint": "方向性を一言入れると、タイトル3案と本文の下書きを提案します。そのまま編集できます。",
+      "aiDirection": "執筆の方向性（任意）",
+      "aiDirectionPlaceholder": "例：新しい多言語対応の紹介",
+      "aiGenerate": "生成する",
+      "aiGenerating": "生成中…",
+      "aiFailed": "AI 生成に失敗しました。後でもう一度お試しください",
+      "aiTitles": "タイトル候補",
+      "aiBody": "本文の下書き",
+      "aiApplyBody": "この本文を使う",
+      "aiApplied": "入力しました。続けて編集できます"
     },
     "attachment": {
       "sectionTitle": "添付ファイル",

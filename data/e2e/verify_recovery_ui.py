@@ -88,7 +88,7 @@ def main() -> int:
         print("FATAL admin already has 2FA enabled; refusing to touch")
         return 1
 
-    _, st = api("POST", "/security/2fa/setup", {}, token)
+    _, st = api("POST", "/security/2fa/setup", {"password": "Admin123456"}, token)
     secret = (st.get("data") or {}).get("secret") or ""
     check("2fa setup for admin", bool(secret))
     code = totp(secret)
@@ -136,7 +136,7 @@ def main() -> int:
             ctx.close()
             browser.close()
     finally:
-        status, _ = api("POST", "/security/2fa/disable", {"code": totp(secret)}, token)
+        status, _ = api("POST", "/security/2fa/disable", {"code": totp(secret), "password": "Admin123456"}, token)
         check("2fa disabled after test", status == 200)
         _, st = api("GET", "/security/status", token=token)
         data = st.get("data") or {}

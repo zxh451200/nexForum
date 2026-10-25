@@ -1580,11 +1580,19 @@
       "maxAttemptsHint": "يتم قفل الحساب عند الوصول إلى هذا العدد",
       "minutes": "{{count}} دقائق",
       "minutes_one": "{{count}} دقيقة",
-      "minutes_other": "{{count}} دقائق",
+      "minutes_other": "{{count}} دقيقة",
       "times": "{{count}} مرة",
       "times_one": "{{count}} مرة",
       "times_other": "{{count}} مرة",
-      "title": "أمان الدخول"
+      "title": "أمان الدخول",
+      "minutes_zero": "{{count}} دقيقة",
+      "minutes_two": "{{count}} دقيقتان",
+      "minutes_few": "{{count}} دقائق",
+      "minutes_many": "{{count}} دقيقة",
+      "times_zero": "{{count}} مرة",
+      "times_two": "{{count}} مرتان",
+      "times_few": "{{count}} مرات",
+      "times_many": "{{count}} مرة"
     },
     "site": {
       "copyright": "حقوق النشر",

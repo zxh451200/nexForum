@@ -112,7 +112,18 @@
       "draftCleared": "草稿已清除",
       "clearDraft": "清除草稿",
       "attachmentsLabel": "附件（可选）",
-      "uploadingAttachments": "正在上传附件（{{done}}/{{total}}）…"
+      "uploadingAttachments": "正在上传附件（{{done}}/{{total}}）…",
+      "aiTitle": "AI 起稿",
+      "aiHint": "给一句方向，AI 会给出 3 个标题和一版正文草稿，你可继续修改。",
+      "aiDirection": "写作方向（可选）",
+      "aiDirectionPlaceholder": "例如：介绍新版本的多语言支持",
+      "aiGenerate": "AI 生成",
+      "aiGenerating": "生成中…",
+      "aiFailed": "AI 生成失败，请稍后重试",
+      "aiTitles": "可选标题",
+      "aiBody": "正文草稿",
+      "aiApplyBody": "使用这段正文",
+      "aiApplied": "已填入，可继续编辑"
     },
     "attachment": {
       "sectionTitle": "附件",

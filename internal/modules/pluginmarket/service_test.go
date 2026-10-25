@@ -6,10 +6,12 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"go.uber.org/zap"
@@ -138,5 +140,40 @@ func TestCatalogMergesInstalledAndDownloadVerifiesChecksum(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(root, "inbox", "other-1.0.0.zip")); !os.IsNotExist(err) {
 		t.Fatal("mismatched package must not be written")
+	}
+}
+
+func TestEnsurePublicHostBlocksPrivateTargets(t *testing.T) {
+	ctx := context.Background()
+	for _, host := range []string{"127.0.0.1", "localhost", "10.0.0.1", "192.168.1.10", "::1", "169.254.1.1"} {
+		if err := ensurePublicHost(ctx, host); err == nil {
+			t.Errorf("host %q must be blocked", host)
+		}
+	}
+}
+
+func TestBlockedIP(t *testing.T) {
+	for _, raw := range []string{"127.0.0.1", "10.1.2.3", "172.16.0.9", "192.168.0.1", "169.254.1.1", "100.64.0.1", "198.18.0.1", "0.0.0.0", "::1"} {
+		if !blockedIP(net.ParseIP(raw)) {
+			t.Errorf("%s must be blocked", raw)
+		}
+	}
+	for _, raw := range []string{"8.8.8.8", "1.1.1.1", "114.114.114.114"} {
+		if blockedIP(net.ParseIP(raw)) {
+			t.Errorf("%s must be allowed", raw)
+		}
+	}
+}
+
+func TestShellQuote(t *testing.T) {
+	if got := shellQuote("data/plugin-inbox/a-1.0.0.zip"); got != "data/plugin-inbox/a-1.0.0.zip" {
+		t.Fatalf("safe path changed: %q", got)
+	}
+	got := shellQuote("C:\\Program Files\\nex\\a.zip")
+	if !strings.HasPrefix(got, "'") || !strings.HasSuffix(got, "'") {
+		t.Fatalf("unsafe path not quoted: %q", got)
+	}
+	if !strings.Contains(shellQuote("a;rm -rf /"), "'") {
+		t.Fatal("metacharacters must be quoted")
 	}
 }

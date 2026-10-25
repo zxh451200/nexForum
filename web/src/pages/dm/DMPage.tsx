@@ -6,6 +6,7 @@ import { Button } from '@/framework/ui/button'
 import { Textarea } from '@/framework/ui/textarea'
 import { cn } from '@/lib/utils'
 import { useConversations, useMarkRead, useMessages, useSendMessage } from './api'
+import { formatDateTimeLocalized } from '@/lib/timezone'
 
 export default function DMPage() {
   const { t } = useTranslation()
@@ -77,7 +78,7 @@ export default function DMPage() {
                 {asc.map((m) => (
                   <div key={m.id} className="rounded-md bg-muted p-3">
                     <div className="mb-1 text-xs text-muted-foreground">
-                      {m.senderId} · {new Date(m.createdAt).toLocaleString()}
+                      {m.senderId} · {formatDateTimeLocalized(undefined, m.createdAt, { dateStyle: 'medium', timeStyle: 'short' })}
                     </div>
                     <p className="whitespace-pre-wrap break-words text-sm">{m.content}</p>
                   </div>

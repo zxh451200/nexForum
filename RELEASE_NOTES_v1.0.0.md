@@ -9,8 +9,8 @@
 
 | 平台 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|
-| Windows amd64 | `bin/nexforum-server` | 33 MB | `4e9ccbeae8d1ff8ea8b692a65836def5a2dd25600e82ee33f8be33957c5a7039` |
-| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `ed1e3d829382677dc70183e11ee412357d63d7cb114c9219ce1ca906f203317e` |
+| Windows amd64 | `bin/nexforum-server` | 33 MB | `b37051dc6e6de147fb6f8f21f240e6bb803ce654618628643bbd0e461643b668` |
+| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `1c87b4f0639a45331149a63244adbd9c7b6b60ac962143c13be2e492f6719ba0` |
 
 产物已嵌入前端 `web/dist`（`-tags embedweb`）并强制 `VITE_MOCK=false`，单进程即可提供 SPA + API。
 构建脚本：`VERSION=1.0.0 ./build-release.sh`。
@@ -106,8 +106,11 @@
 - 第三方 OIDC：本地 Dex issuer/client 完成授权码+PKCE，Dex 登录后进入 `/dashboard`，token 正常签发（`verify_oidc.py` PASS）
 - GitHub OAuth：真实 OAuth App（callback `http://localhost:28080/login/oauth/github`）完成「授权 → code 换 token → 邮箱匹配本地账号 → 落 `/dashboard`」，`/auth/me` 返回 `github-e2e`；后端经 `HTTPS_PROXY` 访问 github.com
 - 安全修复：公开搜索的**回复**结果原先只按 status 过滤，私有分类下主题的回复可被匿名搜到；现按「公开分类 + 已发布主题 + 非组织主题」过滤（与主题分支一致）。真实数据验证：私有回复 total=0、公开回复 total=1
+- AI 起稿：发帖页「AI 起稿」可给方向生成 3 个标题候选 + 正文草稿，一键填入表单（`/assistant/write-suggestion`，未配置 503）；`verify_ai_write_timezone.py` 7/7
+- 时区：日期/时间统一按用户偏好时区（个人中心/偏好页 `nex-timezone`）格式化；跨时区渲染已用 Playwright 验证
+- 安全加固：2FA 开启/关闭需当前密码复验、OTP 连续失败 5 次锁 15 分钟、敏感接口限流；邮箱验证状态不再被重发/用户更新重置；插件市场增加连接期 IP 复检（防 DNS rebinding）、安装命令路径转义
 - 管理端 i18n：ja/ar 补齐 1433 条框架文案（GLM 批量翻译 + 占位符校验 + 人工核对高频词），`verify_admin_i18n.py` **28/28**（侧栏分组、/system/user、/system/role、/system/dict、RTL、无英文残留）
-- 国际化：语言切换/RTL 冒烟 **8/8**（页面级日/阿文案已翻译）（ar 为 rtl 且无横向溢出、ja 为 ltr、html lang 正确）；邮件模板 ja/ar 单测通过
+- 国际化：语言切换/RTL 冒烟 **8/8**；管理端 i18n **28/28**；2FA 恢复码 **9/9**；AI 翻译 **6/6**；插件市场 **16/16**；AI 起稿+时区 **7/7**（页面级日/阿文案已翻译）（ar 为 rtl 且无横向溢出、ja 为 ltr、html lang 正确）；邮件模板 ja/ar 单测通过
 - SBOM：710 个组件（Go 161、npm 549）
 - 压测（升级后、预热 100@5 再测 200@10）：**200/200 成功，QPS 145，P95 517ms，P99 866ms，失败率 0%**
 - 安全扫描：govulncheck **0 个可达漏洞**（已升级 `pgx 5.9.2`、`x/net 0.60.0`、`x/text 0.42.0`、`x/crypto 0.57.0` 等；Go 1.27.3 构建）

@@ -112,7 +112,18 @@
       "draftCleared": "Draft cleared",
       "clearDraft": "Clear draft",
       "attachmentsLabel": "Attachments (optional)",
-      "uploadingAttachments": "Uploading attachments ({{done}}/{{total}})…"
+      "uploadingAttachments": "Uploading attachments ({{done}}/{{total}})…",
+      "aiTitle": "AI draft",
+      "aiHint": "Give a direction and AI will suggest 3 titles plus a body draft you can keep editing.",
+      "aiDirection": "Writing direction (optional)",
+      "aiDirectionPlaceholder": "e.g. introduce the new multilingual support",
+      "aiGenerate": "Generate",
+      "aiGenerating": "Generating…",
+      "aiFailed": "AI generation failed, please retry",
+      "aiTitles": "Suggested titles",
+      "aiBody": "Body draft",
+      "aiApplyBody": "Use this body",
+      "aiApplied": "Filled in, keep editing"
     },
     "attachment": {
       "sectionTitle": "Attachments",
