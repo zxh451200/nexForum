@@ -767,3 +767,12 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - AI 配额：`ai_usage_log` 聚合成功调用，迁移 050 加 (tenant,user,created_at) 索引；`GET /assistant/quota`；超限 429；失败/回退不计。
 - 验证：`verify_reactions_queue_quota.py` 14/14（含互斥切换、AI 建议、隐藏处置、配额）；低配额账号实测 1 次后 429；回归 pages 37/37、i18n 8/8、admin 28/28、recovery 9/9、translate 6/6。
 - OpenAPI 137 路径 / 190 操作；路由覆盖检查 128/128。
+
+
+### 2026-10-26 续：AI 历史/反馈 + 操作审计（已完成 ✅）
+
+- 历史读 `ai_usage_log` 元数据（无提示词/正文），反馈表 `biz_ai_feedback`（迁移 051，三引擎），唯一键防重复；只能评价本人调用。
+- AI 响应新增 `usageId`（chat/summarize/ask/translate/write），助手页回答后可评价，历史列表可补评（ADR-0015）。
+- 审计中间件接入：`authguard` enable/disable、category permissions/delete、report decide/delete、pluginmarket download；setup 与 recovery 因响应含密钥/明文码不接。
+- 验证：`verify_ai_history_audit.py` 8/8（历史、隐私、评价更新、越权 404、审计落库、UI）；回归 pages 37/37、i18n 8/8、admin 28/28、recovery 9/9。
+- 仍不做：sqlc/OTel/outbox（ADR-0012）、`sys_dict` 种子中文、主题市场（需运行时资源加载，未设计）、AI 对话原文留存（隐私取舍）。

@@ -19,6 +19,24 @@
     "failed": "AI リクエストに失敗しました。もう一度お試しください",
     "quota": "本日の AI 呼び出し {{used}}/{{limit}}",
     "quotaUnlimited": "AI 呼び出しは無制限",
-    "tokensToday": "本日の消費 {{count}} tokens"
+    "tokensToday": "本日の消費 {{count}} tokens",
+    "historyTitle": "最近の AI 呼び出し",
+    "historyEmpty": "履歴はありません",
+    "historyTokens": "{{count}} tokens",
+    "rateHint": "この回答は役に立ちましたか？",
+    "ratingUp": "役に立った",
+    "ratingDown": "役に立たなかった",
+    "rated": "フィードバックありがとうございます",
+    "feedbackFailed": "フィードバックの送信に失敗しました",
+    "kind": {
+      "chat": "チャット",
+      "summarize": "要約",
+      "ask": "Q&A",
+      "rag": "根拠付き Q&A",
+      "translate": "翻訳",
+      "write": "下書き",
+      "moderate": "モデレーション",
+      "similar": "類似検出"
+    }
   }
 }

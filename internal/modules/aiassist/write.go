@@ -15,6 +15,7 @@ import (
 )
 
 type WriteSuggestion struct {
+	UsageID  idgen.ID `json:"usageId"`
 	Titles   []string `json:"titles"`
 	Body     string   `json:"body"`
 	Provider string   `json:"provider"`
@@ -104,7 +105,7 @@ func (s *Service) SuggestWriting(ctx context.Context, uid idgen.ID, title, conte
 	if err != nil {
 		return nil, response.New(502, "ai.upstream").WithMsg("AI 返回的写作建议格式无效，请重试")
 	}
-	return &WriteSuggestion{Titles: p.Titles, Body: p.Body, Provider: "ai"}, nil
+	return &WriteSuggestion{UsageID: ans.UsageID, Titles: p.Titles, Body: p.Body, Provider: "ai"}, nil
 }
 
 // WriteSuggestion POST /assistant/write-suggestion

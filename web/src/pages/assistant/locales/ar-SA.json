@@ -19,6 +19,24 @@
     "failed": "فشل طلب AI، يُرجى المحاولة مجددًا",
     "quota": "استدعاءات الذكاء الاصطناعي اليوم {{used}}/{{limit}}",
     "quotaUnlimited": "استدعاءات غير محدودة",
-    "tokensToday": "{{count}} رمزًا مستهلكًا اليوم"
+    "tokensToday": "{{count}} رمزًا مستهلكًا اليوم",
+    "historyTitle": "أحدث استدعاءات الذكاء الاصطناعي",
+    "historyEmpty": "لا توجد سجلات بعد",
+    "historyTokens": "{{count}} رمز",
+    "rateHint": "هل كانت الإجابة مفيدة؟",
+    "ratingUp": "مفيدة",
+    "ratingDown": "غير مفيدة",
+    "rated": "شكرًا لملاحظاتك",
+    "feedbackFailed": "فشل إرسال الملاحظات",
+    "kind": {
+      "chat": "محادثة",
+      "summarize": "ملخص",
+      "ask": "سؤال وجواب",
+      "rag": "سؤال وجواب موثّق",
+      "translate": "ترجمة",
+      "write": "مسودة",
+      "moderate": "مراجعة",
+      "similar": "كشف التشابه"
+    }
   }
 }

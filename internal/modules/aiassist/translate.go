@@ -18,11 +18,12 @@ import (
 
 // TranslateResult 是 AI 翻译结果的返回结构。
 type TranslateResult struct {
-	Lang     string `json:"lang"`
-	Title    string `json:"title"`
-	Content  string `json:"content"`
-	Provider string `json:"provider"`
-	Status   string `json:"status"`
+	UsageID  idgen.ID `json:"usageId"`
+	Lang     string   `json:"lang"`
+	Title    string   `json:"title"`
+	Content  string   `json:"content"`
+	Provider string   `json:"provider"`
+	Status   string   `json:"status"`
 }
 
 type translationPayload struct {
@@ -97,7 +98,8 @@ func (s *Service) TranslateTopic(ctx context.Context, uid idgen.ID, super bool,
 		return nil, err
 	}
 	return &TranslateResult{
-		Lang: rec.TargetLang, Title: rec.Title, Content: rec.Content,
+		UsageID: ans.UsageID,
+		Lang:    rec.TargetLang, Title: rec.Title, Content: rec.Content,
 		Provider: rec.Provider, Status: rec.Status,
 	}, nil
 }

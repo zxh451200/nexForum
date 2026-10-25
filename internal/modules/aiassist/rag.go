@@ -33,6 +33,7 @@ type Citation struct {
 
 // RAGAnswer 是带引用的回答；NoAnswer=true 表示检索不到依据（未调用模型）。
 type RAGAnswer struct {
+	UsageID     idgen.ID   `json:"usageId"`
 	Answer      string     `json:"answer"`
 	NoAnswer    bool       `json:"noAnswer"`
 	Citations   []Citation `json:"citations"`
@@ -144,6 +145,7 @@ func (s *Service) AskQuestion(ctx context.Context, uid idgen.ID, question string
 	sort.Slice(citations, func(i, j int) bool { return citations[i].Index < citations[j].Index })
 
 	return &RAGAnswer{
+		UsageID:     res.UsageID,
 		Answer:      res.Content,
 		NoAnswer:    false,
 		Citations:   citations,

@@ -6,6 +6,7 @@ import (
 
 	"nexforum--git/core"
 	"nexforum--git/internal/modules/aiassist"
+	logmod "nexforum--git/modules/log"
 )
 
 // 与 internal/modules/modules.go 里的空导入配合：init 注册，main.go 不用再改。
@@ -14,6 +15,17 @@ func init() { core.RegisterBuiltin(module{}) }
 type module struct{}
 
 func (module) Name() string { return "report" }
+
+// audit 在请求时再取 Default()（业务模块 init 早于内置 log 模块）；模块被停用时直接放行。
+func audit(typ string) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		if s := logmod.Default(); s != nil {
+			s.Middleware("report", typ)(c)
+			return
+		}
+		c.Next()
+	}
+}
 
 // 建表不用写代码：migrations/business/<引擎>/009_report.sql 由框架迁移运行器在启动时自动执行（重启服务即可）。
 
@@ -29,13 +41,13 @@ func (module) Register(r *gin.RouterGroup, d *core.Deps) {
 	// 普通用户：提交举报、查看自己提交的举报（无需管理权限）
 	r.POST("/report", h.Submit)
 	r.GET("/report/mine", h.Mine)
-	r.POST("/reports/:id/decide", core.Perm("report:edit"), h.Decide)
+	r.POST("/reports/:id/decide", core.Perm("report:edit"), audit("decide"), h.Decide)
 	r.POST("/reports/:id/ai-review", core.Perm("report:edit"), h.AIReview)
 	r.GET("/reports/queue", core.Perm("report:list"), h.Queue)
 	r.GET("/reports", core.Perm("report:list"), h.List)
 	r.GET("/reports/:id", core.Perm("report:list"), h.Get)
 	r.POST("/reports", core.Perm("report:edit"), h.Create)
 	r.PUT("/reports/:id", core.Perm("report:edit"), h.Update)
-	r.DELETE("/reports/:id", core.Perm("report:delete"), h.Delete)
-	r.DELETE("/reports", core.Perm("report:delete"), h.DeleteBatch)
+	r.DELETE("/reports/:id", core.Perm("report:delete"), audit("delete"), h.Delete)
+	r.DELETE("/reports", core.Perm("report:delete"), audit("batch_delete"), h.DeleteBatch)
 }

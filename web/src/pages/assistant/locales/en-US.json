@@ -19,6 +19,24 @@
     "failed": "AI request failed, please retry",
     "quota": "Today's AI calls {{used}}/{{limit}}",
     "quotaUnlimited": "Unlimited AI calls",
-    "tokensToday": "{{count}} tokens used today"
+    "tokensToday": "{{count}} tokens used today",
+    "historyTitle": "Recent AI calls",
+    "historyEmpty": "No calls yet",
+    "historyTokens": "{{count}} tokens",
+    "rateHint": "Was this answer helpful?",
+    "ratingUp": "Helpful",
+    "ratingDown": "Not helpful",
+    "rated": "Thanks for the feedback",
+    "feedbackFailed": "Failed to submit feedback",
+    "kind": {
+      "chat": "Chat",
+      "summarize": "Summary",
+      "ask": "Q&A",
+      "rag": "Grounded Q&A",
+      "translate": "Translate",
+      "write": "Draft",
+      "moderate": "Moderation",
+      "similar": "Similarity"
+    }
   }
 }

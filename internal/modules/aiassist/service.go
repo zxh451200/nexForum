@@ -20,11 +20,12 @@ const providerName = "openai-compatible"
 
 // Answer 是助手返回结构。
 type Answer struct {
-	Content          string `json:"content"`
-	Model            string `json:"model"`
-	PromptTokens     int    `json:"promptTokens"`
-	CompletionTokens int    `json:"completionTokens"`
-	TotalTokens      int    `json:"totalTokens"`
+	UsageID          idgen.ID `json:"usageId"`
+	Content          string   `json:"content"`
+	Model            string   `json:"model"`
+	PromptTokens     int      `json:"promptTokens"`
+	CompletionTokens int      `json:"completionTokens"`
+	TotalTokens      int      `json:"totalTokens"`
 }
 
 // StatusView 是 AI 可用状态。
@@ -84,7 +85,7 @@ func (s *Service) Status(ctx context.Context) *StatusView {
 }
 
 func (s *Service) logUsage(ctx context.Context, uid idgen.ID, kind, model string,
-	res *coreai.Result, latency time.Duration, err error) {
+	res *coreai.Result, latency time.Duration, err error) idgen.ID {
 	row := &UsageLog{
 		UserID:    uid,
 		Kind:      kind,
@@ -100,6 +101,7 @@ func (s *Service) logUsage(ctx context.Context, uid idgen.ID, kind, model string
 		row.TotalTokens = res.TotalTokens
 	}
 	_ = s.db.WithContext(ctx).Create(row).Error // 指标记录失败不影响业务
+	return row.ID
 }
 
 // Ask 执行一次补全；AI 未配置/关闭时返回稳定错误码 ai.disabled。
@@ -118,7 +120,7 @@ func (s *Service) Ask(ctx context.Context, uid idgen.ID, kind, system, prompt st
 	usedModel := cfg.Model
 	res, err := s.client.Chat(ctx, cfg, system, prompt, maxTokens)
 	latency := time.Since(start)
-	s.logUsage(ctx, uid, kind, cfg.Model, res, latency, err)
+	usageID := s.logUsage(ctx, uid, kind, cfg.Model, res, latency, err)
 	if err != nil {
 		// 主模型繁忙、超时或上游失败时尝试可选回退模型（例如 glm-4.7-flash -> glm-4-flash）。
 		if fb := s.fallbackModel(ctx); fb != "" && fb != cfg.Model {
@@ -126,9 +128,10 @@ func (s *Service) Ask(ctx context.Context, uid idgen.ID, kind, system, prompt st
 			cfg2.Model = fb
 			start2 := time.Now()
 			res2, err2 := s.client.Chat(ctx, cfg2, system, prompt, maxTokens)
-			s.logUsage(ctx, uid, kind+"_fallback", fb, res2, time.Since(start2), err2)
+			usage2 := s.logUsage(ctx, uid, kind+"_fallback", fb, res2, time.Since(start2), err2)
 			if err2 == nil {
 				res, err, usedModel = res2, nil, fb
+				usageID = usage2
 			}
 		}
 	}
@@ -141,6 +144,7 @@ func (s *Service) Ask(ctx context.Context, uid idgen.ID, kind, system, prompt st
 		}
 	}
 	return &Answer{
+		UsageID:          usageID,
 		Content:          res.Content,
 		Model:            usedModel,
 		PromptTokens:     res.PromptTokens,

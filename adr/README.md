@@ -19,3 +19,4 @@
 | [0012](0012-gorm-instead-of-sqlc.md) | 数据访问沿用 GORM（sqlc/OTel/outbox 偏离说明） |
 | [0013](0013-moderation-queue-aggregation.md) | 审核队列复用举报状态机 |
 | [0014](0014-ai-daily-quota.md) | AI 每日配额与用量查询 |
+| [0015](0015-ai-history-feedback.md) | AI 历史与反馈（仅元数据） |

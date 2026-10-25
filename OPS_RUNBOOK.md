@@ -372,3 +372,10 @@ NEXFORUM_PLUGIN_INBOX=data/plugin-inbox  # 可选：下载落盘目录
 - 超限返回 429，错误码 `ai.daily_limit`；前端提示“今日 AI 调用已达上限”。
 - 查询：`GET /api/v1/assistant/quota`（登录用户本人，不接受 query 指定用户）。
 - 用量索引由迁移 050 提供；如按租户/模型分级限额，需扩展配置（当前为全局单值）。
+
+
+## 20. AI 历史与操作审计
+
+- 历史接口 `GET /assistant/history` 只返回调用元数据（kind/model/tokens/耗时/成功与否/时间），不存提示词与回答正文；反馈存 `biz_ai_feedback`（up/down + 可选备注）。
+- 敏感操作已接入 `sys_oper_log`：2FA 启停、分类权限与删除、举报处置与删除、插件下载。日志含操作人、IP、参数（password/token/secret/code 打码）与结果。
+- `sys_oper_log` 无自动清理；按需调用 `POST /oper-logs/clean` 或定期归档。2FA setup 与恢复码生成不写审计，避免密钥/明文码入库。

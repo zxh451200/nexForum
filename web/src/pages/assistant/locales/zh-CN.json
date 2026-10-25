@@ -19,6 +19,24 @@
     "failed": "AI 调用失败，请稍后再试",
     "quota": "今日 AI 调用 {{used}}/{{limit}}",
     "quotaUnlimited": "AI 调用不限量",
-    "tokensToday": "今日消耗 {{count}} tokens"
+    "tokensToday": "今日消耗 {{count}} tokens",
+    "historyTitle": "最近 AI 调用",
+    "historyEmpty": "暂无调用记录",
+    "historyTokens": "{{count}} tokens",
+    "rateHint": "这次回答有帮助吗？",
+    "ratingUp": "有帮助",
+    "ratingDown": "没帮助",
+    "rated": "感谢反馈",
+    "feedbackFailed": "反馈提交失败",
+    "kind": {
+      "chat": "对话",
+      "summarize": "摘要",
+      "ask": "问答",
+      "rag": "检索问答",
+      "translate": "翻译",
+      "write": "起稿",
+      "moderate": "审核",
+      "similar": "相似检测"
+    }
   }
 }

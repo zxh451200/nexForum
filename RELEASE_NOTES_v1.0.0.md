@@ -9,8 +9,8 @@
 
 | 平台 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|
-| Windows amd64 | `bin/nexforum-server` | 33 MB | `c950b5c42c34912cf9d229eb65fee3f1abaa35760929c621e0be86ed69c2885d` |
-| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `b2349ba9593025ac52b4da6f4616cbabed78624bbdaa4e7faa76506bf3b10ca4` |
+| Windows amd64 | `bin/nexforum-server` | 33 MB | `fbb3f6f29aa55a204732c18600359eadc6df611acf7b42146815bc5d313b825a` |
+| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `3bd06d128de2cf57d796e1b21c20ece742052aa47cc783bb0ce5482234c74cd8` |
 
 产物已嵌入前端 `web/dist`（`-tags embedweb`）并强制 `VITE_MOCK=false`，单进程即可提供 SPA + API。
 构建脚本：`VERSION=1.0.0 ./build-release.sh`。
@@ -106,6 +106,8 @@
 - 第三方 OIDC：本地 Dex issuer/client 完成授权码+PKCE，Dex 登录后进入 `/dashboard`，token 正常签发（`verify_oidc.py` PASS）
 - GitHub OAuth：真实 OAuth App（callback `http://localhost:28080/login/oauth/github`）完成「授权 → code 换 token → 邮箱匹配本地账号 → 落 `/dashboard`」，`/auth/me` 返回 `github-e2e`；后端经 `HTTPS_PROXY` 访问 github.com
 - 安全修复：公开搜索的**回复**结果原先只按 status 过滤，私有分类下主题的回复可被匿名搜到；现按「公开分类 + 已发布主题 + 非组织主题」过滤（与主题分支一致）。真实数据验证：私有回复 total=0、公开回复 total=1
+- AI 历史与反馈：`GET /assistant/history`（仅元数据，不含提示词/正文）+ `POST /assistant/feedback`（up/down，只能评价本人调用）；助手页回答后可直接评价，历史列表可补评；`verify_ai_history_audit.py` 8/8
+- 操作审计：2FA 开关、分类权限矩阵/删除、举报处置/删除、插件下载接入 `sys_oper_log`（模块/操作人/IP/参数脱敏/结果）；setup 与恢复码接口刻意不接（响应含密钥/明文码）
 - 互动 5 类：👍😮🎉💡❤️，同一用户对同一目标只保留一种（切换自动清除旧类型）；汇总接口返回 kinds/myKinds，旧 `mine/count` 兼容；`verify_reactions_queue_quota.py` 覆盖
 - 审核队列：`/review-queue` 页面 + `GET /reports/queue`（状态/类型筛选、状态计数、pageSize 上限 100），支持 AI 建议与隐藏/删除/驳回；复用举报状态机，不新建队列表
 - AI 配额：每人每日默认 200 次（`NEXFORUM_AI_DAILY_QUOTA`，0=不限），超限 429 `ai.daily_limit`；助手页显示今日用量/token；失败不计数
@@ -114,7 +116,7 @@
 - 时区：日期/时间统一按用户偏好时区（个人中心/偏好页 `nex-timezone`）格式化；跨时区渲染已用 Playwright 验证
 - 安全加固：2FA 开启/关闭需当前密码复验、OTP 连续失败 5 次锁 15 分钟、敏感接口限流；邮箱验证状态不再被重发/用户更新重置；插件市场增加连接期 IP 复检（防 DNS rebinding）、安装命令路径转义
 - 管理端 i18n：ja/ar 补齐 1433 条框架文案（GLM 批量翻译 + 占位符校验 + 人工核对高频词），`verify_admin_i18n.py` **28/28**（侧栏分组、/system/user、/system/role、/system/dict、RTL、无英文残留）
-- 国际化：语言切换/RTL 冒烟 **8/8**；邮件退订 **5/5**；互动/队列/配额 **14/14**；管理端 i18n **28/28**；2FA 恢复码 **9/9**；AI 翻译 **6/6**；插件市场 **16/16**；AI 起稿+时区 **7/7**（页面级日/阿文案已翻译）（ar 为 rtl 且无横向溢出、ja 为 ltr、html lang 正确）；邮件模板 ja/ar 单测通过
+- 国际化：语言切换/RTL 冒烟 **8/8**；邮件退订 **5/5**；互动/队列/配额 **14/14**；AI 历史/审计 **8/8**；管理端 i18n **28/28**；2FA 恢复码 **9/9**；AI 翻译 **6/6**；插件市场 **16/16**；AI 起稿+时区 **7/7**（页面级日/阿文案已翻译）（ar 为 rtl 且无横向溢出、ja 为 ltr、html lang 正确）；邮件模板 ja/ar 单测通过
 - SBOM：710 个组件（Go 161、npm 549）
 - 压测（升级后、预热 100@5 再测 200@10）：**200/200 成功，QPS 145，P95 517ms，P99 866ms，失败率 0%**
 - 安全扫描：govulncheck **0 个可达漏洞**（已升级 `pgx 5.9.2`、`x/net 0.60.0`、`x/text 0.42.0`、`x/crypto 0.57.0` 等；Go 1.27.3 构建）

@@ -5,6 +5,7 @@ import (
 	"gorm.io/gorm"
 
 	"nexforum--git/core"
+	logmod "nexforum--git/modules/log"
 )
 
 // 与 internal/modules/modules.go 里的空导入配合：init 注册，main.go 不用再改。
@@ -13,6 +14,17 @@ func init() { core.RegisterBuiltin(module{}) }
 type module struct{}
 
 func (module) Name() string { return "category" }
+
+// audit 在请求时再取 Default()（业务模块 init 早于内置 log 模块）；模块被停用时直接放行。
+func audit(typ string) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		if s := logmod.Default(); s != nil {
+			s.Middleware("category", typ)(c)
+			return
+		}
+		c.Next()
+	}
+}
 
 // 建表不用写代码：migrations/business/<引擎>/001_category.sql 由框架迁移运行器在启动时自动执行（重启服务即可）。
 
@@ -34,7 +46,7 @@ func (module) Register(r *gin.RouterGroup, d *core.Deps) {
 	r.POST("/categories", core.Perm("category:edit"), h.Create)
 	r.PUT("/categories/sort", core.Perm("category:edit"), h.Sort)
 	r.PUT("/categories/:id", core.Perm("category:edit"), h.Update)
-	r.PUT("/categories/:id/permissions", core.Perm("category:edit"), h.SavePermissions)
-	r.DELETE("/categories/:id", core.Perm("category:delete"), h.Delete)
-	r.DELETE("/categories", core.Perm("category:delete"), h.DeleteBatch)
+	r.PUT("/categories/:id/permissions", core.Perm("category:edit"), audit("permissions"), h.SavePermissions)
+	r.DELETE("/categories/:id", core.Perm("category:delete"), audit("delete"), h.Delete)
+	r.DELETE("/categories", core.Perm("category:delete"), audit("batch_delete"), h.DeleteBatch)
 }

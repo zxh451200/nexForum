@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '@/framework/request/http'
 
 export interface AssistantStatus {
@@ -7,6 +7,7 @@ export interface AssistantStatus {
 }
 
 export interface ChatAnswer {
+  usageId: string
   content: string
   model: string
   totalTokens: number
@@ -21,6 +22,7 @@ export interface RAGCitation {
 }
 
 export interface RAGAnswer {
+  usageId: string
   answer: string
   noAnswer: boolean
   citations: RAGCitation[]
@@ -70,4 +72,48 @@ export function useAsk() {
   return useMutation({
     mutationFn: (question: string) => api.post<RAGAnswer>('/assistant/ask', { question }),
   })
+}
+
+
+export interface AIHistoryItem {
+  id: string
+  kind: string
+  model: string
+  totalTokens: number
+  latencyMs: number
+  success: boolean
+  errorCode?: string
+  createdAt: string
+  rating?: string
+}
+
+export interface AIHistory {
+  list: AIHistoryItem[]
+  total: number
+  page: number
+  pageSize: number
+}
+
+export function useAIHistory(enabled = true, page = 1, pageSize = 8) {
+  return useQuery({
+    queryKey: ['assistant', 'history', page, pageSize],
+    queryFn: () => api.get<AIHistory>('/assistant/history', { page, pageSize }, { silent: true }),
+    enabled,
+  })
+}
+
+export function useAIFeedback() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ usageId, rating, comment }: { usageId: string; rating: 'up' | 'down'; comment?: string }) =>
+      api.post('/assistant/feedback', { usageId, rating, comment }, { silent: true }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['assistant', 'history'] }),
+  })
+}
+
+export function errorMessage(e: unknown, fallback: string) {
+  if (e && typeof e === 'object' && 'message' in e && typeof (e as { message?: unknown }).message === 'string') {
+    return (e as { message: string }).message
+  }
+  return fallback
 }

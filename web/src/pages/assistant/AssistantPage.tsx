@@ -7,6 +7,7 @@ import { Button } from '@/framework/ui/button'
 import { Input } from '@/framework/ui/input'
 import { Textarea } from '@/framework/ui/textarea'
 import { useAsk, useAssistantStatus, useChat, useSummarize, useAssistantQuota } from './api'
+import { AssistantHistory, FeedbackButtons } from './AssistantHistory'
 
 export default function AssistantPage() {
   const { t } = useTranslation()
@@ -94,7 +95,10 @@ export default function AssistantPage() {
             </Button>
           </div>
           {chat.data && (
-            <div className="rounded bg-muted p-3 text-sm whitespace-pre-wrap">{chat.data.content}</div>
+            <div className="space-y-2">
+              <div className="rounded bg-muted p-3 text-sm whitespace-pre-wrap">{chat.data.content}</div>
+              <FeedbackButtons usageId={chat.data.usageId} />
+            </div>
           )}
         </section>
 
@@ -113,7 +117,10 @@ export default function AssistantPage() {
             </Button>
           </div>
           {summarize.data && (
-            <div className="rounded bg-muted p-3 text-sm whitespace-pre-wrap">{summarize.data.content}</div>
+            <div className="space-y-2">
+              <div className="rounded bg-muted p-3 text-sm whitespace-pre-wrap">{summarize.data.content}</div>
+              <FeedbackButtons usageId={summarize.data.usageId} />
+            </div>
           )}
         </section>
 
@@ -136,6 +143,7 @@ export default function AssistantPage() {
               <div className="rounded bg-muted p-3 text-sm whitespace-pre-wrap">
                 {ask.data.noAnswer ? t('assistant.noAnswer') : ask.data.answer}
               </div>
+              <FeedbackButtons usageId={ask.data.usageId} />
               {ask.data.citations.length > 0 && (
                 <div className="rounded border border-border p-3 text-sm">
                   <div className="mb-1 text-xs text-muted-foreground">{t('assistant.citations')}</div>
@@ -152,6 +160,7 @@ export default function AssistantPage() {
           )}
         </section>
       </div>
+      <AssistantHistory enabled={enabled} />
     </PageContainer>
   )
 }
