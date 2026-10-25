@@ -90,7 +90,7 @@ make web       # cd web && npm run dev
 - 真实外部服务凭据：SMTP、LLM、GitHub OAuth 已用真实凭据验证；Google OAuth 仍需在 Google Cloud 创建客户端；语义检索需配置 `NEXFORUM_EMBEDDING_*`（账号余额不足，当前 503 降级）
 - 依赖安全：已升级 `pgx 5.9.2`、`x/net 0.60.0`、`x/text 0.42.0` 等并以 Go 1.27.3 构建，govulncheck 0 可达漏洞；合并区 go.mod 变更需在框架升级时核对保留
 - 性能：预热后 200@10 压测 0 失败、QPS 145、P95 517ms；生产仍需按规模复测
-- 语言：ja-JP / ar-SA 已接入并可切换（ar 为 RTL），但日/阿文案为初稿，需人工校对后再作为正式文案
+- 语言：ja-JP / ar-SA 已接入并可切换（ar 为 RTL）；页面级、框架管理模块与侧栏分组均已本地化（机器翻译 + 占位符校验 + 页面验收），数据库字典项等业务数据仍为种子中文
 - Docker：本机无 Docker，compose 未实跑
 - pgvector：非必需（语义检索使用应用侧 embedding + Go cosine）；如需库内向量索引可另行启用
 - 主题合并不可撤销、无 unmerge

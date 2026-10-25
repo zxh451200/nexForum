@@ -9,5 +9,19 @@
     "twoFactorCode": "Two-factor code",
     "otpPlaceholder": "Enter the 6-digit code",
     "emailUnverified": "Your email is not verified. Check your inbox and try again."
+  },
+  "plugin": {
+    "menu": "Plugins",
+    "btn": {
+      "license": "Import license"
+    }
+  },
+  "sysMenu": {
+    "btn": {
+      "edit": "Edit"
+    }
+  },
+  "sysConfig": {
+    "menu": "System config"
   }
 }

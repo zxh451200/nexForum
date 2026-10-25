@@ -729,3 +729,11 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - 刻意不做：运行时加载/执行第三方代码（框架要求编译进二进制）、自动解压、自动启用。下载后仍需 `go run ./cmd/nexadmin plugin install <zip>` + 重新编译重启。
 - 验证：`verify_market_ui.py` 16/16（目录、下载、文件哈希、坏包 400 且不落盘、非超管 403、UI 弹窗与命令）；页面 37/37、i18n 8/8 回归通过。
 - 仍未做：主题市场（主题资源同样编译进二进制，未设计运行时安装）；目录签名（当前依赖 HTTPS + 固定 sha256）。
+
+
+### 2026-10-25 续：管理端 ja/ar 框架文案（已完成 ✅）
+
+- 现状根因不是“回退”，而是 `web/src/locales/ja-JP.json`、`ar-SA.json` 里 1444 条框架键直接拷贝了英文。
+- 处理：以框架 en-US 为源，用 GLM（glm-4-flash，逐批 JSON 校验 + 占位符一致性校验 + 失败二分重试）翻译 1433 条；补 `plugin.menu`、`plugin.btn.license`、`sysMenu.btn.edit` 三个所有语言都缺的键；区分 `sysConfig.menu` 与 `settings.menu`（ja/ar 原先都叫“系统设置”）；统一 ar 的 `dict` 术语（قواميس）与 backup/cacheMonitor/sso/tenantPkg 的菜单/标题。
+- 结果：ja/ar 各 1636 键，含目标文字的值 1588 / 1602；`verify_admin_i18n.py` **28/28**（侧栏分组、三个管理页标题、无英文短语、ar RTL 无横向溢出、无异常 console error），页面 37/37、i18n 8/8 回归通过。
+- 未处理：`sys_dict` 等业务数据里的字典项名称仍是种子中文（属于内容而非 UI 文案）；ar 复数规则尚未补 `_zero/_two/_few/_many`（缺省走 `_other`）。

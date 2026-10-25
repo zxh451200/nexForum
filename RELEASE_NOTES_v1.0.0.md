@@ -9,8 +9,8 @@
 
 | 平台 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|
-| Windows amd64 | `bin/nexforum-server` | 33 MB | `ec54622ea3f2dc347369f179e54c48c21e65c337494124b8ee5636d99e0c3512` |
-| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `c06245a218dcadc0761a5677e07310e25f69a796c6aa97a5b08c6c79cf276c38` |
+| Windows amd64 | `bin/nexforum-server` | 33 MB | `4e9ccbeae8d1ff8ea8b692a65836def5a2dd25600e82ee33f8be33957c5a7039` |
+| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `ed1e3d829382677dc70183e11ee412357d63d7cb114c9219ce1ca906f203317e` |
 
 产物已嵌入前端 `web/dist`（`-tags embedweb`）并强制 `VITE_MOCK=false`，单进程即可提供 SPA + API。
 构建脚本：`VERSION=1.0.0 ./build-release.sh`。
@@ -106,6 +106,7 @@
 - 第三方 OIDC：本地 Dex issuer/client 完成授权码+PKCE，Dex 登录后进入 `/dashboard`，token 正常签发（`verify_oidc.py` PASS）
 - GitHub OAuth：真实 OAuth App（callback `http://localhost:28080/login/oauth/github`）完成「授权 → code 换 token → 邮箱匹配本地账号 → 落 `/dashboard`」，`/auth/me` 返回 `github-e2e`；后端经 `HTTPS_PROXY` 访问 github.com
 - 安全修复：公开搜索的**回复**结果原先只按 status 过滤，私有分类下主题的回复可被匿名搜到；现按「公开分类 + 已发布主题 + 非组织主题」过滤（与主题分支一致）。真实数据验证：私有回复 total=0、公开回复 total=1
+- 管理端 i18n：ja/ar 补齐 1433 条框架文案（GLM 批量翻译 + 占位符校验 + 人工核对高频词），`verify_admin_i18n.py` **28/28**（侧栏分组、/system/user、/system/role、/system/dict、RTL、无英文残留）
 - 国际化：语言切换/RTL 冒烟 **8/8**（页面级日/阿文案已翻译）（ar 为 rtl 且无横向溢出、ja 为 ltr、html lang 正确）；邮件模板 ja/ar 单测通过
 - SBOM：710 个组件（Go 161、npm 549）
 - 压测（升级后、预热 100@5 再测 200@10）：**200/200 成功，QPS 145，P95 517ms，P99 866ms，失败率 0%**
@@ -114,7 +115,7 @@
 
 ## 已知限制
 1. **pgvector 未启用**：语义检索使用应用侧 embedding + cosine（无需 pgvector）；数据量大时可再评估库内向量索引。
-2. **日/阿文案范围**：页面级与框架核心分组已人工翻译；管理端部分框架分组仍为英文回退，可按需继续翻译。
+2. **日/阿文案范围**：页面级、框架 39 个管理模块与侧栏分组已全部本地化（ja/ar 各 1636 个键，占位符一致性校验通过）；数据库内的字典项名称属于内容数据，仍是种子时写入的中文。
 3. **SMTP/LLM/OIDC/GitHub 已真实验证**：QQ SMTP 465 发出验证/订阅/摘要邮件；GLM 4.7 Flash 完成对话/摘要/RAG（引用 Nebula [1]），繁忙自动回退 `glm-4-flash`；本地 Dex OIDC 完成授权码+PKCE 全链路登录；GitHub OAuth App 完成真实授权登录。Embedding 因余额不足（1113）未启用，语义检索 503；Google OAuth 仍需 Google Cloud 侧创建客户端。
 4. **Docker 未实跑**：本机无 Docker；`deploy/` 下 compose 配置未在本版本执行验证。
 5. **主题合并不可撤销**：无 unmerge；源主题包含投票时拒绝合并。

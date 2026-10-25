@@ -11,5 +11,19 @@
     "twoFactorCode": "动态验证码",
     "otpPlaceholder": "请输入 6 位动态验证码",
     "emailUnverified": "邮箱未验证，请查收验证邮件后重试"
+  },
+  "plugin": {
+    "menu": "插件管理",
+    "btn": {
+      "license": "导入授权"
+    }
+  },
+  "sysMenu": {
+    "btn": {
+      "edit": "编辑"
+    }
+  },
+  "sysConfig": {
+    "menu": "系统参数"
   }
 }
