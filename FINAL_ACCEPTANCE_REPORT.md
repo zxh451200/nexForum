@@ -21,6 +21,8 @@
 | 路由覆盖 | `python data/ops/check_routes_openapi.py` | ✅ 130/130 internal 路由有契约 |
 | 迁移 | 启动日志 + 数据库计数 | ✅ 70 个已执行；81 张表（含 `biz_user_2fa_recovery`） |
 | 漏洞扫描 | `govulncheck ./...` | ✅ 0 个可达漏洞（1 个依赖漏洞未被调用） |
+| 许可证 | `go run ./data/ops/licensecheck` | ✅ 127 项，deny=0（2 项 MPL-2.0 warn） |
+| SBOM | `go run ./data/ops/sbom ...` | ✅ 710 组件（Go 161 / npm 549） |
 | 压测 | `go run ./data/ops/loadtest ... 200@10` | ✅ 200/200、QPS 511、P95 32ms（预热 100@5） |
 
 ## 二、浏览器级验收（Playwright，真实后端 + 嵌入 SPA）
@@ -71,7 +73,7 @@
 5. **数据本地化**：`sys_dict` 等种子数据仍是中文（属于内容，不是 UI 文案）。
 6. **框架差异**：未使用 sqlc / OTel / outbox，沿用框架 GORM 架构；`biz_` 前缀在历史迁移中未完全统一。
 7. **AI 链路偶发超时**：智谱高峰期 20s 超时/1305 时自动回退一次，仍可能返回 502/504；E2E 有重试，属上游波动。
-8. **SBOM 为 2026-10-25 数据**（710 组件）；本轮未新增依赖。压测已于 2026-10-26 复测（QPS 511、P95 32ms）。
+8. **SBOM 已按 2026-10-26 依赖重生成**（710 组件，无新增）；压测同日复测（QPS 511、P95 32ms）。
 
 ## 六、发布产物
 
