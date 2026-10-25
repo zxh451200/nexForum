@@ -2031,6 +2031,19 @@ paths:
       summary: 重新发送邮箱验证邮件
       responses:
         '200': { $ref: '#/components/responses/Ok' }
+  /public/email/unsubscribe:
+    get:
+      tags: [Public, Notification]
+      summary: 邮件一键退订（HMAC token，关闭对应邮件开关）
+      security: []
+      parameters:
+        - { name: token, in: query, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: HTML 结果页
+          content:
+            text/html:
+              schema: { type: string }
   /public/email/verify:
     get:
       tags: [Public, Security]

@@ -748,4 +748,12 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - AI 起稿：`POST /assistant/write-suggestion`（严格 JSON、失败重试一次、正文长度校验）+ 发帖页 UI；真实 GLM 验证 7/7（含两个时区渲染差异断言）。
 - ar 复数：补 `_zero/_two/_few/_many/_other`（分钟/次数）。
 - OpenAPI：新增 plugin-market 2 条、2FA recovery 2 条、write-suggestion 1 条；`check_openapi.py` 132 路径/185 操作。
-- 仍未做（如实记录）：邮件退订链接、审核队列表（现有举报/申诉覆盖）、5 类 reaction 扩展、sqlc/OTel/outbox（与框架 GORM 架构偏离，已在 ADR 记录）、`sys_dict` 数据仍是种子中文、主题市场（资源编译进二进制）。
+- 仍未做（如实记录）：审核队列表（现有举报/申诉覆盖）、5 类 reaction 扩展、sqlc/OTel/outbox（与框架 GORM 架构偏离，已在 ADR 记录）、`sys_dict` 数据仍是种子中文、主题市场（资源编译进二进制）。
+
+
+### 2026-10-26 续：邮件一键退订（已完成 ✅）
+
+- 通知邮件（回复/提及/订阅/摘要）附带 HMAC 签名退订链接，180 天有效；`NEXFORUM_UNSUBSCRIBE_SECRET` 未设置时落 `data/unsubscribe.secret`（0600）。
+- `GET /api/v1/public/email/unsubscribe?token=` 关闭对应邮件开关，返回 zh/ja/ar/en 结果页；坏签名/过期链接安全失败。
+- 顺带修复摘要邮件未按 `notifyDigestEmail` 拦截的问题。
+- 验证：`data/e2e/verify_unsubscribe.py` 5/5；OpenAPI 133 路径 / 186 操作。

@@ -93,8 +93,16 @@ func sendMailJob(db *gorm.DB, sender mailpkg.Sender, job mailJob, log *zap.Logge
 		if !prefs.NotifySubscriptionEmail {
 			return
 		}
+	case "digest":
+		if !prefs.NotifyDigestEmail {
+			return
+		}
 	}
-	subject, text, htmlBody := mailpkg.Render(prefs.Locale, job.Kind, job.Title, job.Content)
+	content := job.Content
+	if link := UnsubscribeURL(ctx, job.Recipient, job.Kind); link != "" {
+		content += "\n\n" + unsubscribeLabel(prefs.Locale) + ": " + link
+	}
+	subject, text, htmlBody := mailpkg.Render(prefs.Locale, job.Kind, job.Title, content)
 	if err := sender.Send(ctx, mailpkg.Message{To: user.Email, Subject: subject, Text: text, HTML: htmlBody}); err != nil {
 		if log != nil {
 			log.Warn("notification mail failed", zap.String("kind", job.Kind), zap.Error(err))

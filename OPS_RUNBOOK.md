@@ -355,3 +355,11 @@ NEXFORUM_PLUGIN_INBOX=data/plugin-inbox  # 可选：下载落盘目录
 - 结果通过 `POST /assistant/translate-topic` 生成，并写入主题译文表（provider=ai）。
 - 依赖 `sys_setting(section=ai)` 的模型配置；失败返回 502/503，不影响原文浏览。
 - 若后端为 GitHub/Google 配了 `HTTPS_PROXY`，务必把国内 AI 域名放进 `NO_PROXY`（如 `.bigmodel.cn`），否则 AI 请求会被代理拦截并报 502。
+
+
+## 18. 邮件一键退订
+
+- 通知/订阅/摘要邮件底部会带一条 `.../api/v1/public/email/unsubscribe?token=...`；有效期 180 天。
+- 签名密钥优先 `NEXFORUM_UNSUBSCRIBE_SECRET`；未设置时首次使用会在 `data/unsubscribe.secret` 生成（0600）。多实例部署务必统一 env，否则各实例链接互不通用。
+- 用户点链接后只关闭对应类别的邮件开关；站内通知不受影响。重新开启走「偏好设置」。
+- 邮箱验证邮件不带退订链接（属于账号安全邮件）。

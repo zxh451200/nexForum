@@ -32,6 +32,7 @@ func (module) Register(r *gin.RouterGroup, d *core.Deps) {
 	}
 	h := NewHandler(NewService(d.DB))
 	// 当前用户自己的通知：只要求登录，无需管理权限。单数前缀避免与 /notifications/:id 路由参数冲突。
+	d.Public.GET("/public/email/unsubscribe", h.Unsubscribe)
 	r.GET("/notification/mine", h.Mine)
 	r.GET("/notification/unread-count", h.UnreadCount)
 	r.GET("/notification/stream", h.Stream)

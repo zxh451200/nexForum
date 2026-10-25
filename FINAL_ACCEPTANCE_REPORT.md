@@ -17,7 +17,7 @@
 | 前端类型 | `npx tsc --noEmit` | ✅ 通过 |
 | 前端 Lint | `npx eslint src/pages/... src/lib` | ✅ 0 error / 0 warning（改动范围） |
 | 前端构建 | `VITE_MOCK=false npm run build` | ✅ 通过 |
-| OpenAPI | `python data/ops/check_openapi.py` | ✅ 132 路径 / 185 操作 |
+| OpenAPI | `python data/ops/check_openapi.py` | ✅ 133 路径 / 186 操作 |
 | 迁移 | 启动日志 + 数据库计数 | ✅ 68 个已执行；80 张表（含 `biz_user_2fa_recovery`） |
 | 漏洞扫描 | `govulncheck ./...` | ✅ 0 个可达漏洞（1 个依赖漏洞未被调用） |
 
@@ -32,9 +32,10 @@
 | AI 翻译 | `data/e2e/verify_translate_ui.py` | **6/6** |
 | 插件市场 | `data/e2e/verify_market_ui.py` | **16/16**（本地目录服务 + http 白名单模式） |
 | AI 起稿 + 时区 | `data/e2e/verify_ai_write_timezone.py` | **7/7** |
+| 邮件退订 | `data/e2e/verify_unsubscribe.py` | **5/5** |
 | OIDC 登录 | `data/e2e/verify_oidc.py` | PASS（本地 Dex） |
 
-合计 **111 项浏览器断言通过**，截图在 `data/e2e/screenshots/`。
+合计 **116 项断言通过**（其中退订为 API/HTML 断言），截图在 `data/e2e/screenshots/`。
 
 ## 三、真实外部联调（凭证只在环境变量 / 本地 `data/`）
 
@@ -63,7 +64,7 @@
 4. **主题市场**：主题资源编译进二进制，未提供运行时安装（未在代码中承诺）。
 5. **数据本地化**：`sys_dict` 等种子数据仍是中文（属于内容，不是 UI 文案）。
 6. **框架差异**：未使用 sqlc / OTel / outbox，沿用框架 GORM 架构；`biz_` 前缀在历史迁移中未完全统一。
-7. **未实现（文档提及但未做）**：邮件退订链接、独立审核队列（举报/申诉已覆盖）、5 类 reaction 扩展。
+7. **未实现（文档提及但未做）**：独立审核队列（举报/申诉已覆盖）、5 类 reaction 扩展。
 8. **压测/SBOM 为 2026-10-25 数据**（200@10 零失败、QPS 145、P95 517ms；SBOM 710 组件），本轮未重跑。
 
 ## 六、发布产物

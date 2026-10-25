@@ -30,7 +30,7 @@
 - [ ] 校验二进制 SHA-256（与发布说明一致）
   ```bash
   sha256sum bin/nexforum-server-linux-amd64
-  # 1c87b4f0639a45331149a63244adbd9c7b6b60ac962143c13be2e492f6719ba0
+  # 1500ce4dbbc4fe4c2bd28ffb70e33481ffb8f84907dc4640bf830d1fd8597074
   ```
 - [ ] 制品冒烟（本机或预发）：`/`、公开门户、sitemap、robots、登录接口均 200
 - [ ] 记录构建工具链版本（本版本：Go 1.27.3 / Node v26.11.1 / PostgreSQL 18.6）
