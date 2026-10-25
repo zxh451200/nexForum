@@ -1,0 +1,80 @@
+{
+  "userAdmin": {
+    "menu": "用户处罚管理",
+    "description": "查询用户并管理警告、禁言与封禁。",
+    "notice": {
+      "title": "谨慎操作",
+      "description": "警告与处罚会立即生效并记录在用户档案中，请确认原因与期限后再提交。"
+    },
+    "lookup": {
+      "label": "用户 ID",
+      "placeholder": "输入用户 ID（雪花字符串）",
+      "hint": "输入用户 ID 后加载该用户的警告与处罚记录。",
+      "load": "加载",
+      "required": "请输入用户 ID",
+      "invalid": "用户 ID 应为 1–20 位数字",
+      "current": "当前用户",
+      "promptTitle": "尚未选择用户",
+      "promptDesc": "在上方输入用户 ID 并点击加载。"
+    },
+    "warning": {
+      "title": "警告记录",
+      "description": "警告会记录在用户档案中，不影响登录与发言。",
+      "records": "历史警告",
+      "empty": "该用户还没有警告记录",
+      "reason": "警告原因",
+      "reasonPlaceholder": "填写 5–500 字的警告原因",
+      "reasonHint": "5–500 字",
+      "add": "添加警告",
+      "added": "警告已添加",
+      "addFailed": "警告添加失败，请稍后重试",
+      "loadFailed": "警告记录加载失败",
+      "validation": {
+        "min": "原因至少 5 个字",
+        "max": "原因不能超过 500 个字"
+      }
+    },
+    "sanction": {
+      "title": "处罚记录",
+      "description": "禁言可设置截止时间，封禁需手动撤销。",
+      "records": "历史处罚",
+      "empty": "该用户还没有处罚记录",
+      "kind": {
+        "label": "处罚类型",
+        "suspend": "禁言",
+        "ban": "封禁"
+      },
+      "reason": "处罚原因",
+      "reasonPlaceholder": "填写 5–500 字的处罚原因",
+      "reasonHint": "5–500 字",
+      "expiresAt": "截止时间",
+      "expiresPlaceholder": "选择截止时间（可选）",
+      "expiresHint": "仅禁言支持截止时间，留空表示永久。",
+      "add": "添加处罚",
+      "added": "处罚已添加",
+      "addFailed": "处罚添加失败，请稍后重试",
+      "loadFailed": "处罚记录加载失败",
+      "expires": "截止：{{time}}",
+      "revoke": "撤销",
+      "revokeTitle": "撤销处罚",
+      "revokeConfirm": "撤销后该处罚立即失效，确定继续吗？",
+      "revoked": "处罚已撤销",
+      "revokeFailed": "撤销失败，请稍后重试",
+      "status": {
+        "active": "生效中",
+        "expired": "已过期",
+        "revoked": "已撤销"
+      },
+      "validation": {
+        "min": "原因至少 5 个字",
+        "max": "原因不能超过 500 个字",
+        "expiresFuture": "截止时间必须晚于当前时间"
+      }
+    },
+    "forbidden": "无权访问用户处罚管理",
+    "forbiddenDesc": "你需要举报处理权限（report:edit）才能管理用户警告与处罚。",
+    "userNotFound": "未找到该用户",
+    "loadFailedDesc": "请检查网络连接后重试。",
+    "retry": "重试"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "userAdmin": {
+    "menu": "ユーザー処分管理",
+    "description": "ユーザーを検索し、警告・投稿停止・BAN を管理します。",
+    "notice": {
+      "title": "慎重に操作してください",
+      "description": "警告と処分は即座に有効になり、ユーザー情報に記録されます。理由と期間を確認してから送信してください。"
+    },
+    "lookup": {
+      "label": "ユーザー ID",
+      "placeholder": "ユーザー ID（スノーフレーク文字列）を入力",
+      "hint": "ユーザー ID を入力すると、そのユーザーの警告と処分履歴を読み込みます。",
+      "load": "読み込む",
+      "required": "ユーザー ID を入力してください",
+      "invalid": "ユーザー ID は 1〜20 桁の数字である必要があります",
+      "current": "現在のユーザー",
+      "promptTitle": "ユーザーが選択されていません",
+      "promptDesc": "上でユーザー ID を入力し、「読み込む」をクリックしてください。"
+    },
+    "warning": {
+      "title": "警告",
+      "description": "警告はユーザー情報に記録され、ログインや投稿には影響しません。",
+      "records": "警告履歴",
+      "empty": "このユーザーにはまだ警告がありません",
+      "reason": "警告理由",
+      "reasonPlaceholder": "理由を 5〜500 文字で入力",
+      "reasonHint": "5〜500 文字",
+      "add": "警告を追加",
+      "added": "警告を追加しました",
+      "addFailed": "警告の追加に失敗しました。しばらくしてから再試行してください。",
+      "loadFailed": "警告の読み込みに失敗しました",
+      "validation": {
+        "min": "理由は 5 文字以上で入力してください",
+        "max": "理由は 500 文字以内で入力してください"
+      }
+    },
+    "sanction": {
+      "title": "処分",
+      "description": "投稿停止には期限を設定できます。BAN は手動で解除する必要があります。",
+      "records": "処分履歴",
+      "empty": "このユーザーにはまだ処分がありません",
+      "kind": {
+        "label": "処分の種類",
+        "suspend": "投稿停止",
+        "ban": "BAN"
+      },
+      "reason": "処分理由",
+      "reasonPlaceholder": "理由を 5〜500 文字で入力",
+      "reasonHint": "5〜500 文字",
+      "expiresAt": "期限",
+      "expiresPlaceholder": "期限を選択（任意）",
+      "expiresHint": "期限を設定できるのは投稿停止のみです。空欄の場合は無期限になります。",
+      "add": "処分を追加",
+      "added": "処分を追加しました",
+      "addFailed": "処分の追加に失敗しました。しばらくしてから再試行してください。",
+      "loadFailed": "処分の読み込みに失敗しました",
+      "expires": "期限：{{time}}",
+      "revoke": "解除",
+      "revokeTitle": "処分を解除",
+      "revokeConfirm": "解除するとこの処分は即座に無効になります。続行しますか？",
+      "revoked": "処分を解除しました",
+      "revokeFailed": "解除に失敗しました。しばらくしてから再試行してください。",
+      "status": {
+        "active": "有効",
+        "expired": "期限切れ",
+        "revoked": "解除済み"
+      },
+      "validation": {
+        "min": "理由は 5 文字以上で入力してください",
+        "max": "理由は 500 文字以内で入力してください",
+        "expiresFuture": "期限は現在より後の日時を指定してください"
+      }
+    },
+    "forbidden": "アクセス権がありません",
+    "forbiddenDesc": "ユーザーの警告と処分を管理するには、通報処理権限（report:edit）が必要です。",
+    "userNotFound": "ユーザーが見つかりません",
+    "loadFailedDesc": "ネットワーク接続を確認して再試行してください。",
+    "retry": "再試行"
+  }
+}

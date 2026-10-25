@@ -1,0 +1,21 @@
+{
+  "assistant": {
+    "menu": "AI 助手",
+    "title": "AI 助手",
+    "enabledModel": "已启用，模型：{{model}}",
+    "disabled": "AI 功能未启用或未配置；配置后可用聊天、摘要与引用问答。",
+    "chat": "对话",
+    "chatPlaceholder": "输入你的问题…",
+    "summarize": "内容摘要",
+    "summarizePlaceholder": "粘贴需要总结的内容…",
+    "run": "生成",
+    "send": "发送",
+    "ask": "引用问答（RAG）",
+    "askPlaceholder": "基于社区公开内容提问…",
+    "askAction": "提问",
+    "noAnswer": "没有找到可引用的社区内容。",
+    "citations": "引用来源",
+    "wiki": "Wiki",
+    "failed": "AI 调用失败，请稍后再试"
+  }
+}

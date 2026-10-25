@@ -1,0 +1,84 @@
+{
+  "appeal": {
+    "menu": "Appeals",
+    "title": "Appeals",
+    "description": "Review appealable content, track your appeals, and handle user appeals.",
+    "tabs": {
+      "mine": "My appeals",
+      "manage": "Appeal review"
+    },
+    "candidate": {
+      "title": "Appealable content",
+      "description": "If you disagree with how the report on the following content was handled, you can submit one appeal.",
+      "empty": "No appealable content",
+      "emptyDesc": "When your topic or reply is hidden or deleted, you can submit an appeal here.",
+      "appeal": "Appeal",
+      "submitted": "Appeal submitted",
+      "resolution": "Resolution",
+      "decidedAt": "Decided at: {{time}}"
+    },
+    "mine": {
+      "title": "My appeals",
+      "description": "Track the status and moderation result of the appeals you submitted.",
+      "empty": "No appeals submitted yet"
+    },
+    "status": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    },
+    "targetType": {
+      "topic": "Topic",
+      "reply": "Reply"
+    },
+    "action": {
+      "hide": "Hidden",
+      "delete": "Deleted",
+      "none": "No action"
+    },
+    "field": {
+      "target": "Target",
+      "status": "Status",
+      "reason": "Reason",
+      "resolution": "Resolution",
+      "report": "Report ID",
+      "createdAt": "Submitted at",
+      "reporter": "Reporter",
+      "targetAuthor": "Target author"
+    },
+    "form": {
+      "appealTitle": "Submit appeal",
+      "reason": "Appeal reason",
+      "reasonPlaceholder": "Explain why you disagree with the decision (10–2000 characters)",
+      "reasonHint": "Enter 10–2000 characters",
+      "reasonMin": "The appeal reason must be at least 10 characters",
+      "reasonMax": "The appeal reason cannot exceed 2000 characters",
+      "submit": "Submit appeal",
+      "acceptTitle": "Accept appeal and restore content",
+      "rejectTitle": "Reject appeal",
+      "acceptDesc": "If the content is currently hidden or deleted, accepting the appeal restores it to published.",
+      "rejectDesc": "Rejecting the appeal does not change the current content status.",
+      "resolution": "Resolution",
+      "resolutionPlaceholder": "Optional: explain the decision to the appellant",
+      "resolutionHint": "Resolution is optional, up to 2000 characters",
+      "resolutionMax": "The resolution cannot exceed 2000 characters",
+      "decideSubmit": "Confirm decision"
+    },
+    "manage": {
+      "filterLabel": "Filter appeals by status",
+      "accept": "Accept",
+      "reject": "Reject",
+      "empty": "No appeals with this status"
+    },
+    "toast": {
+      "submitSuccess": "Appeal submitted",
+      "submitFailed": "Failed to submit the appeal. Please try again.",
+      "decideSuccess": "Appeal decision saved",
+      "decideFailed": "Failed to save the decision. Please try again."
+    },
+    "forbidden": "No access to appeals",
+    "forbiddenDesc": "You need report moderation permission to view this list.",
+    "loadFailed": "Failed to load appeals",
+    "loadFailedDesc": "Check your network connection and try again."
+  }
+}

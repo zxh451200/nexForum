@@ -1,0 +1,84 @@
+{
+  "appeal": {
+    "menu": "異議申し立て",
+    "title": "異議申し立て",
+    "description": "申し立て可能なコンテンツを確認し、自分の申し立てを追跡し、ユーザーからの申し立てを処理します。",
+    "tabs": {
+      "mine": "自分の申し立て",
+      "manage": "申し立ての審査"
+    },
+    "candidate": {
+      "title": "申し立て可能なコンテンツ",
+      "description": "以下のコンテンツに対する通報の処理結果に同意できない場合は、1回だけ異議申し立てを行えます。",
+      "empty": "申し立て可能なコンテンツはありません",
+      "emptyDesc": "トピックや返信が非表示または削除された場合、ここから異議申し立てを行えます。",
+      "appeal": "異議申し立て",
+      "submitted": "異議申し立てを送信しました",
+      "resolution": "処理結果",
+      "decidedAt": "判定日時：{{time}}"
+    },
+    "mine": {
+      "title": "自分の申し立て",
+      "description": "送信した異議申し立てのステータスとモデレーション結果を確認できます。",
+      "empty": "まだ異議申し立てはありません"
+    },
+    "status": {
+      "pending": "保留中",
+      "accepted": "承認",
+      "rejected": "却下"
+    },
+    "targetType": {
+      "topic": "トピック",
+      "reply": "返信"
+    },
+    "action": {
+      "hide": "非表示",
+      "delete": "削除",
+      "none": "対応なし"
+    },
+    "field": {
+      "target": "対象",
+      "status": "ステータス",
+      "reason": "理由",
+      "resolution": "処理結果",
+      "report": "通報 ID",
+      "createdAt": "送信日時",
+      "reporter": "通報者",
+      "targetAuthor": "対象の投稿者"
+    },
+    "form": {
+      "appealTitle": "異議申し立てを送信",
+      "reason": "申し立ての理由",
+      "reasonPlaceholder": "判定に同意できない理由を入力してください（10〜2000文字）",
+      "reasonHint": "10〜2000文字で入力してください",
+      "reasonMin": "申し立ての理由は10文字以上で入力してください",
+      "reasonMax": "申し立ての理由は2000文字以内で入力してください",
+      "submit": "異議申し立てを送信",
+      "acceptTitle": "申し立てを承認してコンテンツを復元",
+      "rejectTitle": "申し立てを却下",
+      "acceptDesc": "コンテンツが現在非表示または削除されている場合、申し立てを承認すると公開状態に復元されます。",
+      "rejectDesc": "申し立てを却下しても、コンテンツの現在のステータスは変わりません。",
+      "resolution": "処理結果",
+      "resolutionPlaceholder": "任意：申し立て者に判定理由を説明します",
+      "resolutionHint": "処理結果は任意です。2000文字以内",
+      "resolutionMax": "処理結果は2000文字以内で入力してください",
+      "decideSubmit": "判定を確定"
+    },
+    "manage": {
+      "filterLabel": "ステータスで申し立てを絞り込む",
+      "accept": "承認",
+      "reject": "却下",
+      "empty": "このステータスの申し立てはありません"
+    },
+    "toast": {
+      "submitSuccess": "異議申し立てを送信しました",
+      "submitFailed": "異議申し立ての送信に失敗しました。もう一度お試しください。",
+      "decideSuccess": "判定を保存しました",
+      "decideFailed": "判定の保存に失敗しました。もう一度お試しください。"
+    },
+    "forbidden": "異議申し立てへのアクセス権がありません",
+    "forbiddenDesc": "この一覧を表示するには通報のモデレーション権限が必要です。",
+    "loadFailed": "異議申し立ての読み込みに失敗しました",
+    "loadFailedDesc": "ネットワーク接続を確認して、もう一度お試しください。"
+  }
+}

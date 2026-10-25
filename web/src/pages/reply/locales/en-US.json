@@ -1,0 +1,22 @@
+{
+  "reply": {
+    "menu": "Reply",
+    "description": "Manage reply",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add reply",
+      "edit": "Edit reply"
+    },
+    "field": {
+      "topicId": "Topic Id",
+      "authorId": "Author Id",
+      "content": "Content",
+      "parentId": "Parent Id",
+      "status": "Status"
+    },
+    "validation": {
+      "statusRequired": "Status is required"
+    }
+  }
+}

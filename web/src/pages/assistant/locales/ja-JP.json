@@ -1,0 +1,21 @@
+{
+  "assistant": {
+    "menu": "AI アシスタント",
+    "title": "AI アシスタント",
+    "enabledModel": "有効（モデル：{{model}}）",
+    "disabled": "AI が無効か、未設定です。チャット・要約・引用付き Q&A を利用するには設定してください。",
+    "chat": "チャット",
+    "chatPlaceholder": "何でも質問してください…",
+    "summarize": "要約",
+    "summarizePlaceholder": "要約する内容を貼り付けてください…",
+    "run": "生成",
+    "send": "送信",
+    "ask": "引用付き Q&A（RAG）",
+    "askPlaceholder": "公開コミュニティのコンテンツについて質問してください…",
+    "askAction": "質問する",
+    "noAnswer": "引用できるコミュニティのコンテンツが見つかりませんでした。",
+    "citations": "引用",
+    "wiki": "Wiki",
+    "failed": "AI リクエストに失敗しました。もう一度お試しください"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "subscription": {
+    "menu": "自分の購読",
+    "title": "自分の購読",
+    "description": "フォロー中のトピックとカテゴリを管理します。新しい返信やトピックは設定に応じて通知されます。",
+    "filterLabel": "購読の種別で絞り込む",
+    "filter": {
+      "all": "すべて",
+      "topic": "トピック",
+      "category": "カテゴリ"
+    },
+    "type": {
+      "topic": "トピック",
+      "category": "カテゴリ"
+    },
+    "untitled": "対象は削除されました",
+    "subscribedAt": "{{time}} に購読",
+    "open": "トピックを開く",
+    "unsubscribe": "購読を解除",
+    "unsubscribed": "購読を解除しました",
+    "unsubscribeFailed": "購読の解除に失敗しました。もう一度お試しください",
+    "empty": "まだ購読はありません",
+    "emptyDesc": "トピックのページ、またはフォーラムのカテゴリ一覧からカテゴリを購読できます。更新はここに表示されます。",
+    "browse": "フォーラムを見る",
+    "forbidden": "購読を表示できません",
+    "forbiddenDesc": "自分の購読を表示するにはサインインしてください。",
+    "loadFailed": "購読の読み込みに失敗しました",
+    "loadFailedDesc": "接続を確認して、もう一度お試しください。"
+  }
+}

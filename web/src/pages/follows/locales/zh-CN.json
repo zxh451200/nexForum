@@ -1,0 +1,31 @@
+{
+  "follow": {
+    "menu": "关注",
+    "title": "关注",
+    "description": "管理你关注的用户，查看他们的最新动态",
+    "tabs": {
+      "mine": "我的关注",
+      "feed": "关注动态"
+    },
+    "type": {
+      "user": "用户",
+      "topic": "主题",
+      "other": "{{type}}"
+    },
+    "since": "关注于 {{time}}",
+    "unfollow": "取消关注",
+    "unfollowConfirm": "确定要取消关注 {{name}} 吗？",
+    "unfollowed": "已取消关注",
+    "unfollowFailed": "取消关注失败，请稍后重试",
+    "empty": "还没有关注任何用户",
+    "emptyDesc": "在主题页关注作者后，他们就会出现在这里。",
+    "browse": "去论坛逛逛",
+    "feedEmpty": "暂无关注动态",
+    "feedEmptyDesc": "你关注的作者发布新主题后，会在这里展示。",
+    "forbidden": "无权查看关注信息",
+    "forbiddenDesc": "你的账号没有查看关注信息的权限，请联系管理员。",
+    "loadFailed": "关注列表加载失败",
+    "feedLoadFailed": "关注动态加载失败",
+    "loadFailedDesc": "请检查网络连接后重试。"
+  }
+}

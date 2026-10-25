@@ -1,0 +1,39 @@
+{
+  "category": {
+    "menu": "カテゴリ",
+    "description": "カテゴリを管理",
+    "searchPlaceholder": "キーワードを検索",
+    "empty": "データがありません",
+    "action": {
+      "add": "カテゴリを追加",
+      "edit": "カテゴリを編集"
+    },
+    "field": {
+      "name": "名前",
+      "description": "説明",
+      "parentId": "親 ID",
+      "icon": "アイコン",
+      "color": "色",
+      "isPublic": "公開"
+    },
+    "validation": {
+      "nameRequired": "名前は必須です"
+    },
+    "permission": {
+      "action": "権限",
+      "title": "カテゴリ権限",
+      "description": "このカテゴリの閲覧・投稿・返信・モデレーション権限をロールごとに設定します。",
+      "role": "ロール",
+      "canRead": "閲覧",
+      "canPost": "投稿",
+      "canReply": "返信",
+      "canModerate": "管理",
+      "save": "保存",
+      "saveSuccess": "カテゴリ権限を保存しました",
+      "saveFailed": "カテゴリ権限の保存に失敗しました。しばらくしてから再試行してください。",
+      "loadFailed": "カテゴリ権限の読み込みに失敗しました",
+      "empty": "設定できるロールがありません",
+      "retry": "再試行"
+    }
+  }
+}

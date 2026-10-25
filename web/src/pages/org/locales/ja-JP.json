@@ -1,0 +1,33 @@
+{
+  "org": {
+    "menu": "組織",
+    "title": "組織",
+    "description": "組織とメンバーを管理します。組織のトピックはメンバー限定です",
+    "create": "組織を作成",
+    "created": "組織を作成しました",
+    "createFailed": "作成に失敗しました（スラッグが使用中の可能性があります）",
+    "empty": "まだどの組織にも参加していません",
+    "pick": "組織を選択してメンバーを表示",
+    "name": "名前",
+    "slug": "スラッグ",
+    "slugHint": "半角小文字・数字・ハイフン。空欄の場合は名前から自動生成されます",
+    "descriptionLabel": "説明",
+    "nonMember": "非メンバー",
+    "membersCount": "メンバー",
+    "owner": "オーナー",
+    "members": "メンバー",
+    "addMember": "メンバーを追加",
+    "userId": "ユーザー ID",
+    "userIdHint": "ユーザー ID（スノーフレーク文字列）を貼り付けてください",
+    "role": "ロール",
+    "add": "追加",
+    "remove": "削除",
+    "memberAdded": "メンバーを追加／更新しました",
+    "memberRemoved": "メンバーを削除しました",
+    "memberFailed": "操作に失敗しました（権限または不明なユーザー）",
+    "delete": "組織を削除",
+    "deleteConfirm": "この組織を削除しますか？メンバーシップも削除されます。",
+    "deleted": "組織を削除しました",
+    "deleteFailed": "削除に失敗しました（オーナーまたはスーパー管理者のみ）"
+  }
+}

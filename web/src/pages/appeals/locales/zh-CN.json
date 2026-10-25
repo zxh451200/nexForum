@@ -1,0 +1,84 @@
+{
+  "appeal": {
+    "menu": "举报申诉",
+    "title": "举报申诉",
+    "description": "查看可申诉的内容、我的申诉记录，并处理用户申诉。",
+    "tabs": {
+      "mine": "我的申诉",
+      "manage": "申诉处理"
+    },
+    "candidate": {
+      "title": "可申诉内容",
+      "description": "你对以下内容的举报处理结果有异议时，可以提交一次申诉。",
+      "empty": "暂无可申诉内容",
+      "emptyDesc": "当你的主题或回复被隐藏、删除后，可在这里提交申诉。",
+      "appeal": "申诉",
+      "submitted": "已提交申诉",
+      "resolution": "处理说明",
+      "decidedAt": "处理时间：{{time}}"
+    },
+    "mine": {
+      "title": "我的申诉",
+      "description": "查看已提交申诉的状态与管理员处理结果。",
+      "empty": "还没有提交过申诉"
+    },
+    "status": {
+      "pending": "待处理",
+      "accepted": "已通过",
+      "rejected": "已驳回"
+    },
+    "targetType": {
+      "topic": "主题",
+      "reply": "回复"
+    },
+    "action": {
+      "hide": "隐藏",
+      "delete": "删除",
+      "none": "无处置"
+    },
+    "field": {
+      "target": "申诉对象",
+      "status": "状态",
+      "reason": "申诉理由",
+      "resolution": "处理说明",
+      "report": "举报 ID",
+      "createdAt": "提交时间",
+      "reporter": "举报人",
+      "targetAuthor": "目标作者"
+    },
+    "form": {
+      "appealTitle": "提交申诉",
+      "reason": "申诉理由",
+      "reasonPlaceholder": "请说明你对该处理结果的异议（10–2000 字）",
+      "reasonHint": "请填写 10–2000 个字",
+      "reasonMin": "申诉理由至少 10 个字",
+      "reasonMax": "申诉理由不能超过 2000 个字",
+      "submit": "提交申诉",
+      "acceptTitle": "接受申诉并恢复内容",
+      "rejectTitle": "驳回申诉",
+      "acceptDesc": "接受后，若内容当前为隐藏或删除状态，将恢复为已发布。",
+      "rejectDesc": "驳回不会改变内容当前状态。",
+      "resolution": "处理说明",
+      "resolutionPlaceholder": "可选：向申诉人说明处理依据",
+      "resolutionHint": "处理说明可选，最多 2000 个字",
+      "resolutionMax": "处理说明不能超过 2000 个字",
+      "decideSubmit": "确认处理"
+    },
+    "manage": {
+      "filterLabel": "按状态筛选申诉",
+      "accept": "接受",
+      "reject": "驳回",
+      "empty": "暂无该状态的申诉"
+    },
+    "toast": {
+      "submitSuccess": "申诉已提交",
+      "submitFailed": "申诉提交失败，请稍后重试",
+      "decideSuccess": "申诉已处理",
+      "decideFailed": "申诉处理失败，请稍后重试"
+    },
+    "forbidden": "无权查看申诉",
+    "forbiddenDesc": "你需要举报处理权限才能查看此列表。",
+    "loadFailed": "申诉数据加载失败",
+    "loadFailedDesc": "请检查网络连接后重试。"
+  }
+}

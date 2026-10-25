@@ -1,0 +1,25 @@
+{
+  "report": {
+    "menu": "Report",
+    "description": "Manage report",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add report",
+      "edit": "Edit report"
+    },
+    "field": {
+      "targetType": "Target Type",
+      "targetId": "Target Id",
+      "reasonCode": "Reason Code",
+      "reasonText": "Reason Text",
+      "status": "Status",
+      "reporterId": "Reporter Id",
+      "resolvedBy": "Resolved By",
+      "resolution": "Resolution"
+    },
+    "validation": {
+      "targetTypeRequired": "Target Type is required"
+    }
+  }
+}

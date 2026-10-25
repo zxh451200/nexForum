@@ -1,0 +1,80 @@
+{
+  "userAdmin": {
+    "menu": "User sanctions",
+    "description": "Look up a user and manage warnings, suspensions and bans.",
+    "notice": {
+      "title": "Handle with care",
+      "description": "Warnings and sanctions take effect immediately and are recorded on the user profile. Please verify the reason and duration before submitting."
+    },
+    "lookup": {
+      "label": "User ID",
+      "placeholder": "Enter a user ID (snowflake string)",
+      "hint": "Enter a user ID to load that user's warnings and sanctions.",
+      "load": "Load",
+      "required": "User ID is required",
+      "invalid": "User ID must be 1–20 digits",
+      "current": "Current user",
+      "promptTitle": "No user selected",
+      "promptDesc": "Enter a user ID above and click Load."
+    },
+    "warning": {
+      "title": "Warnings",
+      "description": "Warnings are recorded on the user profile and do not affect sign-in or posting.",
+      "records": "Warning history",
+      "empty": "This user has no warnings yet",
+      "reason": "Warning reason",
+      "reasonPlaceholder": "Enter a reason (5–500 characters)",
+      "reasonHint": "5–500 characters",
+      "add": "Add warning",
+      "added": "Warning added",
+      "addFailed": "Failed to add the warning. Please try again.",
+      "loadFailed": "Failed to load warnings",
+      "validation": {
+        "min": "Reason must be at least 5 characters",
+        "max": "Reason cannot exceed 500 characters"
+      }
+    },
+    "sanction": {
+      "title": "Sanctions",
+      "description": "Suspensions can have an expiry time; bans must be revoked manually.",
+      "records": "Sanction history",
+      "empty": "This user has no sanctions yet",
+      "kind": {
+        "label": "Sanction type",
+        "suspend": "Suspend",
+        "ban": "Ban"
+      },
+      "reason": "Sanction reason",
+      "reasonPlaceholder": "Enter a reason (5–500 characters)",
+      "reasonHint": "5–500 characters",
+      "expiresAt": "Expires at",
+      "expiresPlaceholder": "Select an expiry time (optional)",
+      "expiresHint": "Only suspensions support an expiry time. Leave empty for permanent.",
+      "add": "Add sanction",
+      "added": "Sanction added",
+      "addFailed": "Failed to add the sanction. Please try again.",
+      "loadFailed": "Failed to load sanctions",
+      "expires": "Expires: {{time}}",
+      "revoke": "Revoke",
+      "revokeTitle": "Revoke sanction",
+      "revokeConfirm": "The sanction will stop taking effect immediately. Continue?",
+      "revoked": "Sanction revoked",
+      "revokeFailed": "Failed to revoke the sanction. Please try again.",
+      "status": {
+        "active": "Active",
+        "expired": "Expired",
+        "revoked": "Revoked"
+      },
+      "validation": {
+        "min": "Reason must be at least 5 characters",
+        "max": "Reason cannot exceed 500 characters",
+        "expiresFuture": "Expiry time must be in the future"
+      }
+    },
+    "forbidden": "Access denied",
+    "forbiddenDesc": "You need the report management permission (report:edit) to manage user warnings and sanctions.",
+    "userNotFound": "User not found",
+    "loadFailedDesc": "Check your network connection and try again.",
+    "retry": "Retry"
+  }
+}

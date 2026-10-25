@@ -1,0 +1,205 @@
+name: Release Check
+
+# 发布前质量门禁。仓库当前不是 git 仓库，本文件作为可复用的发布模板：
+# 接入真实仓库后按需调整分支、服务与凭据。
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_loadtest:
+        description: "运行负载测试（会启动本地 PostgreSQL 与服务实例）"
+        type: boolean
+        default: false
+      loadtest_url:
+        description: "负载测试目标 URL"
+        type: string
+        default: "http://127.0.0.1:28080/api/v1/public/topics"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (build / vet / test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: gofmt check
+        run: |
+          out=$(gofmt -l .)
+          if [ -n "$out" ]; then
+            echo "Unformatted files:"
+            echo "$out"
+            exit 1
+          fi
+      - name: go vet
+        run: go vet ./...
+      - name: go build
+        run: go build ./...
+      - name: go test
+        run: go test ./...
+
+  frontend:
+    name: Frontend (npm ci / typecheck / build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: typecheck
+        run: npm run typecheck
+      - name: build
+        run: npm run build
+
+  openapi:
+    name: OpenAPI contract check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check pyyaml
+      - name: check openapi.yaml
+        run: python data/ops/check_openapi.py api/openapi/openapi.yaml
+
+  license:
+    name: License check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: install frontend deps (license metadata)
+        working-directory: web
+        run: npm ci
+      - name: go run ./data/ops/licensecheck
+        run: go run ./data/ops/licensecheck
+
+  i18n:
+    name: i18n check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: check locales
+        run: go run ./cmd/nexadmin i18n check --all
+
+  security:
+    name: Security scan (vet / govulncheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: securitycheck.sh
+        run: sh data/ops/securitycheck.sh
+      - name: upload security report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-report
+          path: data/ops/security-report.txt
+          if-no-files-found: ignore
+
+  loadtest:
+    name: Load test (manual)
+    if: github.event_name == 'workflow_dispatch' && inputs.run_loadtest
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: nexforum
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      NEXADMIN_APP_ENV: dev
+      NEXADMIN_SERVER_PORT: "28080"
+      NEXADMIN_DATABASE_TYPE: postgres
+      NEXADMIN_DATABASE_HOST: 127.0.0.1
+      NEXADMIN_DATABASE_PORT: "5432"
+      NEXADMIN_DATABASE_USER: postgres
+      NEXADMIN_DATABASE_PASSWORD: postgres
+      NEXADMIN_DATABASE_NAME: nexforum
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: build server
+        run: go build -o /tmp/nexforum-server ./cmd/server
+      - name: start server
+        run: |
+          /tmp/nexforum-server > nexforum-server.log 2>&1 &
+          echo $! > /tmp/nexforum-server.pid
+          ok=0
+          for i in $(seq 1 60); do
+            if curl -fsS "http://127.0.0.1:28080/healthz" >/dev/null 2>&1; then ok=1; break; fi
+            sleep 1
+          done
+          if [ "$ok" != "1" ]; then
+            echo "server did not become healthy"
+            tail -n 100 nexforum-server.log
+            exit 1
+          fi
+      - name: run load test
+        run: |
+          set -o pipefail
+          go run ./data/ops/loadtest \
+            -url "${{ inputs.loadtest_url }}" \
+            -requests 200 \
+            -concurrency 10 \
+            -timeout 10s | tee loadtest-result.txt
+      - name: stop server
+        if: always()
+        run: |
+          if [ -f /tmp/nexforum-server.pid ]; then
+            kill "$(cat /tmp/nexforum-server.pid)" 2>/dev/null || true
+          fi
+      - name: upload logs and result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: loadtest-result
+          path: |
+            loadtest-result.txt
+            nexforum-server.log
+          if-no-files-found: ignore

@@ -1,0 +1,39 @@
+{
+  "category": {
+    "menu": "Category",
+    "description": "管理Category",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增Category",
+      "edit": "编辑Category"
+    },
+    "field": {
+      "name": "Name",
+      "description": "Description",
+      "parentId": "Parent Id",
+      "icon": "Icon",
+      "color": "Color",
+      "isPublic": "Is Public"
+    },
+    "validation": {
+      "nameRequired": "Name不能为空"
+    },
+    "permission": {
+      "action": "权限",
+      "title": "分类权限",
+      "description": "为角色设置该分类的读取、发帖、回复和审核权限。",
+      "role": "角色",
+      "canRead": "读取",
+      "canPost": "发帖",
+      "canReply": "回复",
+      "canModerate": "审核",
+      "save": "保存",
+      "saveSuccess": "分类权限已保存",
+      "saveFailed": "分类权限保存失败，请稍后重试",
+      "loadFailed": "分类权限加载失败",
+      "empty": "暂无可配置的角色",
+      "retry": "重试"
+    }
+  }
+}

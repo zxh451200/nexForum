@@ -1,0 +1,57 @@
+{
+  "merge": {
+    "menu": "Topic merge",
+    "title": "Topic merge",
+    "description": "Move replies from a source topic into a target topic while keeping a redirect record. Super administrators only.",
+    "superOnly": {
+      "title": "Super administrator required",
+      "description": "Topic merge moves replies and clears the source topic's interaction data. Only super administrators can perform it."
+    },
+    "form": {
+      "title": "Merge settings"
+    },
+    "field": {
+      "sourceId": "Source topic",
+      "targetId": "Target topic"
+    },
+    "placeholder": {
+      "source": "Search and select the source topic",
+      "target": "Search and select the target topic"
+    },
+    "preview": {
+      "replies": "{{count}} published replies",
+      "failed": "Failed to load topic"
+    },
+    "conditions": {
+      "title": "When merge is not allowed",
+      "exists": "Both topics must exist and must not be deleted.",
+      "self": "The source and target cannot be the same topic.",
+      "poll": "Topics that contain a poll cannot be merged; resolve the poll first.",
+      "targetMerged": "A topic that has already been merged cannot be the target.",
+      "super": "Only super administrators can merge topics."
+    },
+    "action": {
+      "submit": "Merge topics",
+      "pending": "Merging…",
+      "failed": "Merge failed"
+    },
+    "confirm": {
+      "title": "Merge these topics?",
+      "description": "Replies from source {{sourceId}} will move to target {{targetId}}, and the source topic's interaction data will be cleared. This cannot be undone."
+    },
+    "result": {
+      "title": "Merge complete",
+      "success": "Topics merged",
+      "summary": "Source {{sourceId}} was merged into {{targetId}}; {{movedReplies}} replies were moved."
+    },
+    "validation": {
+      "required": "Select a topic",
+      "self": "The source and target must be different",
+      "sourceMissing": "The source topic does not exist",
+      "targetMissing": "The target topic does not exist",
+      "sourceDeleted": "The source topic is deleted and cannot be merged",
+      "targetDeleted": "The target topic is deleted and cannot receive merges",
+      "targetMerged": "The target topic has already been merged"
+    }
+  }
+}

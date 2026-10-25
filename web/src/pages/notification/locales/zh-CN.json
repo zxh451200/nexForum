@@ -1,0 +1,22 @@
+{
+  "notification": {
+    "menu": "Notification",
+    "description": "管理Notification",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增Notification",
+      "edit": "编辑Notification"
+    },
+    "field": {
+      "title": "Title",
+      "content": "Content",
+      "type": "Type",
+      "isRead": "Is Read",
+      "recipientId": "Recipient Id"
+    },
+    "validation": {
+      "titleRequired": "Title不能为空"
+    }
+  }
+}

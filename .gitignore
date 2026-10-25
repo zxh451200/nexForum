@@ -1,0 +1,256 @@
+# ============================================
+# NexForum - Git Ignore File
+# ============================================
+
+# ============================================
+# Environment & Configuration
+# ============================================
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Secrets and credentials
+*.key
+*.pem
+*.p12
+*.crt
+secrets.yaml
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Build outputs
+bin/
+build/
+dist/
+out/
+*.exe
+
+# Go-specific
+*.exe
+*.out
+coverage.out
+*.test
+# Tool outputs
+vendor/
+go.sum.backup
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+
+# Prettier cache
+.prettierrc.cache
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Next.js output
+.next/
+out/
+
+# Vite
+vite.config.timestamp-*
+vite.config.timestamp-*/
+
+# Documentation caches
+.docs/
+docsgen/
+
+# ============================================
+# IDE & Editor
+# ============================================
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# JetBrains specific
+/tmp/
+temp/
+*.iml
+
+# Visual Studio
+*.vscodeproj
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ============================================
+# Logs
+# ============================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+debug.log
+
+# Memory dumps (if generated)
+core.*
+*.dmp
+heap.dump
+
+# ============================================
+# Temporary Files
+# ============================================
+tmp/
+temp/
+*.tmp
+*.temp
+~*
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# ============================================
+# Testing & Coverage
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+power-passing.svg
+
+# ============================================
+# Docker
+# ============================================
+.dockerenv
+docker-compose.override.yml
+!docker-compose.dev.yml
+!docker-compose.prod.yml
+
+# Container logs if saved locally
+container-logs/
+
+# ============================================
+# Storage Uploads
+# ============================================
+data/uploads/*
+!data/uploads/.gitkeep
+
+# MinIO local storage (development only)
+minio-data/
+
+# Local S3 sync folders
+s3-sync/
+
+# ============================================
+# AI Generated Content
+# ============================================
+ai-cache/
+embedding-cache/
+
+# AI model weights (large binaries, usually separate repo)
+*.gguf
+*.pth
+*.onnx
+
+# ============================================
+# Build Artifacts
+# ============================================
+# Go build artifacts
+*.a
+*.so
+*.dylib
+
+# Frontend build
+web/dist/
+public/build/
+
+# ============================================
+# Migration Backups
+# ============================================
+migrations/business/*/migration_backup/
+
+# ============================================
+# OS-Specific
+# ============================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Windows
+Desktop.ini
+$RECYCLE.BIN/
+System Volume Information/
+*.lnk
+
+# Linux
+.Eigenmetrics
+.gsettings
+
+# ============================================
+# CI/CD Cache
+# ============================================
+.github/actions/**/.cache/
+action-caches/
+
+# ============================================
+# Special Cases
+# ============================================
+
+# Keep .gitkeep files
+!*.gitkeep
+!.github/**/.gitkeep
+
+# Always track these config examples
+.env.example
+!.env.example
+
+# License
+LICENSE
+
+# ============================================
+# Notes
+# ============================================
+# 
+# CRITICAL: NEVER COMMIT THESE FILE TYPES:
+# - .env files with actual secrets
+# - Password hashes or tokens
+# - API keys for production services
+# - Database dump files (unless encrypted)
+# - Model weights that contain sensitive data
+#
+# If you need to store secrets, use environment variables
+# or secure secret management solutions.
+#
+# For testing purposes with real data, ensure all PII is
+# anonymized or use mock data instead.
+
+# 本地运行配置（含数据库凭据，不入库）
+config/config.yaml
+
+# SSO 签名私钥（运行时生成，绝不入库）
+data/sso-keys/
+
+# 本地运行数据（密钥、上传、备份、E2E 产物、本地 OAuth 测试凭据、dex.exe）
+data/

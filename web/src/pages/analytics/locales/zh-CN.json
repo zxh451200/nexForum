@@ -1,0 +1,21 @@
+{
+  "analytics": {
+    "menu": "运营分析",
+    "title": "运营分析",
+    "description": "社区关键指标与趋势（只读聚合）",
+    "users": "用户",
+    "topics": "主题",
+    "replies": "回复",
+    "wikis": "Wiki",
+    "pendingReports": "待处理举报",
+    "trends": "近 14 天趋势",
+    "day": "日期",
+    "reports": "举报",
+    "topCategories": "热门分类（已发布主题）",
+    "topTags": "热门标签",
+    "modPending": "待处理",
+    "modResolved": "已处理",
+    "modRejected": "已驳回",
+    "modActions": "已执行处置"
+  }
+}

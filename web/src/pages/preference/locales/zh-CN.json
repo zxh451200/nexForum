@@ -1,0 +1,25 @@
+{
+  "preference": {
+    "menu": "偏好设置",
+    "title": "偏好设置",
+    "description": "界面语言、时区与通知方式",
+    "display": "显示与语言",
+    "locale": "界面语言",
+    "localeHint": "使用 BCP 47 标签，例如 en、zh-Hans、ja",
+    "timezone": "时区",
+    "timezoneHint": "使用 IANA 时区名，例如 Asia/Shanghai、UTC",
+    "translation": "启用机器翻译",
+    "notifications": "通知",
+    "replyInApp": "收到回复时站内通知",
+    "replyEmail": "收到回复时邮件通知",
+    "mentionInApp": "被 @ 时站内通知",
+    "mentionEmail": "被 @ 时邮件通知",
+    "dmInApp": "收到私信时站内通知",
+    "subscriptionInApp": "订阅有更新时站内通知",
+    "subscriptionEmail": "订阅有更新时邮件通知",
+    "save": "保存",
+    "saved": "已保存",
+    "saveFailed": "保存失败，请检查输入",
+    "digestEmail": "订阅动态每日邮件摘要"
+  }
+}

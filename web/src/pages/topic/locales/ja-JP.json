@@ -1,0 +1,24 @@
+{
+  "topic": {
+    "menu": "トピック",
+    "description": "トピックを管理",
+    "searchPlaceholder": "キーワードを検索",
+    "empty": "データがありません",
+    "action": {
+      "add": "トピックを追加",
+      "edit": "トピックを編集"
+    },
+    "field": {
+      "title": "タイトル",
+      "categoryId": "カテゴリ ID",
+      "authorId": "投稿者 ID",
+      "content": "内容",
+      "status": "ステータス",
+      "isPinned": "固定",
+      "isLocked": "ロック"
+    },
+    "validation": {
+      "titleRequired": "タイトルは必須です"
+    }
+  }
+}

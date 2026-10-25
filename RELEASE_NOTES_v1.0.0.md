@@ -1,0 +1,135 @@
+# NexForum v1.0.0 Release Notes
+
+- **发布日期**：2026-10-24
+- **产品版本**：1.0.0（NexAdmin 框架版本 0.1.0）
+- **定位**：全球化、AI 原生、多租户社区平台；模块化单体 + 前后端分离 + 服务端渲染公开页
+- **AI 可关闭**：未配置 AI 时论坛核心功能不受影响（AI 接口返回 503 降级）
+
+## 发布产物
+
+| 平台 | 文件 | 大小 | SHA-256 |
+|---|---|---|---|
+| Windows amd64 | `bin/nexforum-server` | 33 MB | `3fbcecae2b91825088bd8fcaffcb48ca1d6f4fb797bb8c482b30373efc79b941` |
+| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `e058ee22fd5d89e13a7d367fb8990223ae50f03294e838ae0d16b11e8d133466` |
+
+产物已嵌入前端 `web/dist`（`-tags embedweb`）并强制 `VITE_MOCK=false`，单进程即可提供 SPA + API。
+构建脚本：`VERSION=1.0.0 ./build-release.sh`。
+
+## 主要能力
+
+### 论坛核心
+- 分类（树形、公开/私有 + 角色权限矩阵：读/发/回/审）、标签、主题、回复、引用回复（parentId + 前端引用入口）
+- 主题草稿状态 + 前端草稿自动保存（localStorage）
+- 最佳答案：主题作者/超管采纳或取消，公开门户高亮展示
+- 公开用户主页 `/u/{id}`：昵称/头像/简介/站点/统计/信任等级/最近主题（不暴露邮箱手机号）
+- 用户治理：警告、禁言、封禁、撤销与到期自动恢复；`/user-admin` 管理页
+- 账号安全：TOTP 2FA（登录守卫、`/security` 设置页）+ 邮箱验证（验证邮件/链接、状态与重发）
+- 社区激励：徽章（首次发帖/多产作者/热心回复/广受认可/资深成员）+ 排行榜（主题/回复/获赞，全部/30天/7天）
+- 实时与摘要：通知 SSE（`/notification/stream`）+ 每日订阅邮件摘要（`/admin/digest/run` 可手动触发）
+- 编辑历史：主题/回复更新前写快照，作者/超管可查
+- 附件：主题/回复附件，10MB 限制、MIME + 内容嗅探、公开/私有下载鉴权、定时孤儿清理
+- 反垃圾：受限词、链接上限、10 分钟内重复内容（`NEXFORUM_SPAM_*`，可关/可调）
+- 互动：点赞、收藏、关注用户/主题、关注动态
+- 投票：单选/多选、截止时间、改票/撤票、作者/超管创建
+- 订阅：主题/分类订阅，站内通知 + 邮件（偏好开关）
+- 通知中心：回复、提及、私信、订阅、申诉结果；邮件按偏好异步发送
+- 私信/群组、用户屏蔽（DM 双重拦截 + 前端内容过滤）
+- Wiki 知识库（slug、版本自增、接入搜索与 RAG 引用）
+- 搜索：关键词分词 OR 检索；PostgreSQL FTS（`/api/v1/search/fts`，tsvector + ts_rank_cd，启动自动回填；非 PostgreSQL 返回 400）；语义检索（应用侧 embeddings + cosine：`/api/v1/search/semantic`、`/api/v1/public/search/semantic`，未配置 503）
+- RSS、账户数据导出、自助删除业务数据
+
+### 治理与组织
+- 举报：去重、审核处置（hide/delete）、举报处置后统计与索引同步
+- 申诉：被处置内容作者提交，管理员接受后恢复内容并重算统计
+- 信任等级（自动只升不降、人工设置）
+- 主题合并（仅超管；移动回复/附件、清理源互动、目标统计重算、源主题 301；源含投票时拒绝）
+- 组织：owner/admin/member 角色、成员管理、组织主题仅成员可见
+- 运营分析：概览、趋势、Top 分类/标签、审核统计
+
+### AI（可选，全部经服务端网关）
+- 对话、摘要、基于公开内容的 RAG 引用问答（引用二次校验、无命中不调模型）
+- AI 翻译（写入译文，人工译文优先，原文更新标记 outdated）
+- 相似主题检测、AI 审核建议（只建议不处置）
+- AI 评测集与一键运行（用例、通过率、耗时）
+
+### 公开门户与 SEO
+- 服务端渲染：公开列表、主题（含译文）、Wiki
+- canonical、hreflang、JSON-LD、OpenGraph；用户内容全量转义
+- `sitemap.xml`、`robots.txt`、RSS；私有/组织内容不进入公开入口
+- 反向代理映射见 `OPS_RUNBOOK.md` 第 8 节
+
+### 生态与运维
+- 插件源码契约 + 最小示例 `plugins/hello/`
+- Webhook：`reply.created` / `report.created`，HMAC-SHA256、重试、投递记录、SSRF 防护
+- SSO/OIDC：复用框架 Provider（需配置启用）
+- OpenAPI 3.0：103 路径 / 151 操作，`python data/ops/check_openapi.py` 可重复校验
+- 许可证扫描：`go run ./data/ops/licensecheck`（0 强 copyleft）
+- 公开门户 Slug/SEO：`/t/{id}-{slug}`、分类落地页 `/c/{id}-{slug}`、sitemap 分类条目
+- 逻辑备份工具 `data/ops/dbdump` + 物理备份/恢复演练（`OPS_RUNBOOK.md` 第 10 节）
+- 质量工具：`data/ops/loadtest`（QPS/P95/失败率）、`data/ops/sbom`（CycloneDX）、`data/ops/securitycheck.sh`（go vet + govulncheck）
+
+### 国际化
+- 已接入语言：**zh-CN / en-US / ja-JP / ar-SA**（ar-SA `dir=rtl`），前端 2178 key、后端 21 key，`nexadmin i18n check --all` 缺失 0
+- BCP 47 语言标签、UTC 存储 + 用户时区、RTL 布局方向验证（无横向溢出）
+- 后端错误文案与邮件模板已提供 zh/en/ja/ar；前端日/阿文案为初稿（机器辅助），正式对外发布前建议人工校对；zh-CN/en-US 为正式文案
+
+## 安全要点
+- 全部业务查询租户隔离；组织/私有内容不进入公开 API、搜索、sitemap、RAG
+- 服务端 RBAC（`core.Perm`）；前端隐藏不作为授权
+- 附件真实内容嗅探 + 扩展名白名单；私有附件匿名统一 404
+- 用户内容转义渲染（门户 HTML、邮件 HTML），无原始 HTML 注入
+- 登录/注册/AI/附件/Webhook 等限流；Webhook SSRF 防护
+- 密码/令牌/密钥不写日志；生产凭据仅通过配置/环境变量注入
+
+## 升级与兼容
+- 业务迁移累计 **001–048**（三引擎 PostgreSQL/MySQL/MariaDB）；本次开发库已执行 **67** 个迁移，checksum 异常 0
+- 安全升级涉及合并区 `go.mod/go.sum`（pgx/x-net/x-text 等）；下次框架升级需核对这些版本并被保留
+- 迁移只增不改；升级前必须备份数据库，先 `migrate -status` 再启动新版本
+- 旧二进制不保证兼容新 schema；回滚需恢复备份或向前修复
+- 框架区补丁：为登录 2FA 在 `core/auth/{auth.go,handler.go,hooks.go}` 与登录页 `PasswordForm.tsx`、`auth/types.ts` 增加了最小登录守卫/OTP 字段；原文件备份在 `data/backups/framework/`，下次框架升级需重新应用（详见 `OPS_RUNBOOK.md` 第 11 节）
+
+## 验证记录（本版本实测）
+- Playwright 页面级 E2E：**37/37 PASS**，0 console error（含 RTL 注入检查）
+- API 冒烟：互动 26/26、附件/编辑历史 14/14、屏蔽/合并 13/13、订阅/申诉 24/24（本地 SMTP 实际捕获邮件）
+- 后端：`go build ./...`、`go vet ./...`、`go test ./internal/...` 通过
+- 前端：`npm run typecheck`、生产构建通过
+- 迁移：已执行 67 / 待执行 0 / checksum 异常 0
+- 物理备份：`pg_dump -Fc` → 隔离库 `pg_restore`，67 迁移、79 表校验通过
+- 新增能力：最佳答案 UI、公开用户主页、警告/禁言/封禁、分类权限矩阵、Slug/分类落地页；真实 PG 冒烟通过
+- 语义检索：配置本地假 embeddings 上游，Go/Rust 查询各自命中且 score=1.0
+- 2FA/邮箱：启用后无 OTP 登录返回 TOTP_REQUIRED，正确 OTP 登录成功；关闭后恢复；邮箱验证状态/重发/无效 token 失败页通过
+- 真实 SMTP：QQ 邮箱 465 隐式 TLS，`smtpcheck` 返回 SEND_OK；后端验证邮件/订阅回复/摘要邮件实际发出且无失败日志
+- 真实 LLM：GLM 4.7 Flash 对话 PONG、摘要 200、RAG 回答 `Nebula [1]`（1 条引用）；主模型 1305 繁忙时自动回退 `glm-4-flash`；embedding 账号余额不足，语义检索 503 降级
+- 第三方 OIDC：本地 Dex issuer/client 完成授权码+PKCE，Dex 登录后进入 `/dashboard`，token 正常签发（`verify_oidc.py` PASS）
+- GitHub OAuth：真实 OAuth App（callback `http://localhost:28080/login/oauth/github`）完成「授权 → code 换 token → 邮箱匹配本地账号 → 落 `/dashboard`」，`/auth/me` 返回 `github-e2e`；后端经 `HTTPS_PROXY` 访问 github.com
+- 安全修复：公开搜索的**回复**结果原先只按 status 过滤，私有分类下主题的回复可被匿名搜到；现按「公开分类 + 已发布主题 + 非组织主题」过滤（与主题分支一致）。真实数据验证：私有回复 total=0、公开回复 total=1
+- 国际化：语言切换/RTL 冒烟 **8/8**（页面级日/阿文案已翻译）（ar 为 rtl 且无横向溢出、ja 为 ltr、html lang 正确）；邮件模板 ja/ar 单测通过
+- SBOM：710 个组件（Go 161、npm 549）
+- 压测（升级后、预热 100@5 再测 200@10）：**200/200 成功，QPS 145，P95 517ms，P99 866ms，失败率 0%**
+- 安全扫描：govulncheck **0 个可达漏洞**（已升级 `pgx 5.9.2`、`x/net 0.60.0`、`x/text 0.42.0`、`x/crypto 0.57.0` 等；Go 1.27.3 构建）
+- 工具链：Go 1.27.3（Windows amd64；go.mod `go 1.26.0`）、Node v26.11.1、PostgreSQL 18.6
+
+## 已知限制
+1. **pgvector 未启用**：语义检索使用应用侧 embedding + cosine（无需 pgvector）；数据量大时可再评估库内向量索引。
+2. **日/阿文案范围**：页面级与框架核心分组已人工翻译；管理端部分框架分组仍为英文回退，可按需继续翻译。
+3. **SMTP/LLM/OIDC/GitHub 已真实验证**：QQ SMTP 465 发出验证/订阅/摘要邮件；GLM 4.7 Flash 完成对话/摘要/RAG（引用 Nebula [1]），繁忙自动回退 `glm-4-flash`；本地 Dex OIDC 完成授权码+PKCE 全链路登录；GitHub OAuth App 完成真实授权登录。Embedding 因余额不足（1113）未启用，语义检索 503；Google OAuth 仍需 Google Cloud 侧创建客户端。
+4. **Docker 未实跑**：本机无 Docker；`deploy/` 下 compose 配置未在本版本执行验证。
+5. **主题合并不可撤销**：无 unmerge；源主题包含投票时拒绝合并。
+6. **公开 SPA 需登录**：框架路由全量 `RequireAuth`，游客浏览由服务端渲染门户提供。
+7. **竞品增强未做**：插件/主题市场；建议下一迭代。
+8. **框架测试平台差异**：`go test ./...` 中 `core/ctl TestVerifySHA256` 在 Windows 文件权限下失败（框架区，未改动）；发布门禁使用 `go test ./internal/...`。
+
+## 部署摘要
+```bash
+# 1) 备份数据库后执行迁移
+./bin/nexforum-server migrate
+
+# 2) 启动（生产配置通过 config/config.yaml 或 NEXADMIN_* / NEXFORUM_* 环境变量）
+#    语义检索（可选）：NEXFORUM_EMBEDDING_BASE_URL/API_KEY/MODEL/TIMEOUT_SECONDS
+#    反垃圾（可选）：NEXFORUM_SPAM_ENABLED/MAX_LINKS/BANNED_WORDS
+NEXADMIN_APP_ENV=production ./bin/nexforum-server
+
+# 3) 反向代理：/api、/t/*、/wiki/*、/sitemap.xml、/robots.txt、/rss.xml、/attachments/*（见 OPS_RUNBOOK.md 第 8 节）
+```
+
+发布包**不要包含** `config/config.yaml`、`data/`、`web/node_modules`、测试截图与本地 dump；首次上线请更换默认管理员密码。

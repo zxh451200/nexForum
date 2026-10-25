@@ -1,0 +1,25 @@
+{
+  "webhooks": {
+    "menu": "Webhook",
+    "title": "Webhook",
+    "description": "reply.created / report.created を購読します（HMAC-SHA256 署名付き配信）",
+    "create": "Webhook を作成",
+    "created": "作成しました",
+    "createFailed": "作成に失敗しました（URL またはイベントが正しくありません）",
+    "empty": "まだ Webhook がありません",
+    "name": "名前",
+    "url": "コールバック URL",
+    "secret": "署名シークレット",
+    "events": "イベント",
+    "enabled": "有効",
+    "disabled": "無効",
+    "delete": "削除",
+    "deleteConfirm": "Webhook「{{name}}」を削除しますか？配信履歴も削除されます。",
+    "deleted": "削除しました",
+    "deleteFailed": "削除に失敗しました",
+    "deliveries": "配信履歴",
+    "deliveriesTitle": "配信履歴 - {{name}}",
+    "noDeliveries": "まだ配信履歴はありません",
+    "validation": "名前と URL、16文字以上のシークレット、1つ以上のイベントを指定してください"
+  }
+}

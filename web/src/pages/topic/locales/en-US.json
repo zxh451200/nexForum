@@ -1,0 +1,24 @@
+{
+  "topic": {
+    "menu": "Topic",
+    "description": "Manage topic",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add topic",
+      "edit": "Edit topic"
+    },
+    "field": {
+      "title": "Title",
+      "categoryId": "Category Id",
+      "authorId": "Author Id",
+      "content": "Content",
+      "status": "Status",
+      "isPinned": "Is Pinned",
+      "isLocked": "Is Locked"
+    },
+    "validation": {
+      "titleRequired": "Title is required"
+    }
+  }
+}

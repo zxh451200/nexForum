@@ -1,0 +1,13 @@
+{
+  "leaderboard": {
+    "menu": "Leaderboard",
+    "title": "Community leaderboard",
+    "description": "See who is contributing and the community badges",
+    "ranking": "Ranking",
+    "badges": "Badges",
+    "empty": "No ranking data yet",
+    "loadFailed": "Failed to load leaderboard",
+    "metric": { "replies": "Replies", "topics": "Topics", "likes": "Likes" },
+    "period": { "all": "All time", "30d": "Last 30 days", "7d": "Last 7 days" }
+  }
+}

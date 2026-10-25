@@ -1,0 +1,22 @@
+{
+  "notification": {
+    "menu": "通知",
+    "description": "通知を管理",
+    "searchPlaceholder": "キーワードを検索",
+    "empty": "データがありません",
+    "action": {
+      "add": "通知を追加",
+      "edit": "通知を編集"
+    },
+    "field": {
+      "title": "タイトル",
+      "content": "内容",
+      "type": "種別",
+      "isRead": "既読",
+      "recipientId": "受信者 ID"
+    },
+    "validation": {
+      "titleRequired": "タイトルは必須です"
+    }
+  }
+}

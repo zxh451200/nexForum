@@ -1,0 +1,25 @@
+{
+  "webhooks": {
+    "menu": "Webhook",
+    "title": "Webhook",
+    "description": "订阅 reply.created / report.created 事件（HMAC-SHA256 签名投递）",
+    "create": "新建 Webhook",
+    "created": "已创建",
+    "createFailed": "创建失败（URL 或事件不合法）",
+    "empty": "还没有 Webhook",
+    "name": "名称",
+    "url": "回调地址",
+    "secret": "签名密钥",
+    "events": "订阅事件",
+    "enabled": "启用",
+    "disabled": "停用",
+    "delete": "删除",
+    "deleteConfirm": "删除 Webhook「{{name}}」？投递记录将一并删除。",
+    "deleted": "已删除",
+    "deleteFailed": "删除失败",
+    "deliveries": "投递记录",
+    "deliveriesTitle": "投递记录 - {{name}}",
+    "noDeliveries": "暂无投递记录",
+    "validation": "请填写名称/URL，密钥至少 16 位，并选择至少一个事件"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "wiki": {
+    "menu": "Wiki",
+    "description": "管理Wiki",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增Wiki",
+      "edit": "编辑Wiki"
+    },
+    "field": {
+      "title": "Title",
+      "slug": "Slug",
+      "categoryId": "Category Id",
+      "content": "Content",
+      "status": "Status",
+      "version": "Version"
+    },
+    "validation": {
+      "titleRequired": "Title不能为空"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "preference": {
+    "menu": "設定",
+    "title": "設定",
+    "description": "表示言語、タイムゾーン、通知",
+    "display": "表示と言語",
+    "locale": "表示言語",
+    "localeHint": "BCP 47 タグを使用してください（例：en、zh-Hans、ja）",
+    "timezone": "タイムゾーン",
+    "timezoneHint": "IANA タイムゾーンを使用してください（例：Asia/Shanghai、UTC）",
+    "translation": "機械翻訳を有効にする",
+    "notifications": "通知",
+    "replyInApp": "返信時のアプリ内通知",
+    "replyEmail": "返信時のメール通知",
+    "mentionInApp": "メンション時のアプリ内通知",
+    "mentionEmail": "メンション時のメール通知",
+    "dmInApp": "ダイレクトメッセージのアプリ内通知",
+    "subscriptionInApp": "購読更新のアプリ内通知",
+    "subscriptionEmail": "購読更新のメール通知",
+    "save": "保存",
+    "saved": "保存しました",
+    "saveFailed": "保存に失敗しました。入力内容を確認してください",
+    "digestEmail": "購読の每日メール摘要"
+  }
+}

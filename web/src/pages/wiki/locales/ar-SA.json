@@ -1,0 +1,23 @@
+{
+  "wiki": {
+    "menu": "Wiki",
+    "description": "إدارة الويكي",
+    "searchPlaceholder": "ابحث بكلمة مفتاحية",
+    "empty": "لا توجد بيانات بعد",
+    "action": {
+      "add": "إضافة صفحة ويكي",
+      "edit": "تعديل صفحة ويكي"
+    },
+    "field": {
+      "title": "العنوان",
+      "slug": "المعرّف النصي",
+      "categoryId": "معرّف الفئة",
+      "content": "المحتوى",
+      "status": "الحالة",
+      "version": "الإصدار"
+    },
+    "validation": {
+      "titleRequired": "العنوان مطلوب"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "preference": {
+    "menu": "Preferences",
+    "title": "Preferences",
+    "description": "Interface language, timezone and notifications",
+    "display": "Display & language",
+    "locale": "Interface language",
+    "localeHint": "Use a BCP 47 tag, e.g. en, zh-Hans, ja",
+    "timezone": "Timezone",
+    "timezoneHint": "Use an IANA timezone, e.g. Asia/Shanghai, UTC",
+    "translation": "Enable machine translation",
+    "notifications": "Notifications",
+    "replyInApp": "In-app notification on replies",
+    "replyEmail": "Email notification on replies",
+    "mentionInApp": "In-app notification on mentions",
+    "mentionEmail": "Email notification on mentions",
+    "dmInApp": "In-app notification on direct messages",
+    "subscriptionInApp": "In-app notification on subscription updates",
+    "subscriptionEmail": "Email notification on subscription updates",
+    "save": "Save",
+    "saved": "Saved",
+    "saveFailed": "Failed to save, check your input",
+    "digestEmail": "Daily email digest of subscriptions"
+  }
+}

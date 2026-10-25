@@ -1,0 +1,24 @@
+{
+  "topic": {
+    "menu": "Topic",
+    "description": "管理Topic",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增Topic",
+      "edit": "编辑Topic"
+    },
+    "field": {
+      "title": "Title",
+      "categoryId": "Category Id",
+      "authorId": "Author Id",
+      "content": "Content",
+      "status": "Status",
+      "isPinned": "Is Pinned",
+      "isLocked": "Is Locked"
+    },
+    "validation": {
+      "titleRequired": "Title不能为空"
+    }
+  }
+}

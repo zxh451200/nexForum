@@ -1,0 +1,22 @@
+{
+  "reply": {
+    "menu": "رد",
+    "description": "إدارة الرد",
+    "searchPlaceholder": "ابحث بكلمة مفتاحية",
+    "empty": "لا توجد بيانات بعد",
+    "action": {
+      "add": "إضافة رد",
+      "edit": "تعديل رد"
+    },
+    "field": {
+      "topicId": "معرّف الموضوع",
+      "authorId": "معرّف المؤلف",
+      "content": "المحتوى",
+      "parentId": "معرّف الرد الأصل",
+      "status": "الحالة"
+    },
+    "validation": {
+      "statusRequired": "الحالة مطلوبة"
+    }
+  }
+}

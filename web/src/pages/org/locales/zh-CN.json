@@ -1,0 +1,33 @@
+{
+  "org": {
+    "menu": "组织",
+    "title": "组织",
+    "description": "管理组织与成员；组织主题仅成员可见",
+    "create": "新建组织",
+    "created": "组织已创建",
+    "createFailed": "创建失败（slug 可能被占用）",
+    "empty": "还没有加入任何组织",
+    "pick": "选择左侧组织查看成员",
+    "name": "组织名称",
+    "slug": "Slug",
+    "slugHint": "小写字母、数字和连字符；留空将按名称生成",
+    "descriptionLabel": "描述",
+    "nonMember": "非成员",
+    "membersCount": "名成员",
+    "owner": "所有者",
+    "members": "成员",
+    "addMember": "添加成员",
+    "userId": "用户 ID",
+    "userIdHint": "粘贴用户 ID（雪花 ID 字符串）",
+    "role": "角色",
+    "add": "添加",
+    "remove": "移除",
+    "memberAdded": "成员已添加/更新",
+    "memberRemoved": "成员已移除",
+    "memberFailed": "操作失败（权限或用户不存在）",
+    "delete": "删除组织",
+    "deleteConfirm": "确定删除该组织？成员关系将一并删除。",
+    "deleted": "组织已删除",
+    "deleteFailed": "删除失败（仅所有者或超管可删除）"
+  }
+}

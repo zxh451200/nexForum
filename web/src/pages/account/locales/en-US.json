@@ -1,0 +1,19 @@
+{
+  "account": {
+    "menu": "My data",
+    "title": "My data",
+    "description": "Export your community data or close your account",
+    "export": "Data export",
+    "exportHint": "Download your preferences, topics and replies as JSON.",
+    "exportAction": "Download JSON",
+    "exportStarted": "Export started",
+    "exportFailed": "Export failed, please retry",
+    "delete": "Close account",
+    "deleteHint": "Your topics/replies will be marked deleted, notifications and preferences removed, and a closure request recorded. The account row itself must be closed by an administrator.",
+    "status": "Closure request status",
+    "confirmLabel": "Type DELETE to confirm",
+    "deleteAction": "Confirm closure",
+    "deleted": "Business data deleted: {{topics}} topics, {{replies}} replies",
+    "deleteFailed": "Closure failed, check the confirmation phrase"
+  }
+}

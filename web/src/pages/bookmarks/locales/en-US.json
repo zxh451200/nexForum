@@ -1,0 +1,26 @@
+{
+  "bookmark": {
+    "menu": "Bookmarks",
+    "title": "Bookmarks",
+    "description": "All the topics and replies you have saved",
+    "empty": "No bookmarks yet",
+    "emptyDesc": "Tap the star on any topic to save it for later.",
+    "browse": "Browse the forum",
+    "open": "Open",
+    "remove": "Remove bookmark",
+    "removeConfirm": "Remove this bookmark? You can save it again later.",
+    "removed": "Bookmark removed",
+    "removeFailed": "Failed to remove the bookmark, please try again",
+    "savedAt": "Saved {{time}}",
+    "noTopicHint": "The topic for this reply is unavailable, so it cannot be opened.",
+    "forbidden": "You cannot view bookmarks",
+    "forbiddenDesc": "Your account does not have permission to view bookmarks. Please contact an administrator.",
+    "loadFailed": "Failed to load bookmarks",
+    "loadFailedDesc": "Check your connection and try again.",
+    "type": {
+      "topic": "Topic",
+      "reply": "Reply",
+      "other": "{{type}}"
+    }
+  }
+}

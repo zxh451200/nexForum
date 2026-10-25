@@ -1,0 +1,13 @@
+{
+  "leaderboard": {
+    "menu": "排行榜",
+    "title": "社区排行榜",
+    "description": "看看谁在积极贡献，以及社区徽章",
+    "ranking": "排行榜",
+    "badges": "徽章",
+    "empty": "暂无排行数据",
+    "loadFailed": "排行榜加载失败",
+    "metric": { "replies": "回复", "topics": "主题", "likes": "获赞" },
+    "period": { "all": "全部时间", "30d": "近 30 天", "7d": "近 7 天" }
+  }
+}

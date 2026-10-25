@@ -1,0 +1,21 @@
+{
+  "analytics": {
+    "menu": "分析",
+    "title": "分析",
+    "description": "コミュニティの主要指標と推移（閲覧のみ）",
+    "users": "ユーザー",
+    "topics": "トピック",
+    "replies": "返信",
+    "wikis": "Wiki",
+    "pendingReports": "未処理の通報",
+    "trends": "過去14日間",
+    "day": "日付",
+    "reports": "通報",
+    "topCategories": "カテゴリ別トップ（公開トピック）",
+    "topTags": "タグ別トップ",
+    "modPending": "未処理",
+    "modResolved": "解決済み",
+    "modRejected": "却下",
+    "modActions": "実施した対応"
+  }
+}

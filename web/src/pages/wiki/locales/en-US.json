@@ -1,0 +1,23 @@
+{
+  "wiki": {
+    "menu": "Wiki",
+    "description": "Manage wiki",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add wiki",
+      "edit": "Edit wiki"
+    },
+    "field": {
+      "title": "Title",
+      "slug": "Slug",
+      "categoryId": "Category Id",
+      "content": "Content",
+      "status": "Status",
+      "version": "Version"
+    },
+    "validation": {
+      "titleRequired": "Title is required"
+    }
+  }
+}

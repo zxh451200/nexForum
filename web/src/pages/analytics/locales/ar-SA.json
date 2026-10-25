@@ -1,0 +1,21 @@
+{
+  "analytics": {
+    "menu": "تحليلات",
+    "title": "تحليلات",
+    "description": "المؤشرات والاتجاهات الرئيسية للمجتمع (للقراءة فقط)",
+    "users": "المستخدمون",
+    "topics": "المواضيع",
+    "replies": "الردود",
+    "wikis": "Wiki",
+    "pendingReports": "الإبلاغات المعلّقة",
+    "trends": "آخر 14 يومًا",
+    "day": "اليوم",
+    "reports": "الإبلاغات",
+    "topCategories": "أكثر الفئات (المواضيع المنشورة)",
+    "topTags": "أكثر الوسوم",
+    "modPending": "معلّق",
+    "modResolved": "تمت معالجته",
+    "modRejected": "مرفوض",
+    "modActions": "الإجراءات المتخذة"
+  }
+}

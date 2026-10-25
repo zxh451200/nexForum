@@ -1,0 +1,19 @@
+{
+  "block": {
+    "menu": "Blocked users",
+    "title": "Blocked users",
+    "description": "Manage the users you have blocked. Their public topics and replies will be hidden from your browsing lists.",
+    "listLabel": "Blocked users list",
+    "userId": "User {{id}}",
+    "since": "Blocked on {{time}}",
+    "unblock": "Unblock",
+    "unblockConfirm": "Unblock user {{id}}? Their public content will be visible to you again.",
+    "unblocked": "User unblocked",
+    "unblockFailed": "Failed to unblock the user, please try again",
+    "empty": "You have not blocked anyone",
+    "emptyDesc": "Click “Block author” on a topic page and blocked users will appear here.",
+    "browse": "Browse the forum",
+    "loadFailed": "Failed to load the blocked users list",
+    "loadFailedDesc": "Check your connection and try again."
+  }
+}

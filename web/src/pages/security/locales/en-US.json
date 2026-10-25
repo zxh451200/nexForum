@@ -1,0 +1,28 @@
+{
+  "security": {
+    "menu": "Security",
+    "title": "Security",
+    "description": "Enable two-factor authentication and verify your email",
+    "totpTitle": "Two-factor authentication (TOTP)",
+    "totpHint": "Add the secret to your authenticator app. After enabling, signing in requires a 6-digit code.",
+    "setup": "Enable two-factor",
+    "secretHint": "Add this secret to your authenticator app, then enter the 6-digit code:",
+    "code": "6-digit code",
+    "enable": "Confirm enable",
+    "disable": "Disable two-factor",
+    "on": "Enabled",
+    "off": "Disabled",
+    "emailTitle": "Email verification",
+    "emailHint": "Email verification improves account security and notification delivery.",
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "resend": "Resend verification email",
+    "emailSent": "Verification email sent",
+    "emailFailed": "Failed to send, please retry",
+    "enabled": "Two-factor enabled",
+    "disabled": "Two-factor disabled",
+    "codeInvalid": "Invalid code",
+    "setupFailed": "Failed to generate secret",
+    "loadFailed": "Failed to load security settings"
+  }
+}

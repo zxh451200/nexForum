@@ -1,0 +1,19 @@
+{
+  "account": {
+    "menu": "My data",
+    "title": "My data",
+    "description": "Export your community data or close your account",
+    "export": "Data export",
+    "exportHint": "トピック",
+    "exportAction": "Download JSON",
+    "exportStarted": "Export started",
+    "exportFailed": "失敗",
+    "delete": "Close account",
+    "deleteHint": "削除",
+    "status": "状態",
+    "confirmLabel": "削除",
+    "deleteAction": "確認",
+    "deleted": "削除 ({placeholder})",
+    "deleteFailed": "確認"
+  }
+}

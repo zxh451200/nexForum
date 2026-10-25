@@ -1,0 +1,25 @@
+error:
+  internal: خطأ داخلي في الخادم
+  bad_request: معلمات الطلب غير صالحة
+  unauthorized: لم تسجل الدخول أو انتهت الجلسة
+  forbidden: ليس لديك إذن لتنفيذ هذا الإجراء
+  not_found: المورد غير موجود
+  not_initialized: النظام غير مهيأ
+  tenant_mismatch: غير مسموح بالوصول إلى هذا المستأجر
+  unknown: خطأ غير معروف
+auth:
+  provider_missing: خدمة تسجيل الدخول غير مفعلة
+  invalid_credentials: اسم المستخدم أو كلمة المرور غير صحيحة
+  captcha_invalid: رمز التحقق غير صحيح أو منتهي الصلاحية
+  provider:
+    wecom: WeCom
+    dingtalk: DingTalk
+    feishu: Feishu
+    google: Google
+    github: GitHub
+    oidc: OIDC
+setup:
+  local_only: افتح http://localhost:%d على الخادم نفسه لإكمال الإعداد
+  token_invalid: رمز الإعداد غير صالح
+  running: الإعداد قيد التشغيل بالفعل
+  invalid_input: معلمات الإعداد غير صالحة

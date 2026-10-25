@@ -1,0 +1,24 @@
+{
+  "topic": {
+    "menu": "موضوع",
+    "description": "إدارة الموضوع",
+    "searchPlaceholder": "ابحث بكلمة مفتاحية",
+    "empty": "لا توجد بيانات بعد",
+    "action": {
+      "add": "إضافة موضوع",
+      "edit": "تعديل موضوع"
+    },
+    "field": {
+      "title": "العنوان",
+      "categoryId": "معرّف الفئة",
+      "authorId": "معرّف المؤلف",
+      "content": "المحتوى",
+      "status": "الحالة",
+      "isPinned": "مثبّت",
+      "isLocked": "مغلق"
+    },
+    "validation": {
+      "titleRequired": "العنوان مطلوب"
+    }
+  }
+}

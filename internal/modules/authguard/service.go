@@ -1,0 +1,198 @@
+package authguard
+
+import (
+	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
+	"net/url"
+	"os"
+	"strings"
+	"time"
+
+	"go.uber.org/zap"
+	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
+
+	"nexforum--git/core/auth"
+	"nexforum--git/core/response"
+	"nexforum--git/internal/modules/notification"
+	"nexforum--git/pkg/idgen"
+)
+
+type Service struct {
+	db  *gorm.DB
+	log *zap.Logger
+}
+
+func NewService(db *gorm.DB, log *zap.Logger) *Service { return &Service{db: db, log: log} }
+
+func (s *Service) Status(ctx context.Context, uid idgen.ID) (map[string]any, error) {
+	var row TwoFA
+	totp := false
+	if err := s.db.WithContext(ctx).Where("user_id = ?", int64(uid)).Take(&row).Error; err == nil {
+		totp = row.Enabled
+	} else if err != gorm.ErrRecordNotFound {
+		return nil, err
+	}
+	verified, err := s.EmailVerified(ctx, uid)
+	if err != nil {
+		return nil, err
+	}
+	return map[string]any{"totpEnabled": totp, "emailVerified": verified, "emailRequired": requireEmailVerify()}, nil
+}
+
+func (s *Service) Setup(ctx context.Context, uid idgen.ID, username string) (map[string]any, error) {
+	var row TwoFA
+	err := s.db.WithContext(ctx).Where("user_id = ?", int64(uid)).Take(&row).Error
+	if err != nil && err != gorm.ErrRecordNotFound {
+		return nil, err
+	}
+	if err == nil && row.Enabled {
+		return nil, response.Conflict("error.conflict").WithMsg("已启用动态验证码，请先关闭")
+	}
+	secret, err := newSecret()
+	if err != nil {
+		return nil, err
+	}
+	row = TwoFA{UserID: uid, Secret: secret, Enabled: false}
+	if err := s.db.WithContext(ctx).Clauses(clause.OnConflict{
+		Columns:   []clause.Column{{Name: "tenant_id"}, {Name: "user_id"}},
+		DoUpdates: clause.AssignmentColumns([]string{"secret", "enabled", "updated_at"}),
+	}).Create(&row).Error; err != nil {
+		return nil, err
+	}
+	label := url.PathEscape("NexForum:" + username)
+	uri := fmt.Sprintf("otpauth://totp/%s?secret=%s&issuer=NexForum", label, secret)
+	return map[string]any{"secret": secret, "otpauthUrl": uri}, nil
+}
+
+func (s *Service) Enable(ctx context.Context, uid idgen.ID, code string) error {
+	var row TwoFA
+	if err := s.db.WithContext(ctx).Where("user_id = ?", int64(uid)).Take(&row).Error; err != nil {
+		return response.BadRequest("error.bad_request").WithMsg("请先获取动态验证码密钥")
+	}
+	if !verifyTOTP(row.Secret, code, time.Now().UTC()) {
+		return response.BadRequest("error.bad_request").WithMsg("验证码不正确")
+	}
+	return s.db.WithContext(ctx).Model(&TwoFA{}).Where("user_id = ?", int64(uid)).Update("enabled", true).Error
+}
+
+func (s *Service) Disable(ctx context.Context, uid idgen.ID, code string) error {
+	var row TwoFA
+	if err := s.db.WithContext(ctx).Where("user_id = ?", int64(uid)).Take(&row).Error; err != nil {
+		return response.NotFound("error.not_found")
+	}
+	if row.Enabled && !verifyTOTP(row.Secret, code, time.Now().UTC()) {
+		return response.BadRequest("error.bad_request").WithMsg("验证码不正确")
+	}
+	return s.db.WithContext(ctx).Model(&TwoFA{}).Where("user_id = ?", int64(uid)).
+		Updates(map[string]any{"enabled": false, "secret": ""}).Error
+}
+
+// Guard 是登录守卫：先校验 TOTP（如启用），再按需校验邮箱验证。
+func (s *Service) Guard(ctx context.Context, u *auth.User, otp string) error {
+	var row TwoFA
+	if err := s.db.WithContext(ctx).Where("user_id = ?", int64(u.ID)).Take(&row).Error; err == nil && row.Enabled {
+		if !verifyTOTP(row.Secret, otp, time.Now().UTC()) {
+			e := response.Unauthorized("auth.totp_required").WithMsg("请输入动态验证码")
+			e.Reason = "TOTP_REQUIRED"
+			return e
+		}
+	} else if err != nil && err != gorm.ErrRecordNotFound {
+		return err
+	}
+	if requireEmailVerify() {
+		var ev EmailVerification
+		err := s.db.WithContext(ctx).Where("user_id = ?", int64(u.ID)).Take(&ev).Error
+		if err == nil && ev.VerifiedAt == nil && ev.Email != "" {
+			e := response.Unauthorized("auth.email_unverified").WithMsg("请先验证邮箱后再登录")
+			e.Reason = "EMAIL_UNVERIFIED"
+			return e
+		}
+	}
+	return nil
+}
+
+func (s *Service) EmailVerified(ctx context.Context, uid idgen.ID) (bool, error) {
+	var ev EmailVerification
+	err := s.db.WithContext(ctx).Where("user_id = ?", int64(uid)).Take(&ev).Error
+	if err == gorm.ErrRecordNotFound {
+		return true, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return ev.VerifiedAt != nil, nil
+}
+
+// SendVerification 生成一次性 token 并发送验证邮件（每用户保留最新 token）。
+func (s *Service) SendVerification(ctx context.Context, uid idgen.ID) error {
+	var user struct {
+		Email string `gorm:"column:email"`
+	}
+	if err := s.db.WithContext(ctx).Table("sys_user").Select("email").Where("id = ?", int64(uid)).Take(&user).Error; err != nil {
+		return err
+	}
+	if strings.TrimSpace(user.Email) == "" {
+		return nil
+	}
+	buf := make([]byte, 24)
+	if _, err := rand.Read(buf); err != nil {
+		return err
+	}
+	token := hex.EncodeToString(buf)
+	hash := tokenHash(token)
+	now := time.Now().UTC()
+	row := EmailVerification{
+		UserID: uid, Email: user.Email, TokenHash: hash,
+		ExpiresAt: now.Add(24 * time.Hour), SentAt: now,
+	}
+	if err := s.db.WithContext(ctx).Clauses(clause.OnConflict{
+		Columns:   []clause.Column{{Name: "tenant_id"}, {Name: "user_id"}},
+		DoUpdates: clause.AssignmentColumns([]string{"email", "token_hash", "expires_at", "sent_at", "verified_at", "updated_at"}),
+	}).Create(&row).Error; err != nil {
+		return err
+	}
+	base := strings.TrimRight(os.Getenv("NEXFORUM_PUBLIC_BASE_URL"), "/")
+	if base == "" {
+		base = "http://localhost:3000"
+	}
+	link := base + "/api/v1/public/email/verify?token=" + token
+	notification.EnqueueMail(ctx, "email.verify", "请验证邮箱", link, uid)
+	return nil
+}
+
+func (s *Service) VerifyEmail(ctx context.Context, token string) (bool, error) {
+	token = strings.TrimSpace(token)
+	if token == "" {
+		return false, nil
+	}
+	var row EmailVerification
+	if err := s.db.WithContext(ctx).Where("token_hash = ?", tokenHash(token)).Take(&row).Error; err != nil {
+		if err == gorm.ErrRecordNotFound {
+			return false, nil
+		}
+		return false, err
+	}
+	if row.VerifiedAt != nil {
+		return true, nil
+	}
+	if time.Now().UTC().After(row.ExpiresAt) {
+		return false, nil
+	}
+	now := time.Now().UTC()
+	return true, s.db.WithContext(ctx).Model(&EmailVerification{}).
+		Where("id = ?", int64(row.ID)).Update("verified_at", now).Error
+}
+
+func tokenHash(token string) string {
+	sum := sha256.Sum256([]byte(token))
+	return hex.EncodeToString(sum[:])
+}
+
+func requireEmailVerify() bool {
+	v := strings.ToLower(strings.TrimSpace(os.Getenv("NEXFORUM_REQUIRE_EMAIL_VERIFY")))
+	return v == "1" || v == "true" || v == "yes" || v == "on"
+}

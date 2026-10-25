@@ -1,0 +1,30 @@
+{
+  "subscription": {
+    "menu": "My subscriptions",
+    "title": "My subscriptions",
+    "description": "Manage the topics and categories you follow. New replies and topics are notified based on your preferences.",
+    "filterLabel": "Filter by subscription type",
+    "filter": {
+      "all": "All",
+      "topic": "Topics",
+      "category": "Categories"
+    },
+    "type": {
+      "topic": "Topic",
+      "category": "Category"
+    },
+    "untitled": "Target deleted",
+    "subscribedAt": "Subscribed {{time}}",
+    "open": "Open topic",
+    "unsubscribe": "Unsubscribe",
+    "unsubscribed": "Unsubscribed",
+    "unsubscribeFailed": "Failed to unsubscribe, please try again",
+    "empty": "No subscriptions yet",
+    "emptyDesc": "Subscribe to a topic on its page, or to a category from the forum category list. Updates will show up here.",
+    "browse": "Browse the forum",
+    "forbidden": "You cannot view subscriptions",
+    "forbiddenDesc": "Please sign in to view your own subscriptions.",
+    "loadFailed": "Failed to load subscriptions",
+    "loadFailedDesc": "Check your connection and try again."
+  }
+}

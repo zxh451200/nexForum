@@ -1,0 +1,24 @@
+{
+  "publicProfile": {
+    "backToForum": "フォーラムに戻る",
+    "joinedAt": "参加日：{{time}}",
+    "website": "ウェブサイト",
+    "location": "所在地",
+    "trustLevel": "信頼レベル",
+    "topicsCount": "トピック",
+    "repliesCount": "返信",
+    "recentTopics": "最近のトピック",
+    "noTopics": "公開トピックはまだありません",
+    "noTopicsDesc": "このユーザーはまだ公開トピックを投稿していません。",
+    "topicsLoadFailed": "トピックの読み込みに失敗しました",
+    "loadFailed": "ユーザー情報の読み込みに失敗しました",
+    "loadFailedDesc": "ネットワーク接続を確認して、もう一度お試しください。",
+    "notFound": "ユーザーが見つかりません",
+    "notFoundDesc": "このユーザーは削除されたか、公開されなくなった可能性があります。",
+    "forbidden": "このユーザーを表示できません",
+    "forbiddenDesc": "アカウントにこのプロフィールを表示する権限がありません。管理者にお問い合わせください。",
+    "anonymous": "名前のないユーザー",
+    "topicReplies": "返信数：{{count}}",
+    "badges": "バッジ"
+  }
+}

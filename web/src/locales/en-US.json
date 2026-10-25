@@ -1,0 +1,13 @@
+{
+  "settings": {
+    "security": {
+      "minutes": "{{count}} minutes",
+      "times": "{{count}} times"
+    }
+  },
+  "login": {
+    "twoFactorCode": "Two-factor code",
+    "otpPlaceholder": "Enter the 6-digit code",
+    "emailUnverified": "Your email is not verified. Check your inbox and try again."
+  }
+}

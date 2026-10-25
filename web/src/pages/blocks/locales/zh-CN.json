@@ -1,0 +1,19 @@
+{
+  "block": {
+    "menu": "屏蔽管理",
+    "title": "屏蔽管理",
+    "description": "管理你屏蔽的用户。屏蔽后，他们的公开主题与回复将从你的浏览列表中隐藏。",
+    "listLabel": "已屏蔽用户列表",
+    "userId": "用户 {{id}}",
+    "since": "屏蔽于 {{time}}",
+    "unblock": "取消屏蔽",
+    "unblockConfirm": "确定要取消屏蔽用户 {{id}} 吗？取消后你将重新看到其公开内容。",
+    "unblocked": "已取消屏蔽",
+    "unblockFailed": "取消屏蔽失败，请稍后重试",
+    "empty": "还没有屏蔽任何用户",
+    "emptyDesc": "在主题详情页点击“屏蔽作者”后，被屏蔽用户会出现在这里。",
+    "browse": "去论坛逛逛",
+    "loadFailed": "屏蔽列表加载失败",
+    "loadFailedDesc": "请检查网络连接后重试。"
+  }
+}

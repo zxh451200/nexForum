@@ -1,0 +1,24 @@
+{
+  "publicProfile": {
+    "backToForum": "Back to forum",
+    "joinedAt": "Joined {{time}}",
+    "website": "Website",
+    "location": "Location",
+    "trustLevel": "Trust level",
+    "topicsCount": "Topics",
+    "repliesCount": "Replies",
+    "recentTopics": "Recent topics",
+    "noTopics": "No public topics yet",
+    "noTopicsDesc": "This user has not published any public topics yet.",
+    "topicsLoadFailed": "Failed to load topics",
+    "loadFailed": "Failed to load this user",
+    "loadFailedDesc": "Check your connection and try again.",
+    "notFound": "User not found",
+    "notFoundDesc": "This user may have been deleted or is no longer public.",
+    "forbidden": "You cannot view this user",
+    "forbiddenDesc": "Your account does not have permission to view this profile. Please contact an administrator.",
+    "anonymous": "Unnamed user",
+    "topicReplies": "Replies: {{count}}",
+    "badges": "Badges"
+  }
+}

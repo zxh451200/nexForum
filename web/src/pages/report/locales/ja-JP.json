@@ -1,0 +1,25 @@
+{
+  "report": {
+    "menu": "通報",
+    "description": "通報を管理",
+    "searchPlaceholder": "キーワードを検索",
+    "empty": "データがありません",
+    "action": {
+      "add": "通報を追加",
+      "edit": "通報を編集"
+    },
+    "field": {
+      "targetType": "対象の種別",
+      "targetId": "対象 ID",
+      "reasonCode": "理由コード",
+      "reasonText": "理由の詳細",
+      "status": "ステータス",
+      "reporterId": "通報者 ID",
+      "resolvedBy": "処理者",
+      "resolution": "処理結果"
+    },
+    "validation": {
+      "targetTypeRequired": "対象の種別は必須です"
+    }
+  }
+}

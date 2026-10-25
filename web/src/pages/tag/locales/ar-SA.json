@@ -1,0 +1,20 @@
+{
+  "tag": {
+    "menu": "وسم",
+    "description": "إدارة الوسم",
+    "searchPlaceholder": "ابحث بكلمة مفتاحية",
+    "empty": "لا توجد بيانات بعد",
+    "action": {
+      "add": "إضافة وسم",
+      "edit": "تعديل وسم"
+    },
+    "field": {
+      "name": "الاسم",
+      "description": "الوصف",
+      "color": "اللون"
+    },
+    "validation": {
+      "nameRequired": "الاسم مطلوب"
+    }
+  }
+}

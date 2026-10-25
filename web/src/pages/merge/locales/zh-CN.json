@@ -1,0 +1,57 @@
+{
+  "merge": {
+    "menu": "主题合并",
+    "title": "主题合并",
+    "description": "将源主题的回复合并到目标主题，源主题保留跳转记录。仅超级管理员可执行。",
+    "superOnly": {
+      "title": "需要超级管理员权限",
+      "description": "主题合并会移动回复并清理源主题互动数据，仅超级管理员可以操作。"
+    },
+    "form": {
+      "title": "合并设置"
+    },
+    "field": {
+      "sourceId": "源主题",
+      "targetId": "目标主题"
+    },
+    "placeholder": {
+      "source": "搜索并选择源主题",
+      "target": "搜索并选择目标主题"
+    },
+    "preview": {
+      "replies": "{{count}} 条已发布回复",
+      "failed": "主题加载失败"
+    },
+    "conditions": {
+      "title": "不可合并的情况",
+      "exists": "源主题与目标主题都必须存在且未删除。",
+      "self": "源主题与目标主题不能相同。",
+      "poll": "源主题包含投票时暂不支持合并，请先处理投票。",
+      "targetMerged": "目标主题已被合并，不能再作为合并目标。",
+      "super": "仅超级管理员可以执行合并。"
+    },
+    "action": {
+      "submit": "开始合并",
+      "pending": "正在合并…",
+      "failed": "合并失败"
+    },
+    "confirm": {
+      "title": "确认合并主题？",
+      "description": "源主题 {{sourceId}} 的回复将移动到目标主题 {{targetId}}，源主题互动数据会被清理。此操作不可撤销。"
+    },
+    "result": {
+      "title": "合并完成",
+      "success": "主题合并成功",
+      "summary": "源主题 {{sourceId}} 已合并到 {{targetId}}，共移动 {{movedReplies}} 条回复。"
+    },
+    "validation": {
+      "required": "请选择主题",
+      "self": "源主题与目标主题不能相同",
+      "sourceMissing": "源主题不存在",
+      "targetMissing": "目标主题不存在",
+      "sourceDeleted": "源主题已删除，不能合并",
+      "targetDeleted": "目标主题已删除，不能作为合并目标",
+      "targetMerged": "目标主题已被合并，不能作为合并目标"
+    }
+  }
+}

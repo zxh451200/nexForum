@@ -1,0 +1,25 @@
+{
+  "report": {
+    "menu": "Report",
+    "description": "管理Report",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增Report",
+      "edit": "编辑Report"
+    },
+    "field": {
+      "targetType": "Target Type",
+      "targetId": "Target Id",
+      "reasonCode": "Reason Code",
+      "reasonText": "Reason Text",
+      "status": "Status",
+      "reporterId": "Reporter Id",
+      "resolvedBy": "Resolved By",
+      "resolution": "Resolution"
+    },
+    "validation": {
+      "targetTypeRequired": "Target Type不能为空"
+    }
+  }
+}

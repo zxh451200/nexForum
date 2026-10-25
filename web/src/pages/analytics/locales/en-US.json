@@ -1,0 +1,21 @@
+{
+  "analytics": {
+    "menu": "Analytics",
+    "title": "Analytics",
+    "description": "Key community metrics and trends (read-only)",
+    "users": "Users",
+    "topics": "Topics",
+    "replies": "Replies",
+    "wikis": "Wiki",
+    "pendingReports": "Pending reports",
+    "trends": "Last 14 days",
+    "day": "Day",
+    "reports": "Reports",
+    "topCategories": "Top categories (published topics)",
+    "topTags": "Top tags",
+    "modPending": "Pending",
+    "modResolved": "Resolved",
+    "modRejected": "Rejected",
+    "modActions": "Actions taken"
+  }
+}

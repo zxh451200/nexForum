@@ -1,0 +1,23 @@
+{
+  "wiki": {
+    "menu": "Wiki",
+    "description": "Wiki を管理",
+    "searchPlaceholder": "キーワードを検索",
+    "empty": "データがありません",
+    "action": {
+      "add": "Wiki を追加",
+      "edit": "Wiki を編集"
+    },
+    "field": {
+      "title": "タイトル",
+      "slug": "スラッグ",
+      "categoryId": "カテゴリ ID",
+      "content": "内容",
+      "status": "ステータス",
+      "version": "バージョン"
+    },
+    "validation": {
+      "titleRequired": "タイトルは必須です"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "org": {
+    "menu": "Organizations",
+    "title": "Organizations",
+    "description": "Manage organizations and members; org topics are members-only",
+    "create": "New organization",
+    "created": "Organization created",
+    "createFailed": "Failed to create (slug may be taken)",
+    "empty": "You are not in any organization yet",
+    "pick": "Pick an organization to view members",
+    "name": "Name",
+    "slug": "Slug",
+    "slugHint": "Lowercase letters, digits and dashes; generated from name if empty",
+    "descriptionLabel": "Description",
+    "nonMember": "non-member",
+    "membersCount": "members",
+    "owner": "Owner",
+    "members": "Members",
+    "addMember": "Add member",
+    "userId": "User ID",
+    "userIdHint": "Paste the user ID (snowflake string)",
+    "role": "Role",
+    "add": "Add",
+    "remove": "Remove",
+    "memberAdded": "Member added/updated",
+    "memberRemoved": "Member removed",
+    "memberFailed": "Operation failed (permission or unknown user)",
+    "delete": "Delete organization",
+    "deleteConfirm": "Delete this organization? Memberships will be removed too.",
+    "deleted": "Organization deleted",
+    "deleteFailed": "Delete failed (owner or super admin only)"
+  }
+}

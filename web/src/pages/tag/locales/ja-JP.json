@@ -1,0 +1,20 @@
+{
+  "tag": {
+    "menu": "タグ",
+    "description": "タグを管理",
+    "searchPlaceholder": "キーワードを検索",
+    "empty": "データがありません",
+    "action": {
+      "add": "タグを追加",
+      "edit": "タグを編集"
+    },
+    "field": {
+      "name": "名前",
+      "description": "説明",
+      "color": "色"
+    },
+    "validation": {
+      "nameRequired": "名前は必須です"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "reply": {
+    "menu": "返信",
+    "description": "返信を管理",
+    "searchPlaceholder": "キーワードを検索",
+    "empty": "データがありません",
+    "action": {
+      "add": "返信を追加",
+      "edit": "返信を編集"
+    },
+    "field": {
+      "topicId": "トピック ID",
+      "authorId": "投稿者 ID",
+      "content": "内容",
+      "parentId": "親 ID",
+      "status": "ステータス"
+    },
+    "validation": {
+      "statusRequired": "ステータスは必須です"
+    }
+  }
+}

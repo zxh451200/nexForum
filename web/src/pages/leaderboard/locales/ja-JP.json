@@ -1,0 +1,13 @@
+{
+  "leaderboard": {
+    "menu": "ランキング",
+    "title": "コミュニティランキング",
+    "description": "貢献者とコミュニティバッジを確認",
+    "ranking": "ランキング",
+    "badges": "バッジ",
+    "empty": "ランキングデータがありません",
+    "loadFailed": "ランキングの読み込みに失敗しました",
+    "metric": { "replies": "返信", "topics": "トピック", "likes": "いいね" },
+    "period": { "all": "全期間", "30d": "過去30日", "7d": "過去7日" }
+  }
+}

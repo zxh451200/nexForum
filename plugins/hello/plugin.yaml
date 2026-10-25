@@ -1,0 +1,7 @@
+id: hello
+name: Hello 示例
+version: 0.1.0
+description: 最小可运行插件示例（公开 ping + 受权限保护 ping）
+author: NexForum
+edition: free
+requires_nexadmin: ">=0.1.0"

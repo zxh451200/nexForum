@@ -1,0 +1,22 @@
+{
+  "notification": {
+    "menu": "Notification",
+    "description": "Manage notification",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add notification",
+      "edit": "Edit notification"
+    },
+    "field": {
+      "title": "Title",
+      "content": "Content",
+      "type": "Type",
+      "isRead": "Is Read",
+      "recipientId": "Recipient Id"
+    },
+    "validation": {
+      "titleRequired": "Title is required"
+    }
+  }
+}

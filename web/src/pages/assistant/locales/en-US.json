@@ -1,0 +1,21 @@
+{
+  "assistant": {
+    "menu": "AI Assistant",
+    "title": "AI Assistant",
+    "enabledModel": "Enabled, model: {{model}}",
+    "disabled": "AI is disabled or not configured. Configure it to use chat, summaries and citation Q&A.",
+    "chat": "Chat",
+    "chatPlaceholder": "Ask anything…",
+    "summarize": "Summarize",
+    "summarizePlaceholder": "Paste the content to summarize…",
+    "run": "Generate",
+    "send": "Send",
+    "ask": "Citation Q&A (RAG)",
+    "askPlaceholder": "Ask about public community content…",
+    "askAction": "Ask",
+    "noAnswer": "No citable community content found.",
+    "citations": "Citations",
+    "wiki": "Wiki",
+    "failed": "AI request failed, please retry"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "publicProfile": {
+    "backToForum": "返回论坛",
+    "joinedAt": "加入时间：{{time}}",
+    "website": "个人网站",
+    "location": "所在地",
+    "trustLevel": "信任等级",
+    "topicsCount": "发布主题",
+    "repliesCount": "发表回复",
+    "recentTopics": "最近主题",
+    "noTopics": "还没有公开主题",
+    "noTopicsDesc": "该用户还没有发布公开主题。",
+    "topicsLoadFailed": "主题加载失败",
+    "loadFailed": "用户信息加载失败",
+    "loadFailedDesc": "请检查网络连接后重试。",
+    "notFound": "用户不存在",
+    "notFoundDesc": "该用户可能已被删除，或不再对外公开。",
+    "forbidden": "无权查看该用户",
+    "forbiddenDesc": "你的账号没有查看该用户主页的权限，请联系管理员。",
+    "anonymous": "未命名用户",
+    "topicReplies": "{{count}} 条回复",
+    "badges": "徽章"
+  }
+}

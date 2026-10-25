@@ -1,0 +1,19 @@
+{
+  "account": {
+    "menu": "我的数据",
+    "title": "我的数据",
+    "description": "导出你的社区数据，或注销账号",
+    "export": "数据导出",
+    "exportHint": "导出你的偏好、主题与回复（JSON 文件）。",
+    "exportAction": "下载 JSON",
+    "exportStarted": "导出已开始",
+    "exportFailed": "导出失败，请重试",
+    "delete": "注销账号",
+    "deleteHint": "将立即删除你的主题/回复（置为 deleted）、通知与偏好，并记录待处理注销请求；账号行需管理员在用户管理中关闭。",
+    "status": "注销请求状态",
+    "confirmLabel": "输入 DELETE 以确认",
+    "deleteAction": "确认注销",
+    "deleted": "已删除业务数据：主题 {{topics}} 条、回复 {{replies}} 条",
+    "deleteFailed": "注销失败，请检查确认口令"
+  }
+}

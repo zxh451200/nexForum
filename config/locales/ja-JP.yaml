@@ -1,0 +1,25 @@
+error:
+  internal: サーバー内部エラー
+  bad_request: リクエストパラメータが無効です
+  unauthorized: 未ログインまたはセッションの有効期限切れ
+  forbidden: この操作を行う権限がありません
+  not_found: リソースが見つかりません
+  not_initialized: システムが初期化されていません
+  tenant_mismatch: このテナントへのアクセスは許可されていません
+  unknown: 不明なエラー
+auth:
+  provider_missing: ログインサービスが有効になっていません
+  invalid_credentials: ユーザー名またはパスワードが正しくありません
+  captcha_invalid: 認証コードが正しくないか期限切れです
+  provider:
+    wecom: WeCom
+    dingtalk: DingTalk
+    feishu: Feishu
+    google: Google
+    github: GitHub
+    oidc: OIDC
+setup:
+  local_only: サーバー上で http://localhost:%d を開いてセットアップを完了してください
+  token_invalid: セットアップトークンが無効です
+  running: セットアップは既に実行中です
+  invalid_input: セットアップパラメータが無効です

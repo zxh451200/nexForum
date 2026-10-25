@@ -1,0 +1,31 @@
+{
+  "follow": {
+    "menu": "Following",
+    "title": "Following",
+    "description": "Manage the people you follow and keep up with their latest posts",
+    "tabs": {
+      "mine": "My follows",
+      "feed": "Following feed"
+    },
+    "type": {
+      "user": "User",
+      "topic": "Topic",
+      "other": "{{type}}"
+    },
+    "since": "Following since {{time}}",
+    "unfollow": "Unfollow",
+    "unfollowConfirm": "Unfollow {{name}}?",
+    "unfollowed": "Unfollowed",
+    "unfollowFailed": "Failed to unfollow, please try again",
+    "empty": "You are not following anyone yet",
+    "emptyDesc": "Follow an author from a topic and they will appear here.",
+    "browse": "Browse the forum",
+    "feedEmpty": "No updates yet",
+    "feedEmptyDesc": "New topics from authors you follow will show up here.",
+    "forbidden": "You cannot view this following list",
+    "forbiddenDesc": "Your account does not have permission to view this following list. Please contact an administrator.",
+    "loadFailed": "Failed to load your follows",
+    "feedLoadFailed": "Failed to load the following feed",
+    "loadFailedDesc": "Check your connection and try again."
+  }
+}

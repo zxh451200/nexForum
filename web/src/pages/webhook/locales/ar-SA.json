@@ -1,0 +1,25 @@
+{
+  "webhooks": {
+    "menu": "Webhooks",
+    "title": "Webhooks",
+    "description": "اشترك في reply.created / report.created (تسليم موقّع بـ HMAC-SHA256)",
+    "create": "Webhook جديد",
+    "created": "تم الإنشاء",
+    "createFailed": "تعذّر الإنشاء (URL غير صالح أو أحداث غير صالحة)",
+    "empty": "لا توجد Webhooks بعد",
+    "name": "الاسم",
+    "url": "عنوان URL للاستدعاء",
+    "secret": "المفتاح السري للتوقيع",
+    "events": "الأحداث",
+    "enabled": "مفعّل",
+    "disabled": "معطّل",
+    "delete": "حذف",
+    "deleteConfirm": "هل تريد حذف Webhook «{{name}}»؟ ستُزال عمليات التسليم أيضًا.",
+    "deleted": "تم الحذف",
+    "deleteFailed": "فشل الحذف",
+    "deliveries": "عمليات التسليم",
+    "deliveriesTitle": "عمليات التسليم - {{name}}",
+    "noDeliveries": "لا توجد عمليات تسليم بعد",
+    "validation": "قدّم الاسم وURL، ومفتاحًا سريًا من 16 حرفًا على الأقل، وحدثًا واحدًا على الأقل"
+  }
+}

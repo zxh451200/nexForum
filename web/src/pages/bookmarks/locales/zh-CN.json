@@ -1,0 +1,26 @@
+{
+  "bookmark": {
+    "menu": "我的收藏",
+    "title": "我的收藏",
+    "description": "集中查看你收藏的主题与回复",
+    "empty": "还没有收藏",
+    "emptyDesc": "在主题页点击星标即可收藏，方便日后回看。",
+    "browse": "去论坛看看",
+    "open": "打开",
+    "remove": "移除收藏",
+    "removeConfirm": "确定要移除这条收藏吗？移除后可以重新收藏。",
+    "removed": "已移除收藏",
+    "removeFailed": "移除收藏失败，请稍后重试",
+    "savedAt": "收藏于 {{time}}",
+    "noTopicHint": "该回复所属主题不可用，暂时无法跳转。",
+    "forbidden": "无权查看收藏",
+    "forbiddenDesc": "你的账号没有查看收藏的权限，请联系管理员。",
+    "loadFailed": "收藏加载失败",
+    "loadFailedDesc": "请检查网络连接后重试。",
+    "type": {
+      "topic": "主题",
+      "reply": "回复",
+      "other": "{{type}}"
+    }
+  }
+}

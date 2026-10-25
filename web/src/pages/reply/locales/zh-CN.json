@@ -1,0 +1,22 @@
+{
+  "reply": {
+    "menu": "Reply",
+    "description": "管理Reply",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增Reply",
+      "edit": "编辑Reply"
+    },
+    "field": {
+      "topicId": "Topic Id",
+      "authorId": "Author Id",
+      "content": "Content",
+      "parentId": "Parent Id",
+      "status": "Status"
+    },
+    "validation": {
+      "statusRequired": "Status不能为空"
+    }
+  }
+}

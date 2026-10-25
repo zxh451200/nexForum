@@ -1,0 +1,30 @@
+{
+  "subscription": {
+    "menu": "我的订阅",
+    "title": "我的订阅",
+    "description": "管理你订阅的主题与分类，新回复和新主题会按偏好通知你",
+    "filterLabel": "按订阅类型筛选",
+    "filter": {
+      "all": "全部",
+      "topic": "主题",
+      "category": "分类"
+    },
+    "type": {
+      "topic": "主题",
+      "category": "分类"
+    },
+    "untitled": "目标已删除",
+    "subscribedAt": "订阅于 {{time}}",
+    "open": "打开主题",
+    "unsubscribe": "取消订阅",
+    "unsubscribed": "已取消订阅",
+    "unsubscribeFailed": "取消订阅失败，请稍后重试",
+    "empty": "还没有订阅",
+    "emptyDesc": "在主题页订阅主题，或在论坛分类列表中订阅分类，更新会出现在这里。",
+    "browse": "去论坛看看",
+    "forbidden": "无权查看订阅",
+    "forbiddenDesc": "请先登录后再查看自己的订阅。",
+    "loadFailed": "订阅加载失败",
+    "loadFailedDesc": "请检查网络连接后重试。"
+  }
+}

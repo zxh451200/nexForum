@@ -1,0 +1,15 @@
+{
+  "dm": {
+    "menu": "Messages",
+    "title": "Messages",
+    "description": "Chat one-to-one or in groups with community members",
+    "direct": "Direct message",
+    "group": "Group",
+    "empty": "No conversations yet",
+    "noMessage": "No messages yet",
+    "pickConversation": "Pick a conversation to start chatting",
+    "placeholder": "Type a message…",
+    "send": "Send",
+    "sendFailed": "Failed to send, please retry"
+  }
+}

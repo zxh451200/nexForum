@@ -1,0 +1,22 @@
+{
+  "notification": {
+    "menu": "إشعار",
+    "description": "إدارة الإشعار",
+    "searchPlaceholder": "ابحث بكلمة مفتاحية",
+    "empty": "لا توجد بيانات بعد",
+    "action": {
+      "add": "إضافة إشعار",
+      "edit": "تعديل إشعار"
+    },
+    "field": {
+      "title": "العنوان",
+      "content": "المحتوى",
+      "type": "النوع",
+      "isRead": "مقروء",
+      "recipientId": "معرّف المستلم"
+    },
+    "validation": {
+      "titleRequired": "العنوان مطلوب"
+    }
+  }
+}

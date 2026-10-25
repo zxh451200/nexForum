@@ -1,0 +1,25 @@
+{
+  "webhooks": {
+    "menu": "Webhooks",
+    "title": "Webhooks",
+    "description": "Subscribe to reply.created / report.created (HMAC-SHA256 signed delivery)",
+    "create": "New webhook",
+    "created": "Created",
+    "createFailed": "Failed to create (invalid URL or events)",
+    "empty": "No webhooks yet",
+    "name": "Name",
+    "url": "Callback URL",
+    "secret": "Signing secret",
+    "events": "Events",
+    "enabled": "enabled",
+    "disabled": "disabled",
+    "delete": "Delete",
+    "deleteConfirm": "Delete webhook \"{{name}}\"? Deliveries will be removed too.",
+    "deleted": "Deleted",
+    "deleteFailed": "Delete failed",
+    "deliveries": "Deliveries",
+    "deliveriesTitle": "Deliveries - {{name}}",
+    "noDeliveries": "No deliveries yet",
+    "validation": "Provide name/URL, a secret >=16 chars, and at least one event"
+  }
+}

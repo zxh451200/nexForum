@@ -1,0 +1,20 @@
+{
+  "tag": {
+    "menu": "Tag",
+    "description": "管理Tag",
+    "searchPlaceholder": "搜索关键字",
+    "empty": "暂无数据",
+    "action": {
+      "add": "新增Tag",
+      "edit": "编辑Tag"
+    },
+    "field": {
+      "name": "Name",
+      "description": "Description",
+      "color": "Color"
+    },
+    "validation": {
+      "nameRequired": "Name不能为空"
+    }
+  }
+}

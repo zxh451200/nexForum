@@ -1,0 +1,25 @@
+{
+  "report": {
+    "menu": "إبلاغ",
+    "description": "إدارة الإبلاغ",
+    "searchPlaceholder": "ابحث بكلمة مفتاحية",
+    "empty": "لا توجد بيانات بعد",
+    "action": {
+      "add": "إضافة إبلاغ",
+      "edit": "تعديل إبلاغ"
+    },
+    "field": {
+      "targetType": "نوع الهدف",
+      "targetId": "معرّف الهدف",
+      "reasonCode": "رمز السبب",
+      "reasonText": "نص السبب",
+      "status": "الحالة",
+      "reporterId": "معرّف المُبلِّغ",
+      "resolvedBy": "عالجه",
+      "resolution": "القرار"
+    },
+    "validation": {
+      "targetTypeRequired": "نوع الهدف مطلوب"
+    }
+  }
+}

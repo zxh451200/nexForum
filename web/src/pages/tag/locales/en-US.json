@@ -1,0 +1,20 @@
+{
+  "tag": {
+    "menu": "Tag",
+    "description": "Manage tag",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add tag",
+      "edit": "Edit tag"
+    },
+    "field": {
+      "name": "Name",
+      "description": "Description",
+      "color": "Color"
+    },
+    "validation": {
+      "nameRequired": "Name is required"
+    }
+  }
+}
