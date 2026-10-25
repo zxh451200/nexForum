@@ -16,6 +16,9 @@
     "noAnswer": "没有找到可引用的社区内容。",
     "citations": "引用来源",
     "wiki": "Wiki",
-    "failed": "AI 调用失败，请稍后再试"
+    "failed": "AI 调用失败，请稍后再试",
+    "quota": "今日 AI 调用 {{used}}/{{limit}}",
+    "quotaUnlimited": "AI 调用不限量",
+    "tokensToday": "今日消耗 {{count}} tokens"
   }
 }

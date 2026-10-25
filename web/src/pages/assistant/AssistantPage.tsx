@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { PageContainer, PageHeader } from '@/framework/components/PageHeader'
+import { Badge } from '@/framework/ui/badge'
 import { Button } from '@/framework/ui/button'
 import { Input } from '@/framework/ui/input'
 import { Textarea } from '@/framework/ui/textarea'
-import { useAsk, useAssistantStatus, useChat, useSummarize } from './api'
+import { useAsk, useAssistantStatus, useChat, useSummarize, useAssistantQuota } from './api'
 
 export default function AssistantPage() {
   const { t } = useTranslation()
@@ -19,6 +20,7 @@ export default function AssistantPage() {
   const [question, setQuestion] = useState('')
 
   const enabled = status.data?.enabled ?? false
+  const quota = useAssistantQuota(enabled)
   const disabledHint = t('assistant.disabled')
 
   const runChat = async () => {
@@ -58,6 +60,17 @@ export default function AssistantPage() {
             : disabledHint
         }
       />
+
+      {enabled && quota.data ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant={quota.data.limit > 0 && quota.data.remaining === 0 ? 'warning' : 'secondary'}>
+            {quota.data.limit > 0
+              ? t('assistant.quota', { used: quota.data.used, limit: quota.data.limit })
+              : t('assistant.quotaUnlimited')}
+          </Badge>
+          <span className="text-xs text-muted-foreground">{t('assistant.tokensToday', { count: quota.data.tokensToday })}</span>
+        </div>
+      ) : null}
 
       {!enabled && (
         <div className="mt-4 rounded-md border border-border bg-muted p-3 text-sm text-muted-foreground">

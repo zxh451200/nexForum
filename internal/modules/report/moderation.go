@@ -323,3 +323,15 @@ func (h *Handler) Decide(c *gin.Context) {
 	}
 	respond(c, nil, h.svc.Decide(c.Request.Context(), id, body.Decision, body.Action, body.Resolution, cl.UserID))
 }
+
+// Queue GET /reports/queue?status=&targetType=&page=&pageSize=
+func (h *Handler) Queue(c *gin.Context) {
+	page, size := response.ParsePage(c)
+	v, err := h.svc.Queue(c.Request.Context(), QueueQuery{
+		Status:     c.Query("status"),
+		TargetType: c.Query("targetType"),
+		Page:       page,
+		PageSize:   size,
+	})
+	respond(c, v, err)
+}

@@ -108,6 +108,9 @@ func (s *Service) Ask(ctx context.Context, uid idgen.ID, kind, system, prompt st
 	if !cfg.Ready() {
 		return nil, response.New(503, "ai.disabled").WithMsg("AI 功能未启用或未配置")
 	}
+	if err := s.enforceQuota(ctx, uid); err != nil {
+		return nil, err
+	}
 	if maxTokens <= 0 || maxTokens > cfg.MaxTokens {
 		maxTokens = cfg.MaxTokens
 	}
@@ -117,8 +120,8 @@ func (s *Service) Ask(ctx context.Context, uid idgen.ID, kind, system, prompt st
 	latency := time.Since(start)
 	s.logUsage(ctx, uid, kind, cfg.Model, res, latency, err)
 	if err != nil {
-		// 主模型繁忙/上游失败时尝试可选回退模型（例如 glm-4.7-flash -> glm-4-flash）。
-		if fb := s.fallbackModel(ctx); fb != "" && fb != cfg.Model && classifyAIError(err) != "ai.timeout" {
+		// 主模型繁忙、超时或上游失败时尝试可选回退模型（例如 glm-4.7-flash -> glm-4-flash）。
+		if fb := s.fallbackModel(ctx); fb != "" && fb != cfg.Model {
 			cfg2 := cfg
 			cfg2.Model = fb
 			start2 := time.Now()

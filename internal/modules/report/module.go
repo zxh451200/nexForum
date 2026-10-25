@@ -31,6 +31,7 @@ func (module) Register(r *gin.RouterGroup, d *core.Deps) {
 	r.GET("/report/mine", h.Mine)
 	r.POST("/reports/:id/decide", core.Perm("report:edit"), h.Decide)
 	r.POST("/reports/:id/ai-review", core.Perm("report:edit"), h.AIReview)
+	r.GET("/reports/queue", core.Perm("report:list"), h.Queue)
 	r.GET("/reports", core.Perm("report:list"), h.List)
 	r.GET("/reports/:id", core.Perm("report:list"), h.Get)
 	r.POST("/reports", core.Perm("report:edit"), h.Create)

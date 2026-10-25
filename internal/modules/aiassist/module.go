@@ -26,6 +26,7 @@ func (module) Register(r *gin.RouterGroup, d *core.Deps) {
 	r.POST("/assistant/ask", lim, h.Ask)
 	r.POST("/assistant/translate-topic", lim, h.TranslateTopic)
 	r.POST("/assistant/write-suggestion", lim, h.WriteSuggestion)
+	r.GET("/assistant/quota", h.Quota)
 	r.POST("/assistant/similar", lim, h.FindSimilar)
 	r.POST("/assistant/moderate", lim, h.Moderate)
 	// 评测管理（管理员）：用例增删查与一键运行

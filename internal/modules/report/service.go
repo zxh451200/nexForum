@@ -93,6 +93,79 @@ func (s *Service) List(ctx context.Context, q ListQuery) ([]View, int64, error) 
 	return out, total, nil
 }
 
+// QueueQuery 是审核队列查询条件。
+type QueueQuery struct {
+	Status     string
+	TargetType string
+	Page       int
+	PageSize   int
+}
+
+// QueueResult 是队列分页结果，附带各状态计数。
+type QueueResult struct {
+	List     []View           `json:"list"`
+	Total    int64            `json:"total"`
+	Page     int              `json:"page"`
+	PageSize int              `json:"pageSize"`
+	Counts   map[string]int64 `json:"counts"`
+}
+
+// Queue 返回审核队列：默认待处理在前，按 id 倒序稳定排序；pageSize 上限 100。
+func (s *Service) Queue(ctx context.Context, q QueueQuery) (*QueueResult, error) {
+	if q.Page < 1 {
+		q.Page = 1
+	}
+	if q.PageSize < 1 {
+		q.PageSize = 20
+	}
+	if q.PageSize > 100 {
+		q.PageSize = 100
+	}
+	status := strings.TrimSpace(q.Status)
+	switch status {
+	case "", StatusPending, StatusResolved, StatusRejected:
+	default:
+		return nil, response.BadRequest("error.bad_request").WithMsg("status 只能是 pending/resolved/rejected")
+	}
+	targetType := strings.TrimSpace(q.TargetType)
+	if len(targetType) > 64 {
+		return nil, response.BadRequest("error.bad_request").WithMsg("targetType 过长")
+	}
+	base := s.db.WithContext(ctx).Model(&Report{})
+	if status != "" {
+		base = base.Where("status = ?", status)
+	}
+	if targetType != "" {
+		base = base.Where("target_type = ?", targetType)
+	}
+	base = base.Session(&gorm.Session{})
+
+	var total int64
+	if err := base.Count(&total).Error; err != nil {
+		return nil, err
+	}
+	var groups []struct {
+		Status string `gorm:"column:status"`
+		N      int64  `gorm:"column:n"`
+	}
+	if err := s.db.WithContext(ctx).Model(&Report{}).Select("status, COUNT(*) AS n").Group("status").Scan(&groups).Error; err != nil {
+		return nil, err
+	}
+	counts := map[string]int64{StatusPending: 0, StatusResolved: 0, StatusRejected: 0}
+	for _, g := range groups {
+		counts[g.Status] = g.N
+	}
+	var rows []Report
+	if err := base.Order("id DESC").Offset((q.Page - 1) * q.PageSize).Limit(q.PageSize).Find(&rows).Error; err != nil {
+		return nil, err
+	}
+	out := make([]View, len(rows))
+	for i := range rows {
+		out[i] = toView(&rows[i])
+	}
+	return &QueueResult{List: out, Total: total, Page: q.Page, PageSize: q.PageSize, Counts: counts}, nil
+}
+
 // Get 返回详情。
 func (s *Service) Get(ctx context.Context, id idgen.ID) (*View, error) {
 	m, err := s.get(ctx, id)

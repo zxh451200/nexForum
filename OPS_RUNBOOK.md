@@ -363,3 +363,12 @@ NEXFORUM_PLUGIN_INBOX=data/plugin-inbox  # 可选：下载落盘目录
 - 签名密钥优先 `NEXFORUM_UNSUBSCRIBE_SECRET`；未设置时首次使用会在 `data/unsubscribe.secret` 生成（0600）。多实例部署务必统一 env，否则各实例链接互不通用。
 - 用户点链接后只关闭对应类别的邮件开关；站内通知不受影响。重新开启走「偏好设置」。
 - 邮箱验证邮件不带退订链接（属于账号安全邮件）。
+
+
+## 19. AI 每日配额
+
+- 环境变量 `NEXFORUM_AI_DAILY_QUOTA`：每人每日 AI 调用次数，默认 200；`0` 表示不限。
+- 计数只包含成功调用（`ai_usage_log.success=true`），回退/失败不占额度；按 UTC 自然日重置。
+- 超限返回 429，错误码 `ai.daily_limit`；前端提示“今日 AI 调用已达上限”。
+- 查询：`GET /api/v1/assistant/quota`（登录用户本人，不接受 query 指定用户）。
+- 用量索引由迁移 050 提供；如按租户/模型分级限额，需扩展配置（当前为全局单值）。

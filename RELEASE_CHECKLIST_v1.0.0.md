@@ -29,8 +29,9 @@
 - [ ] Linux：`GOOS=linux GOARCH=amd64 OUT=bin/nexforum-server-linux-amd64 ./build-release.sh`
 - [ ] 校验二进制 SHA-256（与发布说明一致）
   ```bash
+  python data/ops/check_routes_openapi.py
   sha256sum bin/nexforum-server-linux-amd64
-  # 1500ce4dbbc4fe4c2bd28ffb70e33481ffb8f84907dc4640bf830d1fd8597074
+  # b2349ba9593025ac52b4da6f4616cbabed78624bbdaa4e7faa76506bf3b10ca4
   ```
 - [ ] 制品冒烟（本机或预发）：`/`、公开门户、sitemap、robots、登录接口均 200
 - [ ] 记录构建工具链版本（本版本：Go 1.27.3 / Node v26.11.1 / PostgreSQL 18.6）

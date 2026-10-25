@@ -28,6 +28,25 @@ export interface RAGAnswer {
   totalTokens: number
 }
 
+export interface AssistantQuota {
+  date: string
+  limit: number
+  used: number
+  remaining: number
+  tokensToday: number
+  enabled: boolean
+  resetAt: string
+}
+
+export function useAssistantQuota(enabled = true) {
+  return useQuery({
+    queryKey: ['assistant', 'quota'],
+    queryFn: () => api.get<AssistantQuota>('/assistant/quota', undefined, { silent: true }),
+    enabled,
+    staleTime: 30_000,
+  })
+}
+
 export function useAssistantStatus() {
   return useQuery({
     queryKey: ['assistant', 'status'],

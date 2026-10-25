@@ -215,6 +215,14 @@
         "ar-SA": "阿拉伯语"
       },
       "providerAi": "AI"
+    },
+    "reaction": {
+      "group": "互动",
+      "like": "点赞",
+      "wow": "惊讶",
+      "celebrate": "庆祝",
+      "idea": "有启发",
+      "love": "喜欢"
     }
   }
 }

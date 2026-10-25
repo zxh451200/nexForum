@@ -13,11 +13,12 @@ type ToggleResult struct {
 	Count  int64 `json:"count"`
 }
 
-// MySummary 是登录态汇总：mine 表示当前用户是否点过赞。
+// MySummary 是登录态汇总：mine 兼容旧字段（是否点赞 like），myKinds 为当前用户保留的 kind。
 type MySummary struct {
-	Count int64            `json:"count"`
-	Mine  bool             `json:"mine"`
-	Kinds map[string]int64 `json:"kinds"`
+	Count   int64            `json:"count"`
+	Mine    bool             `json:"mine"`
+	Kinds   map[string]int64 `json:"kinds"`
+	MyKinds []string         `json:"myKinds"`
 }
 
 // PublicSummary 是游客汇总：不包含 mine。

@@ -18,14 +18,22 @@ const (
 	TargetTopic = "topic"
 	TargetReply = "reply"
 
-	// KindLike 是当前唯一的点赞类型；kind 白名单后续再扩展。
-	KindLike = "like"
+	// 互动类型：与文档一致（👍 😮 🎉 💡 ❤️）；同一用户对同一目标只能保留一种。
+	KindLike      = "like"
+	KindWow       = "wow"
+	KindCelebrate = "celebrate"
+	KindIdea      = "idea"
+	KindLove      = "love"
 
 	statusPublished = "published"
 )
 
 // allowedKinds 用于保证汇总结果里始终出现已知 kind（没有记录时也是 0）。
-var allowedKinds = []string{KindLike}
+var allowedKinds = []string{KindLike, KindWow, KindCelebrate, KindIdea, KindLove}
+
+var kindSet = map[string]struct{}{
+	KindLike: {}, KindWow: {}, KindCelebrate: {}, KindIdea: {}, KindLove: {},
+}
 
 func badRequest(msg string) error { return response.BadRequest("error.bad_request").WithMsg(msg) }
 
@@ -50,7 +58,8 @@ func normalizeKind(raw string) string {
 }
 
 func validKind(k string) bool {
-	return k == KindLike
+	_, ok := kindSet[k]
+	return ok
 }
 
 // parseTarget 校验并解析 targetType/targetId，统一返回小写类型与雪花 ID。
@@ -149,13 +158,23 @@ func (s *Service) counts(ctx context.Context, targetType string, targetID idgen.
 	return total, kinds, nil
 }
 
-// mine 判断当前用户是否对该目标点过赞。
-func (s *Service) mine(ctx context.Context, me idgen.ID, targetType string, targetID idgen.ID) (bool, error) {
-	var n int64
+// myKinds 返回当前用户在该目标上保留的 kind（正常最多一个）。
+func (s *Service) myKinds(ctx context.Context, me idgen.ID, targetType string, targetID idgen.ID) ([]string, error) {
+	var rows []string
 	err := s.db.WithContext(ctx).Model(&Reaction{}).
 		Where("user_id = ? AND target_type = ? AND target_id = ?", int64(me), targetType, int64(targetID)).
-		Count(&n).Error
-	return n > 0, err
+		Pluck("kind", &rows).Error
+	if err != nil {
+		return nil, err
+	}
+	out := make([]string, 0, len(rows))
+	for _, k := range rows {
+		k = normalizeKind(k)
+		if validKind(k) {
+			out = append(out, k)
+		}
+	}
+	return out, nil
 }
 
 // Add 幂等点赞：唯一冲突由数据库忽略，重复调用仍返回成功。
@@ -172,9 +191,14 @@ func (s *Service) Add(ctx context.Context, me idgen.ID, f ToggleForm) (*ToggleRe
 		return nil, err
 	}
 	r := Reaction{UserID: me, TargetType: tt, TargetID: tid, Kind: kind}
-	if err := s.db.WithContext(ctx).
-		Clauses(clause.OnConflict{DoNothing: true}).
-		Create(&r).Error; err != nil {
+	// 文档要求“同一用户对同一主题只能有一种 reaction”：切换前清掉其它 kind。
+	if err := s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Where("user_id = ? AND target_type = ? AND target_id = ? AND kind <> ?",
+			int64(me), tt, int64(tid), kind).Delete(&Reaction{}).Error; err != nil {
+			return err
+		}
+		return tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&r).Error
+	}); err != nil {
 		return nil, err
 	}
 	count, _, err := s.counts(ctx, tt, tid)
@@ -223,11 +247,18 @@ func (s *Service) Summary(ctx context.Context, me idgen.ID, rawType, rawID strin
 	if err != nil {
 		return nil, err
 	}
-	mine, err := s.mine(ctx, me, tt, tid)
+	myKinds, err := s.myKinds(ctx, me, tt, tid)
 	if err != nil {
 		return nil, err
 	}
-	return &MySummary{Count: count, Mine: mine, Kinds: kinds}, nil
+	mine := false
+	for _, k := range myKinds {
+		if k == KindLike {
+			mine = true
+			break
+		}
+	}
+	return &MySummary{Count: count, Mine: mine, Kinds: kinds, MyKinds: myKinds}, nil
 }
 
 // PublicSummary 返回游客可见的汇总（不含 mine）。

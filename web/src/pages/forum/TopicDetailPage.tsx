@@ -55,6 +55,14 @@ import { ReplySection } from './ReplySection'
 import { RevisionHistoryDialog } from './RevisionHistoryDialog'
 import { TopicTranslateDialog } from './TopicTranslateDialog'
 
+const REACTIONS = [
+  { kind: 'like', emoji: '👍' },
+  { kind: 'wow', emoji: '😮' },
+  { kind: 'celebrate', emoji: '🎉' },
+  { kind: 'idea', emoji: '💡' },
+  { kind: 'love', emoji: '❤️' },
+] as const
+
 function DetailSkeleton() {
   const { t } = useTranslation()
   return (
@@ -202,8 +210,8 @@ export default function TopicDetailPage() {
   const categoryName = findCategoryName(categories.data ?? [], topic.categoryId)
   const attachmentList = attachments.data ?? []
   const revisionList = revisions.data ?? []
-  const liked = reaction.data?.mine ?? false
-  const likeCount = reaction.data?.count ?? 0
+  const myKinds = reaction.data?.myKinds ?? (reaction.data?.mine ? ['like'] : [])
+  const kindCount = (kind: string) => reaction.data?.kinds?.[kind] ?? 0
   const bookmarked = bookmarkStatus.data?.bookmarked ?? false
   const subscribed = subscriptionStatus.data?.subscribed ?? false
   const canFollow = !!topic.authorId && !isSelf
@@ -217,9 +225,9 @@ export default function TopicDetailPage() {
   const displayedTitle = translated && translation ? translation.title : topic.title
   const displayedContent = translated && translation ? translation.content : topic.content
 
-  const toggleLike = async () => {
+  const toggleReaction = async (kind: string) => {
     try {
-      await like.mutateAsync({ topicId: topic.id, active: !liked })
+      await like.mutateAsync({ topicId: topic.id, kind, active: !myKinds.includes(kind) })
     } catch (error) {
       toast.error(errorMessage(error, t('forum.action.likeFailed')))
     }
@@ -389,18 +397,32 @@ export default function TopicDetailPage() {
       ) : null}
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button
-          type="button"
-          variant={liked ? 'secondary' : 'outline'}
-          className="min-h-11"
-          aria-pressed={liked}
-          disabled={like.isPending || reaction.isPending}
-          onClick={() => void toggleLike()}
-        >
-          <ThumbsUp className={cn('size-4', liked && 'text-primary')} aria-hidden="true" />
-          {liked ? t('forum.action.liked') : t('forum.action.like')}
-          <span className="num text-xs text-muted-foreground">{likeCount}</span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t('forum.reaction.group')}>
+          {REACTIONS.map(({ kind, emoji }) => {
+            const active = myKinds.includes(kind)
+            return (
+              <Button
+                key={kind}
+                type="button"
+                variant={active ? 'secondary' : 'outline'}
+                className="min-h-11"
+                aria-pressed={active}
+                aria-label={t(`forum.reaction.${kind}`)}
+                title={t(`forum.reaction.${kind}`)}
+                disabled={like.isPending || reaction.isPending}
+                onClick={() => void toggleReaction(kind)}
+              >
+                {kind === 'like' ? (
+                  <ThumbsUp className={cn('size-4', active && 'text-primary')} aria-hidden="true" />
+                ) : (
+                  <span aria-hidden="true">{emoji}</span>
+                )}
+                {kind === 'like' ? (active ? t('forum.action.liked') : t('forum.action.like')) : null}
+                <span className="num text-xs text-muted-foreground">{kindCount(kind)}</span>
+              </Button>
+            )
+          })}
+        </div>
 
         <Button
           type="button"

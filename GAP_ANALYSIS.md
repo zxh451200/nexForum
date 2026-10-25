@@ -729,6 +729,7 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - 刻意不做：运行时加载/执行第三方代码（框架要求编译进二进制）、自动解压、自动启用。下载后仍需 `go run ./cmd/nexadmin plugin install <zip>` + 重新编译重启。
 - 验证：`verify_market_ui.py` 16/16（目录、下载、文件哈希、坏包 400 且不落盘、非超管 403、UI 弹窗与命令）；页面 37/37、i18n 8/8 回归通过。
 - 仍未做：主题市场（主题资源同样编译进二进制，未设计运行时安装）；目录签名（当前依赖 HTTPS + 固定 sha256）。
+- 2026-10-26 补充：审核队列已用举报视图实现（ADR-0013），5 类 reaction 已实现，AI 日配额已实现（ADR-0014）。
 
 
 ### 2026-10-25 续：管理端 ja/ar 框架文案（已完成 ✅）
@@ -748,7 +749,7 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - AI 起稿：`POST /assistant/write-suggestion`（严格 JSON、失败重试一次、正文长度校验）+ 发帖页 UI；真实 GLM 验证 7/7（含两个时区渲染差异断言）。
 - ar 复数：补 `_zero/_two/_few/_many/_other`（分钟/次数）。
 - OpenAPI：新增 plugin-market 2 条、2FA recovery 2 条、write-suggestion 1 条；`check_openapi.py` 132 路径/185 操作。
-- 仍未做（如实记录）：审核队列表（现有举报/申诉覆盖）、5 类 reaction 扩展、sqlc/OTel/outbox（与框架 GORM 架构偏离，已在 ADR 记录）、`sys_dict` 数据仍是种子中文、主题市场（资源编译进二进制）。
+- 仍未做（如实记录）：sqlc/OTel/outbox（与框架 GORM 架构偏离，ADR-0012）、`sys_dict` 数据仍是种子中文、主题市场（资源编译进二进制）。
 
 
 ### 2026-10-26 续：邮件一键退订（已完成 ✅）
@@ -757,3 +758,12 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - `GET /api/v1/public/email/unsubscribe?token=` 关闭对应邮件开关，返回 zh/ja/ar/en 结果页；坏签名/过期链接安全失败。
 - 顺带修复摘要邮件未按 `notifyDigestEmail` 拦截的问题。
 - 验证：`data/e2e/verify_unsubscribe.py` 5/5；OpenAPI 133 路径 / 186 操作。
+
+
+### 2026-10-26 续：互动 5 类 / 审核队列 / AI 配额（已完成 ✅）
+
+- Reaction：like/wow/celebrate/idea/love，唯一索引本就含 kind；应用层切换事务删除其它 kind，满足“一人一目标一种反应”；汇总增加 myKinds，旧字段兼容；gamification 仍只统计 like。
+- 审核队列：`GET /reports/queue` + `/review-queue` 页面，复用举报状态机与 decide；AI 建议只展示不自动处置；无新表（ADR-0013）。
+- AI 配额：`ai_usage_log` 聚合成功调用，迁移 050 加 (tenant,user,created_at) 索引；`GET /assistant/quota`；超限 429；失败/回退不计。
+- 验证：`verify_reactions_queue_quota.py` 14/14（含互斥切换、AI 建议、隐藏处置、配额）；低配额账号实测 1 次后 429；回归 pages 37/37、i18n 8/8、admin 28/28、recovery 9/9、translate 6/6。
+- OpenAPI 137 路径 / 190 操作；路由覆盖检查 128/128。

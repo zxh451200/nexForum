@@ -215,6 +215,14 @@
         "ar-SA": "アラビア語"
       },
       "providerAi": "AI"
+    },
+    "reaction": {
+      "group": "リアクション",
+      "like": "いいね",
+      "wow": "びっくり",
+      "celebrate": "お祝い",
+      "idea": "なるほど",
+      "love": "ハート"
     }
   }
 }

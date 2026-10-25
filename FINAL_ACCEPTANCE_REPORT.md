@@ -17,8 +17,9 @@
 | 前端类型 | `npx tsc --noEmit` | ✅ 通过 |
 | 前端 Lint | `npx eslint src/pages/... src/lib` | ✅ 0 error / 0 warning（改动范围） |
 | 前端构建 | `VITE_MOCK=false npm run build` | ✅ 通过 |
-| OpenAPI | `python data/ops/check_openapi.py` | ✅ 133 路径 / 186 操作 |
-| 迁移 | 启动日志 + 数据库计数 | ✅ 68 个已执行；80 张表（含 `biz_user_2fa_recovery`） |
+| OpenAPI | `python data/ops/check_openapi.py` | ✅ 137 路径 / 190 操作 |
+| 路由覆盖 | `python data/ops/check_routes_openapi.py` | ✅ 128/128 internal 路由有契约 |
+| 迁移 | 启动日志 + 数据库计数 | ✅ 69 个已执行；80 张表（含 `biz_user_2fa_recovery`） |
 | 漏洞扫描 | `govulncheck ./...` | ✅ 0 个可达漏洞（1 个依赖漏洞未被调用） |
 
 ## 二、浏览器级验收（Playwright，真实后端 + 嵌入 SPA）
@@ -33,9 +34,10 @@
 | 插件市场 | `data/e2e/verify_market_ui.py` | **16/16**（本地目录服务 + http 白名单模式） |
 | AI 起稿 + 时区 | `data/e2e/verify_ai_write_timezone.py` | **7/7** |
 | 邮件退订 | `data/e2e/verify_unsubscribe.py` | **5/5** |
+| 互动/队列/配额 | `data/e2e/verify_reactions_queue_quota.py` | **14/14** |
 | OIDC 登录 | `data/e2e/verify_oidc.py` | PASS（本地 Dex） |
 
-合计 **116 项断言通过**（其中退订为 API/HTML 断言），截图在 `data/e2e/screenshots/`。
+合计 **130 项断言通过**（退订为 API/HTML 断言，配额另有低额度账号实测 429），截图在 `data/e2e/screenshots/`。
 
 ## 三、真实外部联调（凭证只在环境变量 / 本地 `data/`）
 
@@ -54,7 +56,8 @@
 - AI 翻译 UI（4 语言）与 AI 起稿（3 标题 + 正文草稿）。
 - 用户时区生效：统一 `nex-timezone` 格式化；跨时区渲染已断言。
 - 管理端 ja/ar：1433 条框架文案全量本地化，补齐 3 个全语言缺失键，统一术语；ar 复数补 `_zero/_two/_few/_many`。
-- OpenAPI 补 5 条新端点；ADR 0009–0011 记录恢复码、插件市场、时区决策。
+- OpenAPI 补 8 条新端点并新增“路由 ↔ 契约”检查脚本；ADR 0009–0014 记录恢复码、插件市场、时区、GORM 偏离、审核队列、AI 配额。
+- 互动 5 类（互斥切换）、审核队列页面（AI 建议/隐藏/删除/驳回）、AI 日配额（默认 200，超限 429）。
 
 ## 五、已知限制（如实）
 
@@ -64,7 +67,7 @@
 4. **主题市场**：主题资源编译进二进制，未提供运行时安装（未在代码中承诺）。
 5. **数据本地化**：`sys_dict` 等种子数据仍是中文（属于内容，不是 UI 文案）。
 6. **框架差异**：未使用 sqlc / OTel / outbox，沿用框架 GORM 架构；`biz_` 前缀在历史迁移中未完全统一。
-7. **未实现（文档提及但未做）**：独立审核队列（举报/申诉已覆盖）、5 类 reaction 扩展。
+7. **AI 链路偶发超时**：智谱高峰期 20s 超时/1305 时自动回退一次，仍可能返回 502/504；E2E 有重试，属上游波动。
 8. **压测/SBOM 为 2026-10-25 数据**（200@10 零失败、QPS 145、P95 517ms；SBOM 710 组件），本轮未重跑。
 
 ## 六、发布产物

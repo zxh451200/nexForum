@@ -1,0 +1,39 @@
+{
+  "reviewQueue": {
+    "menu": "レビューキュー",
+    "title": "レビューキュー",
+    "description": "未処理の通報を処理します。AI 提案は参考情報で、自動処理は行いません。",
+    "refresh": "更新",
+    "status": {
+      "pending": "未処理",
+      "resolved": "処理済み",
+      "rejected": "却下",
+      "all": "すべて"
+    },
+    "targetType": "対象タイプ",
+    "target": {
+      "all": "すべて",
+      "topic": "トピック",
+      "reply": "返信"
+    },
+    "loadFailed": "キューの読み込みに失敗しました",
+    "loadFailedDesc": "後でもう一度お試しください。",
+    "empty": "通報はありません",
+    "ai": "AI 提案",
+    "aiFailed": "AI 提案の取得に失敗しました",
+    "aiRisk": "AI リスク：{{risk}}",
+    "action": {
+      "hide": "コンテンツを非表示",
+      "delete": "コンテンツを削除",
+      "reject": "通報を却下"
+    },
+    "confirmAction": "{{action}}してよろしいですか？",
+    "resolutionBy": "モデレーター判断：{{action}}",
+    "done": "処理しました",
+    "failed": "処理に失敗しました。後でもう一度お試しください",
+    "reporter": "通報者 {{id}}",
+    "total": "全 {{count}} 件",
+    "prev": "前へ",
+    "next": "次へ"
+  }
+}

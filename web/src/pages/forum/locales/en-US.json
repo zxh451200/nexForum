@@ -215,6 +215,14 @@
         "ar-SA": "Arabic"
       },
       "providerAi": "AI"
+    },
+    "reaction": {
+      "group": "Reactions",
+      "like": "Like",
+      "wow": "Wow",
+      "celebrate": "Celebrate",
+      "idea": "Insightful",
+      "love": "Love"
     }
   }
 }

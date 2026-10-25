@@ -43,7 +43,12 @@ func TestParseKind(t *testing.T) {
 	if k, err := parseKind(""); err != nil || k != KindLike {
 		t.Fatalf("empty kind should default to like, got %q, %v", k, err)
 	}
-	for _, raw := range []string{"love", "like2", "赞"} {
+	for _, raw := range []string{"wow", "celebrate", "idea", "love"} {
+		if k, err := parseKind(raw); err != nil || k != raw {
+			t.Errorf("parseKind(%q) = %q, %v", raw, k, err)
+		}
+	}
+	for _, raw := range []string{"clap", "like2", "赞"} {
 		if _, err := parseKind(raw); err == nil {
 			t.Errorf("parseKind(%q) should fail", raw)
 		}
@@ -64,6 +69,11 @@ func TestAggregate(t *testing.T) {
 	total, kinds = aggregate([]kindCount{{Kind: "unknown", N: 9}})
 	if total != 0 || kinds[KindLike] != 0 {
 		t.Fatalf("unknown kind aggregate = %d %v", total, kinds)
+	}
+	// 5 类互动都能聚合。
+	total, kinds = aggregate([]kindCount{{Kind: "like", N: 1}, {Kind: "wow", N: 2}, {Kind: "celebrate", N: 3}, {Kind: "idea", N: 4}, {Kind: "love", N: 5}})
+	if total != 15 || len(kinds) != 5 || kinds[KindLove] != 5 || kinds[KindCelebrate] != 3 {
+		t.Fatalf("multi kind aggregate = %d %v", total, kinds)
 	}
 }
 

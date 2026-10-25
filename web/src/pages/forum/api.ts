@@ -58,6 +58,8 @@ export interface TopicReplyList {
 export interface ReactionSummary {
   count: number
   mine: boolean
+  kinds: Record<string, number>
+  myKinds: string[]
 }
 
 export interface ReactionResult {
@@ -383,33 +385,18 @@ export function useCreateTopic() {
 export function useToggleReaction() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: ({ topicId, active }: { topicId: string; active: boolean }) =>
+    mutationFn: ({ topicId, kind, active }: { topicId: string; kind: string; active: boolean }) =>
       active
         ? api.put<ReactionResult>(
             '/reactions',
-            { targetType: 'topic', targetId: topicId, kind: 'like' },
+            { targetType: 'topic', targetId: topicId, kind },
             { silent: true },
           )
         : api.del<ReactionResult>(
-            `/reactions?targetType=topic&targetId=${encodeURIComponent(topicId)}&kind=like`,
+            `/reactions?targetType=topic&targetId=${encodeURIComponent(topicId)}&kind=${encodeURIComponent(kind)}`,
             undefined,
             { silent: true },
           ),
-    onMutate: async ({ topicId, active }) => {
-      const key = forumKeys.reaction(topicId)
-      await qc.cancelQueries({ queryKey: key })
-      const previous = qc.getQueryData<ReactionSummary>(key)
-      const base = previous ?? { count: 0, mine: false }
-      const delta = base.mine === active ? 0 : active ? 1 : -1
-      qc.setQueryData<ReactionSummary>(key, {
-        count: Math.max(0, base.count + delta),
-        mine: active,
-      })
-      return { previous }
-    },
-    onError: (_error, { topicId }, context) => {
-      if (context?.previous) qc.setQueryData(forumKeys.reaction(topicId), context.previous)
-    },
     onSettled: (_data, _error, { topicId }) =>
       qc.invalidateQueries({ queryKey: forumKeys.reaction(topicId) }),
   })

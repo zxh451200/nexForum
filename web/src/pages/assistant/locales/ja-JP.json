@@ -16,6 +16,9 @@
     "noAnswer": "引用できるコミュニティのコンテンツが見つかりませんでした。",
     "citations": "引用",
     "wiki": "Wiki",
-    "failed": "AI リクエストに失敗しました。もう一度お試しください"
+    "failed": "AI リクエストに失敗しました。もう一度お試しください",
+    "quota": "本日の AI 呼び出し {{used}}/{{limit}}",
+    "quotaUnlimited": "AI 呼び出しは無制限",
+    "tokensToday": "本日の消費 {{count}} tokens"
   }
 }

@@ -16,6 +16,9 @@
     "noAnswer": "No citable community content found.",
     "citations": "Citations",
     "wiki": "Wiki",
-    "failed": "AI request failed, please retry"
+    "failed": "AI request failed, please retry",
+    "quota": "Today's AI calls {{used}}/{{limit}}",
+    "quotaUnlimited": "Unlimited AI calls",
+    "tokensToday": "{{count}} tokens used today"
   }
 }

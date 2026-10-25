@@ -725,6 +725,18 @@ paths:
         - { name: ids, in: query, required: true, schema: { type: string } }
       responses:
         '200': { $ref: '#/components/responses/Ok' }
+  /reports/queue:
+    get:
+      tags: [Report]
+      summary: 审核队列（待处理/已处理/已驳回 + 类型筛选 + 状态计数）
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [pending, resolved, rejected] } }
+        - { name: targetType, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+        '400': { $ref: '#/components/responses/BadRequest' }
   /reports/{id}:
     get:
       tags: [Reports]
@@ -1103,6 +1115,12 @@ paths:
       responses:
         '200': { $ref: '#/components/responses/Ok' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /assistant/quota:
+    get:
+      tags: [AI]
+      summary: 当前用户今日 AI 调用配额与 token 用量
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
   /assistant/write-suggestion:
     post:
       tags: [AI]
@@ -2029,6 +2047,19 @@ paths:
     post:
       tags: [Security]
       summary: 重新发送邮箱验证邮件
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /example/hello:
+    get:
+      tags: [Example]
+      summary: 示例模块匿名接口（演示模块，可删除）
+      security: []
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /example/ping:
+    get:
+      tags: [Example]
+      summary: 示例模块需登录/权限接口（演示模块，可删除）
       responses:
         '200': { $ref: '#/components/responses/Ok' }
   /public/email/unsubscribe:

@@ -16,3 +16,6 @@
 | [0009](0009-2fa-recovery-codes.md) | 2FA 恢复码与一次性消费 |
 | [0010](0010-plugin-market-trust.md) | 插件市场信任边界（校验下载，不执行代码） |
 | [0011](0011-user-timezone-formatting.md) | 按用户时区格式化绝对时间 |
+| [0012](0012-gorm-instead-of-sqlc.md) | 数据访问沿用 GORM（sqlc/OTel/outbox 偏离说明） |
+| [0013](0013-moderation-queue-aggregation.md) | 审核队列复用举报状态机 |
+| [0014](0014-ai-daily-quota.md) | AI 每日配额与用量查询 |

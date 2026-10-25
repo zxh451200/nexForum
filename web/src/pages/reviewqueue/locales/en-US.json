@@ -1,0 +1,39 @@
+{
+  "reviewQueue": {
+    "menu": "Review queue",
+    "title": "Review queue",
+    "description": "Handle pending reports. AI suggestions are advisory only and never auto-apply.",
+    "refresh": "Refresh",
+    "status": {
+      "pending": "Pending",
+      "resolved": "Resolved",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "targetType": "Target type",
+    "target": {
+      "all": "All types",
+      "topic": "Topic",
+      "reply": "Reply"
+    },
+    "loadFailed": "Failed to load queue",
+    "loadFailedDesc": "Please retry later.",
+    "empty": "No reports",
+    "ai": "AI suggestion",
+    "aiFailed": "Failed to get AI suggestion",
+    "aiRisk": "AI risk: {{risk}}",
+    "action": {
+      "hide": "Hide content",
+      "delete": "Delete content",
+      "reject": "Reject report"
+    },
+    "confirmAction": "Are you sure to {{action}}?",
+    "resolutionBy": "Moderator decision: {{action}}",
+    "done": "Handled",
+    "failed": "Failed to handle, please retry",
+    "reporter": "Reporter {{id}}",
+    "total": "{{count}} total",
+    "prev": "Previous",
+    "next": "Next"
+  }
+}
