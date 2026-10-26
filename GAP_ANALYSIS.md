@@ -812,3 +812,10 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - 空库 `nexforum_setup` + `nexforum-server init --config`：迁移（71）、种子、`createAdmin`、`writeMark` 全部 done，生成 `config/config.yaml`。
 - 启动后 `setupadmin` 登录成功，创建公开分类与主题，`/public/topics` 游客可见；验证后停服、删库、清理临时目录。
 - 环境提示：本机 `taskkill` 对 `nexforum-server` 常超时且进程不退，需 PowerShell `Stop-Process -Id <pid> -Force`；否则旧进程会继续占用端口并对外提供旧 SPA。
+
+
+### 2026-10-26 续：菜单种入与演示数据清理（已完成 ✅）
+
+- 发现并修复：`/my-notifications`、`/review-queue` 只有前端 `route.menu`，未写 `sys_menu`，登录后侧栏不出现；已在 notification/report 模块 Seed 中补齐（后者带 `report:list` 权限）。
+- 本地演示数据清理：按 E2E/DBG 前缀删除 14 个举报、20 个主题、11 个分类、13 个测试用户（API 级联），清理脚本 `data/e2e/cleanup_e2e_data.py`。
+- 回归：pages 37/37（含新菜单断言）、移动端 25/25、i18n 8/8、admin 28/28。

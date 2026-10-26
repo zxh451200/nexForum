@@ -14,6 +14,8 @@ func seedMenus(db *gorm.DB) error {
 			Component: "notification/NotificationPage", Perm: "notification:list", Sort: 100, KeepAlive: true},
 		{Parent: "notification:list", Code: "notification:edit", Type: "button", Title: "common.edit", Perm: "notification:edit", Sort: 10},
 		{Parent: "notification:list", Code: "notification:delete", Type: "button", Title: "common.delete", Perm: "notification:delete", Sort: 20},
+		{Code: "myNotifications:view", Type: "menu", Title: "myNotifications.menu", Icon: "Bell", Path: "/my-notifications",
+			Component: "mynotifications/MyNotificationsPage", Sort: 125, KeepAlive: true},
 	})
 	return err
 }

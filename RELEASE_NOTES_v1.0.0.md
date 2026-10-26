@@ -9,8 +9,8 @@
 
 | 平台 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|
-| Windows amd64 | `bin/nexforum-server` | 33 MB | `d6b5437ef982254d60a3a2bf900eb41916a1bd9efd3e1fdbc3e493ef88e605bb` |
-| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `17ee8b6238271f2fbc36cd5908a5a2bf8262dece7f4d0aa18b965a2890b61263` |
+| Windows amd64 | `bin/nexforum-server` | 33 MB | `53cf3620aa4afd437c9cb4350fada197254efaf4ac544bc3ea105129a0f4121b` |
+| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `ae848f220770705a4429e275ca134682038548c653c77f93bbca7badd074e3dd` |
 
 产物已嵌入前端 `web/dist`（`-tags embedweb`）并强制 `VITE_MOCK=false`，单进程即可提供 SPA + API。
 构建脚本：`VERSION=1.0.0 ./build-release.sh`。
@@ -32,6 +32,7 @@
 - 互动：点赞、收藏、关注用户/主题、关注动态
 - 投票：单选/多选、截止时间、改票/撤票、作者/超管创建
 - 订阅：主题/分类订阅，站内通知 + 邮件（偏好开关）
+- 侧栏菜单：「我的通知」与「审核队列」已种入数据库菜单（前者所有登录用户、后者需 report:list），不再只靠前端路由元数据
 - 全新安装：空库 + `init --config` 非交互初始化 → 迁移/种子/管理员全部完成，登录后创建首个分类与主题、游客列表可见（验证后删库）
 - 通知中心：回复、提及、私信、订阅、申诉结果；邮件按偏好异步发送
 - 私信/群组、用户屏蔽（DM 双重拦截 + 前端内容过滤）
@@ -107,6 +108,7 @@
 - 第三方 OIDC：本地 Dex issuer/client 完成授权码+PKCE，Dex 登录后进入 `/dashboard`，token 正常签发（`verify_oidc.py` PASS）
 - GitHub OAuth：真实 OAuth App（callback `http://localhost:28080/login/oauth/github`）完成「授权 → code 换 token → 邮箱匹配本地账号 → 落 `/dashboard`」，`/auth/me` 返回 `github-e2e`；后端经 `HTTPS_PROXY` 访问 github.com
 - 安全修复：公开搜索的**回复**结果原先只按 status 过滤，私有分类下主题的回复可被匿名搜到；现按「公开分类 + 已发布主题 + 非组织主题」过滤（与主题分支一致）。真实数据验证：私有回复 total=0、公开回复 total=1
+- 侧栏菜单：「我的通知」与「审核队列」已种入数据库菜单（前者所有登录用户、后者需 report:list），不再只靠前端路由元数据
 - 全新安装：空库 + `init --config` 非交互初始化 → 迁移/种子/管理员全部完成，登录后创建首个分类与主题、游客列表可见（验证后删库）
 - 通知中心：新增 `/my-notifications`（个人中心分组），展示回复/提及/私信/订阅/举报处理结果，支持未读计数、单条已读、全部已读与 SSE 实时刷新；举报结果按四语本地化
 - 修复：收藏备注重复保存误报 404（MySQL RowsAffected）；删除分类级联清理关注；举报并发处置加行锁+状态条件更新；桌面分类树星标接线、游客不显示关注/订阅按钮

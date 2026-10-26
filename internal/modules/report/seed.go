@@ -14,6 +14,8 @@ func seedMenus(db *gorm.DB) error {
 			Component: "report/ReportPage", Perm: "report:list", Sort: 100, KeepAlive: true},
 		{Parent: "report:list", Code: "report:edit", Type: "button", Title: "common.edit", Perm: "report:edit", Sort: 10},
 		{Parent: "report:list", Code: "report:delete", Type: "button", Title: "common.delete", Perm: "report:delete", Sort: 20},
+		{Code: "reviewQueue:view", Type: "menu", Title: "reviewQueue.menu", Icon: "ShieldCheck", Path: "/review-queue",
+			Component: "reviewqueue/ReviewQueuePage", Perm: "report:list", Sort: 160, KeepAlive: true},
 	})
 	return err
 }

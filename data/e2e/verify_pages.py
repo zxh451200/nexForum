@@ -175,8 +175,12 @@ def main() -> int:
             check("login redirects away from /login", logged_in, page.url)
             page.wait_for_load_state("domcontentloaded")
             dismiss_announcement(page)
-            menu_ok = all(page.locator(f'a[href="{href}"]').count() > 0 for href in ("/forum", "/bookmarks", "/follows", "/leaderboard", "/subscriptions", "/security", "/blocks", "/appeals", "/moderation", "/user-admin"))
-            check("seeded menus appear in sidebar", menu_ok)
+            page.wait_for_selector('a[href="/forum"]', timeout=20000)
+            page.wait_for_timeout(800)
+            menu_want = ("/forum", "/bookmarks", "/follows", "/leaderboard", "/subscriptions", "/security", "/blocks", "/appeals", "/moderation", "/user-admin", "/my-notifications", "/review-queue")
+            menu_missing = [h for h in menu_want if page.locator(f'a[href="{h}"]').count() == 0]
+            menu_ok = not menu_missing
+            check("seeded menus appear in sidebar", menu_ok, ",".join(menu_missing))
             page.screenshot(path=str(SHOTS / "01-dashboard.png"), full_page=True)
 
             # ---------- Preferences ----------
