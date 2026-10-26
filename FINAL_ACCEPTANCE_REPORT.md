@@ -21,6 +21,7 @@
 | 路由覆盖 | `python data/ops/check_routes_openapi.py` | ✅ 132/132 internal 路由有契约 |
 | 迁移 | 启动日志 + 数据库计数 | ✅ 71 个已执行；81 张表（含 `biz_user_2fa_recovery`、`biz_ai_feedback`） |
 | 全新库迁移 | 空库 `nexforum_fresh` + `migrate` | ✅ 71 迁移 / 81 表，rc=0（库已删除） |
+| 全新安装闭环 | 空库 + `init --config` → 登录发帖 | ✅ 迁移/种子/管理员完成，首帖游客可见（库已删除） |
 | AI 评测 | `POST /ai-eval/run`（真实 GLM） | ✅ 6/6（中英无答案、正常、广告、注入、多语言） |
 | 漏洞扫描 | `govulncheck ./...` | ✅ 0 个可达漏洞（1 个依赖漏洞未被调用） |
 | 许可证 | `go run ./data/ops/licensecheck` | ✅ 127 项，deny=0（2 项 MPL-2.0 warn） |

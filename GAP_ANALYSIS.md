@@ -805,3 +805,10 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - 通知中心：新增 `POST /notification/read-all`、SSE 未读事件触发列表刷新；单条/全部已读与未读数联动。
 - 移动端：`verify_mobile.py` 覆盖 8 个页面 × 375×812，**25/25**（标题、无横向溢出、按钮触控≥40px、无异常 console error）。
 - i18n 门禁：`data/ops/check_i18n_keys.py` 校验 28 组页面语言包的键集合与占位符（zh 为基线），0 问题；已加入 CI contracts job。
+
+
+### 2026-10-26 续：全新安装闭环（已完成 ✅）
+
+- 空库 `nexforum_setup` + `nexforum-server init --config`：迁移（71）、种子、`createAdmin`、`writeMark` 全部 done，生成 `config/config.yaml`。
+- 启动后 `setupadmin` 登录成功，创建公开分类与主题，`/public/topics` 游客可见；验证后停服、删库、清理临时目录。
+- 环境提示：本机 `taskkill` 对 `nexforum-server` 常超时且进程不退，需 PowerShell `Stop-Process -Id <pid> -Force`；否则旧进程会继续占用端口并对外提供旧 SPA。
