@@ -1350,6 +1350,25 @@ paths:
         - { name: targetId, in: query, required: true, schema: { type: string } }
       responses:
         '200': { $ref: '#/components/responses/Ok' }
+  /bookmarks/note:
+    put:
+      tags: [Bookmark]
+      summary: 设置/清空收藏备注（最多 500 字，需先收藏）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [targetType, targetId]
+              properties:
+                targetType: { type: string, enum: [topic, reply] }
+                targetId: { type: string }
+                note: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /bookmarks/status:
     get:
       tags: [Interactions]

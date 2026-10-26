@@ -97,6 +97,7 @@ export default function FollowsPage() {
   const typeLabel = (item: FollowItem) => {
     if (item.targetType === 'user') return t('follow.type.user')
     if (item.targetType === 'topic') return t('follow.type.topic')
+    if (item.targetType === 'category') return t('follow.type.category')
     return t('follow.type.other', { type: item.targetType })
   }
 

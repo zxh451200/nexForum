@@ -77,3 +77,17 @@ func (h *Handler) Mine(c *gin.Context) {
 	}
 	response.Page(c, list, total, page, size)
 }
+
+// UpdateNote PUT /bookmarks/note
+func (h *Handler) UpdateNote(c *gin.Context) {
+	me, ok := claimsID(c)
+	if !ok {
+		return
+	}
+	var f NoteForm
+	if !response.BindJSON(c, &f) {
+		return
+	}
+	v, err := h.svc.UpdateNote(c.Request.Context(), me, f)
+	respond(c, v, err)
+}

@@ -13,6 +13,7 @@ type Bookmark struct {
 	UserID     idgen.ID `gorm:"column:user_id"`
 	TargetType string   `gorm:"column:target_type"`
 	TargetID   idgen.ID `gorm:"column:target_id"`
+	Note       string   `gorm:"column:note"`
 }
 
 func (Bookmark) TableName() string { return "biz_bookmark" }

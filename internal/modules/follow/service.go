@@ -11,14 +11,16 @@ import (
 	"nexforum--git/core/database"
 	"nexforum--git/core/response"
 	tn "nexforum--git/core/tenant"
+	"nexforum--git/internal/modules/category"
 	"nexforum--git/internal/modules/topic"
 	"nexforum--git/pkg/idgen"
 )
 
 const (
-	// TargetUser / TargetTopic 是当前允许的关注目标类型。
-	TargetUser  = "user"
-	TargetTopic = "topic"
+	// TargetUser / TargetTopic / TargetCategory 是当前允许的关注目标类型。
+	TargetUser     = "user"
+	TargetTopic    = "topic"
+	TargetCategory = "category"
 
 	statusPublished = "published"
 	mineLimit       = 200
@@ -34,14 +36,14 @@ func normalizeTargetType(raw string) string {
 }
 
 func validTargetType(t string) bool {
-	return t == TargetUser || t == TargetTopic
+	return t == TargetUser || t == TargetTopic || t == TargetCategory
 }
 
 // parseTarget 校验并解析 targetType/targetId。
 func parseTarget(rawType, rawID string) (string, idgen.ID, error) {
 	tt := normalizeTargetType(rawType)
 	if !validTargetType(tt) {
-		return "", 0, badRequest("目标类型不正确，仅支持 user 或 topic")
+		return "", 0, badRequest("目标类型不正确，仅支持 user / topic / category")
 	}
 	id, err := idgen.Parse(strings.TrimSpace(rawID))
 	if err != nil || id <= 0 {
@@ -111,8 +113,18 @@ func (s *Service) ensureTarget(ctx context.Context, targetType string, targetID 
 			return notFound("主题不存在或未发布")
 		}
 		return nil
+	case TargetCategory:
+		var n int64
+		if err := s.db.WithContext(ctx).Model(&category.Category{}).
+			Where("id = ? AND is_public = ?", int64(targetID), true).Count(&n).Error; err != nil {
+			return err
+		}
+		if n == 0 {
+			return notFound("分类不存在或未公开")
+		}
+		return nil
 	default:
-		return badRequest("目标类型不正确，仅支持 user 或 topic")
+		return badRequest("目标类型不正确，仅支持 user / topic / category")
 	}
 }
 
@@ -155,7 +167,7 @@ func (s *Service) Remove(ctx context.Context, me idgen.ID, rawType, rawID string
 func (s *Service) Mine(ctx context.Context, me idgen.ID, rawType string) ([]MineItem, error) {
 	tt := normalizeTargetType(rawType)
 	if tt != "" && !validTargetType(tt) {
-		return nil, badRequest("目标类型不正确，仅支持 user 或 topic")
+		return nil, badRequest("目标类型不正确，仅支持 user / topic / category")
 	}
 	q := s.db.WithContext(ctx).Model(&Follow{}).Where("follower_id = ?", int64(me))
 	if tt != "" {
@@ -190,8 +202,10 @@ func (s *Service) Mine(ctx context.Context, me idgen.ID, rawType string) ([]Mine
 func (s *Service) titles(ctx context.Context, rows []Follow) (map[targetKey]string, error) {
 	userIDs := make([]int64, 0, len(rows))
 	topicIDs := make([]int64, 0, len(rows))
+	categoryIDs := make([]int64, 0, len(rows))
 	seenUser := map[int64]bool{}
 	seenTopic := map[int64]bool{}
+	seenCategory := map[int64]bool{}
 	for i := range rows {
 		id := int64(rows[i].TargetID)
 		switch rows[i].TargetType {
@@ -205,9 +219,14 @@ func (s *Service) titles(ctx context.Context, rows []Follow) (map[targetKey]stri
 				seenTopic[id] = true
 				topicIDs = append(topicIDs, id)
 			}
+		case TargetCategory:
+			if !seenCategory[id] {
+				seenCategory[id] = true
+				categoryIDs = append(categoryIDs, id)
+			}
 		}
 	}
-	out := make(map[targetKey]string, len(userIDs)+len(topicIDs))
+	out := make(map[targetKey]string, len(userIDs)+len(topicIDs)+len(categoryIDs))
 	if len(userIDs) > 0 {
 		tid, ok := tn.From(ctx)
 		if !ok {
@@ -241,10 +260,20 @@ func (s *Service) titles(ctx context.Context, rows []Follow) (map[targetKey]stri
 			out[targetKey{typ: TargetTopic, id: topics[i].ID}] = topics[i].Title
 		}
 	}
+	if len(categoryIDs) > 0 {
+		var cats []category.Category
+		if err := s.db.WithContext(ctx).Model(&category.Category{}).
+			Select("id", "name").Where("id IN ?", categoryIDs).Find(&cats).Error; err != nil {
+			return nil, err
+		}
+		for i := range cats {
+			out[targetKey{typ: TargetCategory, id: int64(cats[i].ID)}] = cats[i].Name
+		}
+	}
 	return out, nil
 }
 
-// Feed 返回被关注用户的已发布公开主题（organization_id=0 且分类 is_public）。
+// Feed 返回被关注用户/分类下的已发布公开主题（organization_id=0 且分类 is_public）。
 func (s *Service) Feed(ctx context.Context, me idgen.ID, page, pageSize int) ([]FeedItem, int64, error) {
 	authorIDs := make([]int64, 0)
 	if err := s.db.WithContext(ctx).Model(&Follow{}).
@@ -252,7 +281,13 @@ func (s *Service) Feed(ctx context.Context, me idgen.ID, page, pageSize int) ([]
 		Pluck("target_id", &authorIDs).Error; err != nil {
 		return nil, 0, err
 	}
-	if len(authorIDs) == 0 {
+	categoryIDs := make([]int64, 0)
+	if err := s.db.WithContext(ctx).Model(&Follow{}).
+		Where("follower_id = ? AND target_type = ?", int64(me), TargetCategory).
+		Pluck("target_id", &categoryIDs).Error; err != nil {
+		return nil, 0, err
+	}
+	if len(authorIDs) == 0 && len(categoryIDs) == 0 {
 		return []FeedItem{}, 0, nil
 	}
 	tid, ok := tn.From(ctx)
@@ -263,8 +298,14 @@ func (s *Service) Feed(ctx context.Context, me idgen.ID, page, pageSize int) ([]
 		Joins("JOIN category AS c ON c.id = t.category_id AND c.tenant_id = t.tenant_id").
 		Where("t.tenant_id = ?", int64(tid)).
 		Where("t.status = ? AND t.organization_id = 0", statusPublished).
-		Where("c.is_public = ?", true).
-		Where("t.author_id IN ?", authorIDs)
+		Where("c.is_public = ?", true)
+	if len(authorIDs) > 0 && len(categoryIDs) > 0 {
+		base = base.Where("(t.author_id IN ? OR t.category_id IN ?)", authorIDs, categoryIDs)
+	} else if len(authorIDs) > 0 {
+		base = base.Where("t.author_id IN ?", authorIDs)
+	} else {
+		base = base.Where("t.category_id IN ?", categoryIDs)
+	}
 	var total int64
 	if err := base.Session(&gorm.Session{}).Count(&total).Error; err != nil {
 		return nil, 0, err

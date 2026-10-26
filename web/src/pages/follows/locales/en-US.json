@@ -10,7 +10,8 @@
     "type": {
       "user": "User",
       "topic": "Topic",
-      "other": "{{type}}"
+      "other": "{{type}}",
+      "category": "Category"
     },
     "since": "Following since {{time}}",
     "unfollow": "Unfollow",

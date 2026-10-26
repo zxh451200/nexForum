@@ -20,3 +20,4 @@
 | [0013](0013-moderation-queue-aggregation.md) | 审核队列复用举报状态机 |
 | [0014](0014-ai-daily-quota.md) | AI 每日配额与用量查询 |
 | [0015](0015-ai-history-feedback.md) | AI 历史与反馈（仅元数据） |
+| [0016](0016-follow-vs-subscribe.md) | 关注分类与订阅分类的边界 |

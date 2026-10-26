@@ -21,6 +21,12 @@
       "topic": "Topic",
       "reply": "Reply",
       "other": "{{type}}"
-    }
+    },
+    "note": "Note",
+    "notePlaceholder": "Add a note for later",
+    "editNote": "Edit note",
+    "saveNote": "Save note",
+    "noteSaved": "Note saved",
+    "noteFailed": "Failed to save note, please retry"
   }
 }

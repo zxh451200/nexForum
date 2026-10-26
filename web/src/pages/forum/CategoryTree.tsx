@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bell, BellRing, ChevronRight } from 'lucide-react'
+import { Bell, BellRing, ChevronRight, Star } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Skeleton } from '@/framework/ui/skeleton'
 import { cn } from '@/lib/utils'
@@ -12,6 +12,8 @@ export interface CategoryTreeProps {
   onSelect: (id?: string) => void
   subscribedIds?: ReadonlySet<string>
   onToggleSubscribe?: (id: string, subscribed: boolean) => void
+  followedIds?: ReadonlySet<string>
+  onToggleFollow?: (id: string, followed: boolean) => void
 }
 
 interface BranchProps {
@@ -23,6 +25,8 @@ interface BranchProps {
   onSelect: (id?: string) => void
   subscribedIds?: ReadonlySet<string>
   onToggleSubscribe?: (id: string, subscribed: boolean) => void
+  followedIds?: ReadonlySet<string>
+  onToggleFollow?: (id: string, followed: boolean) => void
 }
 
 function Branch({
@@ -34,6 +38,8 @@ function Branch({
   onSelect,
   subscribedIds,
   onToggleSubscribe,
+  followedIds,
+  onToggleFollow,
 }: BranchProps) {
   const { t } = useTranslation()
   return (
@@ -43,6 +49,7 @@ function Branch({
         const open = expanded.has(node.id)
         const selected = selectedId === node.id
         const subscribed = subscribedIds?.has(node.id) ?? false
+        const followed = followedIds?.has(node.id) ?? false
         return (
           <li key={node.id}>
             <div className="flex items-center" style={{ paddingInlineStart: depth * 12 }}>
@@ -78,6 +85,21 @@ function Branch({
               >
                 {node.name || t('forum.category.unknown')}
               </button>
+              {onToggleFollow ? (
+                <button
+                  type="button"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label={
+                    followed
+                      ? t('forum.category.unfollowNamed', { name: node.name || t('forum.category.unknown') })
+                      : t('forum.category.followNamed', { name: node.name || t('forum.category.unknown') })
+                  }
+                  aria-pressed={followed}
+                  onClick={() => onToggleFollow(node.id, followed)}
+                >
+                  <Star className={cn('size-4', followed && 'fill-current text-primary')} aria-hidden="true" />
+                </button>
+              ) : null}
               {onToggleSubscribe ? (
                 <button
                   type="button"
@@ -129,6 +151,8 @@ export function CategoryTree({
   onSelect,
   subscribedIds,
   onToggleSubscribe,
+  followedIds,
+  onToggleFollow,
 }: CategoryTreeProps) {
   const { t } = useTranslation()
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
@@ -181,6 +205,8 @@ export function CategoryTree({
           onSelect={onSelect}
           subscribedIds={subscribedIds}
           onToggleSubscribe={onToggleSubscribe}
+          followedIds={followedIds}
+          onToggleFollow={onToggleFollow}
         />
       ) : (
         <p className="px-2 py-3 text-xs text-muted-foreground">{t('forum.category.empty')}</p>

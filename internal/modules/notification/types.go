@@ -11,15 +11,17 @@ import (
 
 // 通知类型与来源对象类型（对外稳定字符串，客户端据此本地化展示）。
 const (
-	TypeReplyCreated      = "reply.created"
-	TypeMention           = "mention.user"
-	TypeDM                = "dm.message"
-	TypeSubscriptionReply = "subscription.reply"
-	TypeSubscriptionTopic = "subscription.topic"
+	TypeReplyCreated       = "reply.created"
+	TypeMention            = "mention.user"
+	TypeDM                 = "dm.message"
+	TypeSubscriptionReply  = "subscription.reply"
+	TypeSubscriptionTopic  = "subscription.topic"
+	TypeModerationDecision = "moderation.decision"
 
 	SubjectReply        = "reply"
 	SubjectConversation = "conversation"
 	SubjectTopic        = "topic"
+	SubjectReport       = "report"
 )
 
 // Notify 写入一条通知：收件人为空或与触发者相同时静默跳过（不自通知）。

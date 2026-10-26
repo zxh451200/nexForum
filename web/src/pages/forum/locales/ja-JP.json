@@ -30,7 +30,14 @@
       "unsubscribeNamed": "カテゴリ「{{name}}」の購読を解除",
       "subscribeSuccess": "このカテゴリを購読しました",
       "unsubscribeSuccess": "このカテゴリの購読を解除しました",
-      "subscribeFailed": "購読の更新に失敗しました。もう一度お試しください"
+      "subscribeFailed": "購読の更新に失敗しました。もう一度お試しください",
+      "follow": "カテゴリをフォロー",
+      "unfollow": "カテゴリのフォロー解除",
+      "followed": "フォロー中",
+      "unfollowed": "フォロー解除しました",
+      "followFailed": "フォローに失敗しました。後でもう一度お試しください",
+      "followNamed": "カテゴリ {{name}} をフォロー",
+      "unfollowNamed": "カテゴリ {{name}} のフォロー解除"
     },
     "topic": {
       "author": "投稿者：{{id}}",

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CircleAlert, ExternalLink, Star, Trash2 } from 'lucide-react'
+import { CircleAlert, ExternalLink, Pencil, Star, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useConfirm } from '@/framework/components/ConfirmDialog'
@@ -10,8 +10,9 @@ import { TablePagination } from '@/framework/components/table/TablePagination'
 import { Badge } from '@/framework/ui/badge'
 import { Button } from '@/framework/ui/button'
 import { Card, CardContent } from '@/framework/ui/card'
+import { Input } from '@/framework/ui/input'
 import { Skeleton } from '@/framework/ui/skeleton'
-import { errorMessage, errorStatus, useMyBookmarks, useRemoveBookmark, type BookmarkItem } from './api'
+import { errorMessage, errorStatus, useMyBookmarks, useRemoveBookmark, useUpdateBookmarkNote, type BookmarkItem } from './api'
 import { activeTimeZone } from '@/lib/timezone'
 
 function formatDateTime(locale: string, value: string): string {
@@ -43,6 +44,24 @@ export default function BookmarksPage() {
   const [pageSize, setPageSize] = useState(10)
   const bookmarks = useMyBookmarks({ page, pageSize })
   const remove = useRemoveBookmark()
+  const updateNote = useUpdateBookmarkNote()
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [noteDraft, setNoteDraft] = useState('')
+
+  const startEditNote = (item: BookmarkItem) => {
+    setEditingId(item.id)
+    setNoteDraft(item.note ?? '')
+  }
+
+  const saveNote = async (item: BookmarkItem) => {
+    try {
+      await updateNote.mutateAsync({ targetType: item.targetType, targetId: item.targetId, note: noteDraft })
+      setEditingId(null)
+      toast.success(t('bookmark.noteSaved'))
+    } catch (error) {
+      toast.error(errorMessage(error, t('bookmark.noteFailed')))
+    }
+  }
 
   const list = bookmarks.data?.list ?? []
   const total = bookmarks.data?.total ?? 0
@@ -137,6 +156,28 @@ export default function BookmarksPage() {
                           {item.title}
                         </p>
                       )}
+                      {editingId === item.id ? (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Input
+                            value={noteDraft}
+                            onChange={(event) => setNoteDraft(event.target.value)}
+                            placeholder={t('bookmark.notePlaceholder')}
+                            maxLength={500}
+                            className="h-11 min-w-0 flex-1"
+                            aria-label={t('bookmark.note')}
+                          />
+                          <Button type="button" className="min-h-11" disabled={updateNote.isPending} onClick={() => void saveNote(item)}>
+                            {t('bookmark.saveNote')}
+                          </Button>
+                          <Button type="button" variant="outline" className="min-h-11" onClick={() => setEditingId(null)}>
+                            {t('common.cancel')}
+                          </Button>
+                        </div>
+                      ) : item.note ? (
+                        <p className="rounded-md bg-muted/40 p-2 text-xs text-muted-foreground" dir="auto">
+                          {t('bookmark.note')}: {item.note}
+                        </p>
+                      ) : null}
                       {!openTopicId ? (
                         <p className="text-xs text-muted-foreground">{t('bookmark.noTopicHint')}</p>
                       ) : null}
@@ -155,6 +196,15 @@ export default function BookmarksPage() {
                           {t('bookmark.open')}
                         </Button>
                       )}
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="min-h-11"
+                        onClick={() => startEditNote(item)}
+                      >
+                        <Pencil aria-hidden="true" />
+                        {t('bookmark.editNote')}
+                      </Button>
                       <Button
                         type="button"
                         variant="outline"

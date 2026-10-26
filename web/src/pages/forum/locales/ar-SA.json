@@ -30,7 +30,14 @@
       "unsubscribeNamed": "إلغاء الاشتراك في الفئة {{name}}",
       "subscribeSuccess": "تم الاشتراك في هذه الفئة",
       "unsubscribeSuccess": "تم إلغاء الاشتراك في هذه الفئة",
-      "subscribeFailed": "تعذّر تحديث الاشتراك، يُرجى المحاولة مجددًا"
+      "subscribeFailed": "تعذّر تحديث الاشتراك، يُرجى المحاولة مجددًا",
+      "follow": "متابعة الفئة",
+      "unfollow": "إلغاء متابعة الفئة",
+      "followed": "تتم متابعة الفئة",
+      "unfollowed": "تم إلغاء المتابعة",
+      "followFailed": "فشلت المتابعة، حاول لاحقًا",
+      "followNamed": "متابعة الفئة {{name}}",
+      "unfollowNamed": "إلغاء متابعة الفئة {{name}}"
     },
     "topic": {
       "author": "بواسطة {{id}}",

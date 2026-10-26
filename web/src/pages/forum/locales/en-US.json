@@ -30,7 +30,14 @@
       "unsubscribeNamed": "Unsubscribe from category {{name}}",
       "subscribeSuccess": "Subscribed to this category",
       "unsubscribeSuccess": "Unsubscribed from this category",
-      "subscribeFailed": "Failed to update the subscription, please try again"
+      "subscribeFailed": "Failed to update the subscription, please try again",
+      "follow": "Follow category",
+      "unfollow": "Unfollow category",
+      "followed": "Following category",
+      "unfollowed": "Unfollowed",
+      "followFailed": "Follow failed, please retry",
+      "followNamed": "Follow category {{name}}",
+      "unfollowNamed": "Unfollow category {{name}}"
     },
     "topic": {
       "author": "By {{id}}",

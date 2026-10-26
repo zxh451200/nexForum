@@ -21,6 +21,12 @@
       "topic": "主题",
       "reply": "回复",
       "other": "{{type}}"
-    }
+    },
+    "note": "备注",
+    "notePlaceholder": "写一条备注，方便日后查找",
+    "editNote": "编辑备注",
+    "saveNote": "保存备注",
+    "noteSaved": "备注已保存",
+    "noteFailed": "备注保存失败，请稍后重试"
   }
 }

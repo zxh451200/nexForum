@@ -10,6 +10,7 @@ import (
 
 	"nexforum--git/core/auth"
 	"nexforum--git/core/response"
+	"nexforum--git/internal/modules/notification"
 	"nexforum--git/internal/modules/reply"
 	"nexforum--git/internal/modules/topic"
 	"nexforum--git/internal/modules/webhook"
@@ -207,12 +208,29 @@ func (s *Service) Decide(ctx context.Context, id idgen.ID, decision, action, res
 				return err
 			}
 		}
-		return tx.Model(&Report{}).Where("id = ?", int64(id)).Updates(map[string]any{
+		if err := tx.Model(&Report{}).Where("id = ?", int64(id)).Updates(map[string]any{
 			"status":       status,
 			"resolved_by":  int64(actor),
 			"resolution":   strings.TrimSpace(resolution),
 			"action_taken": action,
-		}).Error
+		}).Error; err != nil {
+			return err
+		}
+		// 处置结果通知举报人：内容只描述动作，不复述被举报原文。
+		label := "你的举报已处理"
+		switch {
+		case decision == DecisionReject:
+			label = "你的举报已驳回"
+		case action == ActionHide:
+			label = "你的举报已处理：内容已隐藏"
+		case action == ActionDelete:
+			label = "你的举报已处理：内容已删除"
+		}
+		if err := notification.Notify(ctx, tx, rep.ReporterID, actor, notification.TypeModerationDecision,
+			"举报处理结果", label, notification.SubjectReport, rep.ID); err != nil {
+			return err
+		}
+		return nil
 	})
 }
 

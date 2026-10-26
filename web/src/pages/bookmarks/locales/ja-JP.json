@@ -21,6 +21,12 @@
       "topic": "トピック",
       "reply": "返信",
       "other": "{{type}}"
-    }
+    },
+    "note": "メモ",
+    "notePlaceholder": "後で見返すためのメモを入力",
+    "editNote": "メモを編集",
+    "saveNote": "メモを保存",
+    "noteSaved": "メモを保存しました",
+    "noteFailed": "メモの保存に失敗しました。後でもう一度お試しください"
   }
 }

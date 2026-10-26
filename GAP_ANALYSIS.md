@@ -749,7 +749,7 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - AI 起稿：`POST /assistant/write-suggestion`（严格 JSON、失败重试一次、正文长度校验）+ 发帖页 UI；真实 GLM 验证 7/7（含两个时区渲染差异断言）。
 - ar 复数：补 `_zero/_two/_few/_many/_other`（分钟/次数）。
 - OpenAPI：新增 plugin-market 2 条、2FA recovery 2 条、write-suggestion 1 条；`check_openapi.py` 132 路径/185 操作。
-- 仍未做（如实记录）：sqlc/OTel/outbox（与框架 GORM 架构偏离，ADR-0012）、`sys_dict` 数据仍是种子中文、主题市场（资源编译进二进制）。
+- 仍未做（如实记录）：sqlc/OTel/outbox（与框架 GORM 架构偏离，ADR-0012）、`sys_dict` 数据仍是种子中文、主题市场（资源编译进二进制）、AI 对话原文留存（隐私取舍）。
 
 
 ### 2026-10-26 续：邮件一键退订（已完成 ✅）
@@ -783,3 +783,11 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - AI 评测：启动时幂等种入 6 条用例（rag 中/英无答案、moderate 正常/广告/提示注入/多语言），真实 GLM 运行 **6/6**；无答案用例不调用模型，成本可控。
 - 全新库：`nexforum_fresh` 空库执行 `migrate` → 70 个迁移、81 张表、rc=0，验证 049（恢复码）/050（用量索引）/051（反馈）等追加迁移自包含；验证后删库。
 - 工具：`data/ops/dbadmin create|drop|count <db>`（仅允许 [a-z0-9_] 库名）。
+
+
+### 2026-10-26 续：关注分类 / 收藏备注 / 处置通知（已完成 ✅）
+
+- 关注：新增 `targetType=category`（仅公开分类），`/follows/feed` 合并「被关注用户的主题」与「被关注分类下的主题」；分类树与移动端加星标，订阅铃铛保持不变（ADR-0016）。
+- 收藏备注：`biz_bookmark.note`（迁移 052，三引擎），`PUT /bookmarks/note`（≤500 字、必须先收藏），列表返回 note，收藏页可编辑/展示。
+- 处置通知：`report.Decide` 事务内给举报人写 `moderation.decision` 站内通知（隐藏/删除/驳回三种措辞），不复述原文。
+- 验证：`verify_follow_note_notify.py` 9/9；回归 pages 37/37、i18n 8/8、admin 28/28；OpenAPI 140/193、路由 131/131。

@@ -10,7 +10,8 @@
     "type": {
       "user": "用户",
       "topic": "主题",
-      "other": "{{type}}"
+      "other": "{{type}}",
+      "category": "分类"
     },
     "since": "关注于 {{time}}",
     "unfollow": "取消关注",

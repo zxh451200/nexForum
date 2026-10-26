@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { Bell, BellRing, CircleAlert, Lock, MessageSquare, Pin, Plus, Search } from 'lucide-react'
+import { Bell, BellRing, CircleAlert, Lock, MessageSquare, Pin, Plus, Search, Star } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Can } from '@/framework/auth/Can'
@@ -17,6 +17,7 @@ import { Skeleton } from '@/framework/ui/skeleton'
 import { errorMessage, errorStatus, useCategoryTree, usePublicTopics, type Topic } from './api'
 import { useBlockedIds } from '../blocks/api'
 import { useMySubscriptions, useToggleSubscription } from '../subscriptions/api'
+import { useFollowToggle, useFollowsMine } from '../follows/api'
 import { CategoryTree } from './CategoryTree'
 import { TopicCreateDialog } from './TopicCreateDialog'
 import { findCategoryName, formatDateTime, plainText } from './format'
@@ -97,10 +98,24 @@ export default function ForumPage() {
   const blockedIds = useBlockedIds()
   const categorySubscriptions = useMySubscriptions('category', !!me?.id)
   const subscription = useToggleSubscription()
+  const follows = useFollowsMine(!!me?.id)
+  const followToggle = useFollowToggle()
   const tree = categories.data ?? []
   const subscribedCategoryIds = new Set(
     (categorySubscriptions.data ?? []).map((item) => item.targetId),
   )
+  const followedCategoryIds = new Set(
+    (follows.data ?? []).filter((item) => item.targetType === 'category').map((item) => item.targetId),
+  )
+
+  const toggleCategoryFollow = async (id: string, followed: boolean) => {
+    try {
+      await followToggle.mutateAsync({ targetType: 'category', targetId: id, follow: !followed })
+      toast.success(followed ? t('forum.category.unfollowed') : t('forum.category.followed'))
+    } catch (error) {
+      toast.error(errorMessage(error, t('forum.category.followFailed')))
+    }
+  }
 
   const chooseCategory = (id?: string) => {
     setCategoryId(id)
@@ -210,6 +225,24 @@ export default function ForumPage() {
                 {subscribedCategoryIds.has(categoryId)
                   ? t('forum.category.unsubscribe')
                   : t('forum.category.subscribe')}
+              </Button>
+            ) : null}
+            {categoryId ? (
+              <Button
+                type="button"
+                variant={followedCategoryIds.has(categoryId) ? 'secondary' : 'outline'}
+                className="mt-2 min-h-11 w-full"
+                aria-pressed={followedCategoryIds.has(categoryId)}
+                disabled={followToggle.isPending}
+                onClick={() => void toggleCategoryFollow(categoryId, followedCategoryIds.has(categoryId))}
+              >
+                <Star
+                  className={followedCategoryIds.has(categoryId) ? 'size-4 fill-current text-primary' : 'size-4'}
+                  aria-hidden="true"
+                />
+                {followedCategoryIds.has(categoryId)
+                  ? t('forum.category.followed')
+                  : t('forum.category.follow')}
               </Button>
             ) : null}
           </div>

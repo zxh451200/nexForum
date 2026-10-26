@@ -17,9 +17,9 @@
 | 前端类型 | `npx tsc --noEmit` | ✅ 通过 |
 | 前端 Lint | `npx eslint src/pages/... src/lib` | ✅ 0 error / 0 warning（改动范围） |
 | 前端构建 | `VITE_MOCK=false npm run build` | ✅ 通过 |
-| OpenAPI | `python data/ops/check_openapi.py` | ✅ 139 路径 / 192 操作 |
-| 路由覆盖 | `python data/ops/check_routes_openapi.py` | ✅ 130/130 internal 路由有契约 |
-| 迁移 | 启动日志 + 数据库计数 | ✅ 70 个已执行；81 张表（含 `biz_user_2fa_recovery`、`biz_ai_feedback`） |
+| OpenAPI | `python data/ops/check_openapi.py` | ✅ 140 路径 / 193 操作 |
+| 路由覆盖 | `python data/ops/check_routes_openapi.py` | ✅ 131/131 internal 路由有契约 |
+| 迁移 | 启动日志 + 数据库计数 | ✅ 71 个已执行；81 张表（含 `biz_user_2fa_recovery`、`biz_ai_feedback`） |
 | 全新库迁移 | 空库 `nexforum_fresh` + `migrate` | ✅ 70 迁移 / 81 表，rc=0（库已删除） |
 | AI 评测 | `POST /ai-eval/run`（真实 GLM） | ✅ 6/6（中英无答案、正常、广告、注入、多语言） |
 | 漏洞扫描 | `govulncheck ./...` | ✅ 0 个可达漏洞（1 个依赖漏洞未被调用） |
@@ -41,9 +41,10 @@
 | 邮件退订 | `data/e2e/verify_unsubscribe.py` | **5/5** |
 | 互动/队列/配额 | `data/e2e/verify_reactions_queue_quota.py` | **14/14** |
 | AI 历史/审计 | `data/e2e/verify_ai_history_audit.py` | **8/8** |
+| 关注/备注/通知 | `data/e2e/verify_follow_note_notify.py` | **9/9** |
 | OIDC 登录 | `data/e2e/verify_oidc.py` | PASS（本地 Dex） |
 
-合计 **138 项断言通过**（退订为 API/HTML 断言，配额另有低额度账号实测 429），截图在 `data/e2e/screenshots/`。
+合计 **147 项断言通过**（退订为 API/HTML 断言，配额另有低额度账号实测 429），截图在 `data/e2e/screenshots/`。
 
 ## 三、真实外部联调（凭证只在环境变量 / 本地 `data/`）
 
@@ -63,7 +64,7 @@
 - 用户时区生效：统一 `nex-timezone` 格式化；跨时区渲染已断言。
 - 管理端 ja/ar：1433 条框架文案全量本地化，补齐 3 个全语言缺失键，统一术语；ar 复数补 `_zero/_two/_few/_many`。
 - OpenAPI 补 8 条新端点并新增“路由 ↔ 契约”检查脚本；ADR 0009–0014 记录恢复码、插件市场、时区、GORM 偏离、审核队列、AI 配额。
-- 互动 5 类（互斥切换）、审核队列页面（AI 建议/隐藏/删除/驳回）、AI 日配额（默认 200，超限 429）、AI 历史/反馈（仅元数据）、敏感操作审计。
+- 互动 5 类（互斥切换）、审核队列页面、AI 日配额、AI 历史/反馈（仅元数据）、敏感操作审计、关注分类（feed 合并）、收藏备注、举报处置结果通知。
 
 ## 五、已知限制（如实）
 

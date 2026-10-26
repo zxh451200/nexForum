@@ -10,7 +10,8 @@
     "type": {
       "user": "مستخدم",
       "topic": "موضوع",
-      "other": "{{type}}"
+      "other": "{{type}}",
+      "category": "فئة"
     },
     "since": "تتابعه منذ {{time}}",
     "unfollow": "إلغاء المتابعة",

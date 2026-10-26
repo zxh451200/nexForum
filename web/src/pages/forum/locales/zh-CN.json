@@ -30,7 +30,14 @@
       "unsubscribeNamed": "取消订阅分类 {{name}}",
       "subscribeSuccess": "已订阅该分类",
       "unsubscribeSuccess": "已取消订阅该分类",
-      "subscribeFailed": "订阅操作失败，请稍后重试"
+      "subscribeFailed": "订阅操作失败，请稍后重试",
+      "follow": "关注分类",
+      "unfollow": "取消关注分类",
+      "followed": "已关注分类",
+      "unfollowed": "已取消关注",
+      "followFailed": "关注操作失败，请稍后重试",
+      "followNamed": "关注分类 {{name}}",
+      "unfollowNamed": "取消关注分类 {{name}}"
     },
     "topic": {
       "author": "作者 {{id}}",

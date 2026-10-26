@@ -17,6 +17,7 @@ func (module) Register(r *gin.RouterGroup, d *core.Deps) {
 	h := NewHandler(NewService(d.DB))
 	r.PUT("/bookmarks", h.Add)
 	r.DELETE("/bookmarks", h.Remove)
+	r.PUT("/bookmarks/note", h.UpdateNote)
 	r.GET("/bookmarks/status", h.Status)
 	r.GET("/bookmarks/mine", h.Mine)
 }

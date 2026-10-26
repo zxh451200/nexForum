@@ -10,7 +10,8 @@
     "type": {
       "user": "ユーザー",
       "topic": "トピック",
-      "other": "{{type}}"
+      "other": "{{type}}",
+      "category": "カテゴリ"
     },
     "since": "{{time}} からフォロー中",
     "unfollow": "フォロー解除",

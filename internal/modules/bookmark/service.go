@@ -139,6 +139,28 @@ func (s *Service) Remove(ctx context.Context, me idgen.ID, rawType, rawID string
 	return &StatusResult{Bookmarked: false}, nil
 }
 
+// UpdateNote 设置/清空收藏备注；只更新已存在的收藏记录。
+func (s *Service) UpdateNote(ctx context.Context, me idgen.ID, f NoteForm) (*StatusResult, error) {
+	tt, tid, err := parseTarget(f.TargetType, f.TargetID)
+	if err != nil {
+		return nil, err
+	}
+	note := strings.TrimSpace(f.Note)
+	if len([]rune(note)) > 500 {
+		return nil, badRequest("备注最多 500 个字符")
+	}
+	res := s.db.WithContext(ctx).Model(&Bookmark{}).
+		Where("user_id = ? AND target_type = ? AND target_id = ?", int64(me), tt, int64(tid)).
+		Update("note", note)
+	if res.Error != nil {
+		return nil, res.Error
+	}
+	if res.RowsAffected == 0 {
+		return nil, notFound("请先收藏再填写备注")
+	}
+	return &StatusResult{Bookmarked: true}, nil
+}
+
 // Status 查询当前用户是否收藏了目标。
 func (s *Service) Status(ctx context.Context, me idgen.ID, rawType, rawID string) (*StatusResult, error) {
 	tt, tid, err := parseTarget(rawType, rawID)
@@ -210,7 +232,7 @@ func (s *Service) Mine(ctx context.Context, me idgen.ID, rawType string, page, p
 		}
 		items[i] = MineItem{
 			ID: b.ID.String(), TargetType: b.TargetType, TargetID: b.TargetID.String(),
-			Title: title, CreatedAt: b.CreatedAt,
+			Title: title, Note: b.Note, CreatedAt: b.CreatedAt,
 		}
 	}
 	return items, total, nil

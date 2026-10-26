@@ -9,8 +9,8 @@
 
 | 平台 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|
-| Windows amd64 | `bin/nexforum-server` | 33 MB | `3812d67184228ba0b6cf3e89dd869e9087f285a5088162830dbe8b4cf263453a` |
-| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `11c7edc59186581c84faefb2ad09febf2b4a2f4e97461845dd9bd855a879df94` |
+| Windows amd64 | `bin/nexforum-server` | 33 MB | `559e7e55e793e558b6488a33439239195c2b0bf0c443f76893d2cb95b93a3888` |
+| Linux amd64（静态） | `bin/nexforum-server-linux-amd64` | 32 MB | `3dc0b3c7e95d6480aee7873cc45cf0542753df790a210d5b258d36a0159163e0` |
 
 产物已嵌入前端 `web/dist`（`-tags embedweb`）并强制 `VITE_MOCK=false`，单进程即可提供 SPA + API。
 构建脚本：`VERSION=1.0.0 ./build-release.sh`。
@@ -106,6 +106,9 @@
 - 第三方 OIDC：本地 Dex issuer/client 完成授权码+PKCE，Dex 登录后进入 `/dashboard`，token 正常签发（`verify_oidc.py` PASS）
 - GitHub OAuth：真实 OAuth App（callback `http://localhost:28080/login/oauth/github`）完成「授权 → code 换 token → 邮箱匹配本地账号 → 落 `/dashboard`」，`/auth/me` 返回 `github-e2e`；后端经 `HTTPS_PROXY` 访问 github.com
 - 安全修复：公开搜索的**回复**结果原先只按 status 过滤，私有分类下主题的回复可被匿名搜到；现按「公开分类 + 已发布主题 + 非组织主题」过滤（与主题分支一致）。真实数据验证：私有回复 total=0、公开回复 total=1
+- 关注分类：`follow` 支持 category，关注后 `/follows/feed` 同时汇总被关注用户与分类下主题；分类树与移动端增加星标关注（与订阅铃铛区分）
+- 收藏备注：`biz_bookmark.note`（迁移 052，最多 500 字），`PUT /bookmarks/note`，收藏页可编辑/展示备注
+- 处置结果通知：举报被隐藏/删除/驳回后给举报人发站内通知（`moderation.decision`），不复述被举报原文
 - AI 评测集：启动时幂等种入 6 条用例（中/英无答案、正常、垃圾广告、提示注入、多语言），真实 GLM 运行 **6/6** 通过
 - 全新库迁移：在空库 `nexforum_fresh` 从零执行 **70 个迁移 / 81 张表**，rc=0（验证 049/050/051 等追加迁移自包含）
 - AI 历史与反馈：`GET /assistant/history`（仅元数据，不含提示词/正文）+ `POST /assistant/feedback`（up/down，只能评价本人调用）；助手页回答后可直接评价，历史列表可补评；`verify_ai_history_audit.py` 8/8
@@ -118,7 +121,7 @@
 - 时区：日期/时间统一按用户偏好时区（个人中心/偏好页 `nex-timezone`）格式化；跨时区渲染已用 Playwright 验证
 - 安全加固：2FA 开启/关闭需当前密码复验、OTP 连续失败 5 次锁 15 分钟、敏感接口限流；邮箱验证状态不再被重发/用户更新重置；插件市场增加连接期 IP 复检（防 DNS rebinding）、安装命令路径转义
 - 管理端 i18n：ja/ar 补齐 1433 条框架文案（GLM 批量翻译 + 占位符校验 + 人工核对高频词），`verify_admin_i18n.py` **28/28**（侧栏分组、/system/user、/system/role、/system/dict、RTL、无英文残留）
-- 国际化：语言切换/RTL 冒烟 **8/8**；邮件退订 **5/5**；互动/队列/配额 **14/14**；AI 历史/审计 **8/8**；管理端 i18n **28/28**；2FA 恢复码 **9/9**；AI 翻译 **6/6**；插件市场 **16/16**；AI 起稿+时区 **7/7**（页面级日/阿文案已翻译）（ar 为 rtl 且无横向溢出、ja 为 ltr、html lang 正确）；邮件模板 ja/ar 单测通过
+- 国际化：语言切换/RTL 冒烟 **8/8**；邮件退订 **5/5**；互动/队列/配额 **14/14**；AI 历史/审计 **8/8**；关注/备注/通知 **9/9**；管理端 i18n **28/28**；2FA 恢复码 **9/9**；AI 翻译 **6/6**；插件市场 **16/16**；AI 起稿+时区 **7/7**（页面级日/阿文案已翻译）（ar 为 rtl 且无横向溢出、ja 为 ltr、html lang 正确）；邮件模板 ja/ar 单测通过
 - SBOM：710 个组件（Go 161、npm 549）
 - 压测（2026-10-26 复测，公开主题列表；预热 100@5 再测 200@10）：**200/200 成功，QPS 511，P95 32ms，P99 317ms，失败率 0%**
 - 安全扫描：govulncheck **0 个可达漏洞**（已升级 `pgx 5.9.2`、`x/net 0.60.0`、`x/text 0.42.0`、`x/crypto 0.57.0` 等；Go 1.27.3 构建）

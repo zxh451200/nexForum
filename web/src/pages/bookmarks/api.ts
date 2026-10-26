@@ -8,6 +8,8 @@ export interface BookmarkItem {
   targetId: string
   /** 主题标题或回复正文摘要 */
   title: string
+  /** 用户备注（最多 500 字） */
+  note?: string
   createdAt: string
   /** 回复收藏若后端返回所属主题，可直接跳转；未返回则不可跳转 */
   topicId?: string
@@ -56,6 +58,16 @@ export function useRemoveBookmark() {
         undefined,
         { silent: true },
       ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: BOOKMARKS }),
+  })
+}
+
+
+export function useUpdateBookmarkNote() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (input: { targetType: string; targetId: string; note: string }) =>
+      api.put('/bookmarks/note', input, { silent: true }),
     onSuccess: () => qc.invalidateQueries({ queryKey: BOOKMARKS }),
   })
 }

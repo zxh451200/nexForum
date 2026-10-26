@@ -65,6 +65,21 @@ export function useFollowFeed(query: FollowFeedQuery, enabled = true) {
   })
 }
 
+export function useFollowToggle() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ targetType, targetId, follow }: { targetType: string; targetId: string; follow: boolean }) =>
+      follow
+        ? api.put<unknown>('/follows', { targetType, targetId }, { silent: true })
+        : api.del<unknown>(
+            `/follows?targetType=${encodeURIComponent(targetType)}&targetId=${encodeURIComponent(targetId)}`,
+            undefined,
+            { silent: true },
+          ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: FOLLOWS }),
+  })
+}
+
 export function useUnfollow() {
   const qc = useQueryClient()
   return useMutation({
