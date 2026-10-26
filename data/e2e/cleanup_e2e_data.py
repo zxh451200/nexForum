@@ -80,7 +80,8 @@ def main() -> int:
 
     # 4) 测试用户
     users = collect("/users", token)
-    user_re = re.compile(r"(e2e|market-e2e|queue-e2e|fb-e2e|quota-e2e|decide-e2e)", re.I)
+    # 只清理明确的临时账号前缀，保留 oidc-e2e / github-e2e 等联调固定账号
+    user_re = re.compile(r"^(e2e-|market-e2e-|queue-e2e-|fb-e2e-|quota-e2e-|decide-e2e-)", re.I)
     killed_users = 0
     for u in users:
         name = str(u.get("username") or "")

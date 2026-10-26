@@ -193,7 +193,7 @@ export default function PluginMarketPage() {
                                   value={version}
                                   onValueChange={(v) => setVersions((prev) => ({ ...prev, [p.id]: v }))}
                                 >
-                                  <SelectTrigger className="h-9 w-32" aria-label={t('pluginMarket.version')}>
+                                  <SelectTrigger className="h-11 w-32 md:h-9" aria-label={t('pluginMarket.version')}>
                                     <SelectValue />
                                   </SelectTrigger>
                                   <SelectContent>
