@@ -43,10 +43,10 @@
 | 互动/队列/配额 | `data/e2e/verify_reactions_queue_quota.py` | **14/14** |
 | AI 历史/审计 | `data/e2e/verify_ai_history_audit.py` | **8/8** |
 | 关注/备注/通知 | `data/e2e/verify_follow_note_notify.py` | **15/15** |
-| 移动端 375×812 | `data/e2e/verify_mobile.py` | **25/25** |
+| 移动端 375×812（zh+ar RTL） | `data/e2e/verify_mobile.py` | **35/35** |
 | OIDC 登录 | `data/e2e/verify_oidc.py` | PASS（本地 Dex） |
 
-合计 **178 项断言通过**（退订为 API/HTML 断言，配额另有低额度账号实测 429），截图在 `data/e2e/screenshots/`。
+合计 **188 项断言通过**（退订为 API/HTML 断言，配额另有低额度账号实测 429），截图在 `data/e2e/screenshots/`。
 
 ## 三、真实外部联调（凭证只在环境变量 / 本地 `data/`）
 
@@ -85,3 +85,4 @@
 - `bin/nexforum-server`（Windows amd64，嵌入 SPA）
 - `bin/nexforum-server-linux-amd64`（Linux 静态）
 - 哈希见 `RELEASE_NOTES_v1.0.0.md` 与 `RELEASE_CHECKLIST_v1.0.0.md`。
+- 交付包：`dist/nexforum-v1.0.0-2026-10-26.zip`（30 文件 / 24 MB / sha256 `7c92a1d6…`），含 `SHA256SUMS`，不含本地密钥与 `data/`。

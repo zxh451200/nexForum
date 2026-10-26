@@ -379,3 +379,15 @@ NEXFORUM_PLUGIN_INBOX=data/plugin-inbox  # 可选：下载落盘目录
 - 历史接口 `GET /assistant/history` 只返回调用元数据（kind/model/tokens/耗时/成功与否/时间），不存提示词与回答正文；反馈存 `biz_ai_feedback`（up/down + 可选备注）。
 - 敏感操作已接入 `sys_oper_log`：2FA 启停、分类权限与删除、举报处置与删除、插件下载。日志含操作人、IP、参数（password/token/secret/code 打码）与结果。
 - `sys_oper_log` 无自动清理；按需调用 `POST /oper-logs/clean` 或定期归档。2FA setup 与恢复码生成不写审计，避免密钥/明文码入库。
+
+
+## 21. 发布打包
+
+```bash
+python pack-release.py
+# 输出：dist/nexforum-v1.0.0-YYYY-MM-DD.zip
+```
+
+- 内容：Win/Linux 二进制、README/LICENSE、发布说明/检查单/运维手册/验收报告/ADR、OpenAPI、`config/default.yaml`、`.env.example`，以及包内 `SHA256SUMS`（30 个文件）。
+- 不含：`config/config.yaml`（本地凭据）、`data/`、源码与 node_modules。
+- 校验：`unzip -l <zip>` 看清单；`sha256sum <zip>` 与发布记录比对；解包后在包内目录执行 `sha256sum -c SHA256SUMS`。

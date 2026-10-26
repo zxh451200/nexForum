@@ -103,6 +103,37 @@ def main() -> int:
         unexpected = [e for e in errors if "401 (Unauthorized)" not in e and "404" not in e]
         check("no unexpected console errors", not unexpected, "; ".join(unexpected[:2]))
         ctx.close()
+
+        # 阿拉伯语 RTL（375 宽）
+        ar = browser.new_context(
+            viewport={"width": 375, "height": 812}, locale="ar-SA",
+            is_mobile=True, has_touch=True, device_scale_factor=2,
+        )
+        ar.add_init_script("localStorage.setItem('nex-lang', 'ar-SA')")
+        apage = ar.new_page()
+        ar_errors: list[str] = []
+        apage.on("console", lambda m: ar_errors.append(m.text) if m.type == "error" else None)
+        apage.goto(f"{BASE}/login", wait_until="domcontentloaded")
+        apage.wait_for_selector('input[autocomplete="username"]', timeout=20000)
+        apage.fill('input[autocomplete="username"]', "admin")
+        apage.fill('input[type="password"]', "Admin123456")
+        apage.locator('button[type="submit"]').first.click()
+        apage.wait_for_url(lambda u: "/login" not in u, timeout=30000)
+        import re as _re
+        arabic = _re.compile(r"[؀-ۿ]")
+        for path in ("/forum", "/bookmarks", "/my-notifications"):
+            apage.goto(BASE + path, wait_until="domcontentloaded")
+            dismiss(apage)
+            apage.wait_for_timeout(900)
+            check(f"ar {path} dir=rtl", apage.evaluate("document.documentElement.dir") == "rtl")
+            body = apage.locator("body").inner_text()
+            check(f"ar {path} arabic script", bool(arabic.search(body)))
+            sizes = apage.evaluate("({scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth})")
+            check(f"ar {path} no overflow", sizes["scroll"] <= sizes["client"] + 1, json.dumps(sizes))
+        apage.screenshot(path=str(SHOTS / "mobile_ar.png"), full_page=False)
+        ar_bad = [e for e in ar_errors if "401" not in e and "404" not in e]
+        check("ar no unexpected console errors", not ar_bad, "; ".join(ar_bad[:2]))
+        ar.close()
         browser.close()
 
     ok = sum(1 for _, passed, _ in results if passed)
