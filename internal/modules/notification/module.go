@@ -36,6 +36,7 @@ func (module) Register(r *gin.RouterGroup, d *core.Deps) {
 	r.GET("/notification/mine", h.Mine)
 	r.GET("/notification/unread-count", h.UnreadCount)
 	r.GET("/notification/stream", h.Stream)
+	r.POST("/notification/read-all", h.ReadAllHandler)
 	r.POST("/notification/:id/read", h.Read)
 	r.GET("/notifications", core.Perm("notification:list"), h.List)
 	r.GET("/notifications/:id", core.Perm("notification:list"), h.Get)

@@ -59,3 +59,5 @@ jobs:
         run: python data/ops/check_openapi.py api/openapi/openapi.yaml
       - name: check routes covered by openapi
         run: python data/ops/check_routes_openapi.py
+      - name: check page locale keys
+        run: python data/ops/check_i18n_keys.py

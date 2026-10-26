@@ -57,6 +57,7 @@ def main() -> int:
         "/review-queue": "审核队列",
         "/assistant": "AI 助手",
         "/security": "安全设置",
+        "/my-notifications": "我的通知",
         "/plugin-market": "插件市场",
     }
     errors: list[str] = []

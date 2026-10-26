@@ -11,6 +11,8 @@
     "empty": "No notifications",
     "emptyDesc": "Replies, mentions, subscription updates and moderation results will appear here.",
     "loadFailed": "Failed to load notifications",
-    "loadFailedDesc": "Please retry later."
+    "loadFailedDesc": "Please retry later.",
+    "markAllRead": "Mark all as read",
+    "allRead": "All marked as read"
   }
 }

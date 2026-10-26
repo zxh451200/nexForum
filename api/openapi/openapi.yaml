@@ -609,6 +609,12 @@ paths:
         - $ref: '#/components/parameters/PageSize'
       responses:
         '200': { $ref: '#/components/responses/OkPage' }
+  /notification/read-all:
+    post:
+      tags: [Notification]
+      summary: 把当前用户全部未读通知标记为已读
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
   /notification/unread-count:
     get:
       tags: [Notifications]

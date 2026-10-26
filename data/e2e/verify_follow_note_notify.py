@@ -118,6 +118,12 @@ def main() -> int:
         _, rep = api("POST", "/report", {"targetType": "topic", "targetId": tid2, "reasonCode": "spam", "reasonText": "E2E 处置通知"}, utok)
         rid = str((rep.get("data") or {}).get("id") or "")
     status, _ = api("POST", f"/reports/{rid}/decide", {"decision": "resolve", "action": "hide", "resolution": "E2E"}, token)
+    # 第二条通知：对仍公开的 tid 再举报一次并驳回
+    rid2 = ""
+    if utok:
+        _, rep2 = api("POST", "/report", {"targetType": "topic", "targetId": tid, "reasonCode": "other", "reasonText": "E2E 第二条通知"}, utok)
+        rid2 = str((rep2.get("data") or {}).get("id") or "")
+        api("POST", f"/reports/{rid2}/decide", {"decision": "reject", "action": "none", "resolution": "E2E"}, token)
     time.sleep(0.5)
     _, notifs = api("GET", "/notification/mine?page=1&pageSize=20", None, utok)
     nrows = (notifs.get("data") or {}).get("list") or []
@@ -189,6 +195,11 @@ def main() -> int:
         upage.locator("button", has_text="标为已读").first.click()
         upage.wait_for_selector("button:has-text('已读')", timeout=15000)
         check("reporter can mark read", True)
+        print("DBG_BUTTONS", [b.strip() for b in upage.locator("button").all_inner_texts()][:20])
+        upage.get_by_role("button", name="全部已读").click()
+        upage.wait_for_timeout(900)
+        _, unread = api("GET", "/notification/unread-count", None, utok)
+        check("read all clears unread", (unread.get("data") or {}).get("count") == 0, json.dumps(unread.get("data")))
         upage.screenshot(path=str(SHOTS / "my_notifications.png"), full_page=True)
         uctx.close()
 
@@ -205,7 +216,10 @@ def main() -> int:
 
     # 清理
     api("DELETE", "/follows?targetType=category&targetId=" + cid, token=token)
-    api("DELETE", f"/reports/{rid}", token=token) if rid else None
+    if rid:
+        api("DELETE", f"/reports/{rid}", token=token)
+    if rid2:
+        api("DELETE", f"/reports/{rid2}", token=token)
     if uid:
         api("DELETE", f"/users/{uid}", token=token)
     api("DELETE", f"/topics/{tid}", token=token)

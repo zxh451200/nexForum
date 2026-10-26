@@ -48,3 +48,12 @@ export function errorMessage(e: unknown, fallback: string) {
   }
   return fallback
 }
+
+
+export function useReadAll() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: () => api.post('/notification/read-all', undefined, { silent: true }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
+  })
+}

@@ -48,6 +48,14 @@ func (s *Service) MarkRead(ctx context.Context, uid, id idgen.ID) error {
 	return nil
 }
 
+// ReadAll 把当前用户全部未读通知标记为已读。
+func (s *Service) ReadAll(ctx context.Context, uid idgen.ID) (int64, error) {
+	res := s.db.WithContext(ctx).Model(&Notification{}).
+		Where("recipient_id = ? AND is_read = ?", int64(uid), false).
+		Update("is_read", true)
+	return res.RowsAffected, res.Error
+}
+
 // Unread 返回未读数量。
 func (s *Service) Unread(ctx context.Context, uid idgen.ID) (int64, error) {
 	var n int64
@@ -85,6 +93,17 @@ func (h *Handler) Read(c *gin.Context) {
 		return
 	}
 	respond(c, nil, h.svc.MarkRead(c.Request.Context(), cl.UserID, id))
+}
+
+// ReadAllHandler POST /notification/read-all
+func (h *Handler) ReadAllHandler(c *gin.Context) {
+	cl := auth.ClaimsFrom(c)
+	if cl == nil {
+		response.Fail(c, response.Unauthorized("error.unauthorized"))
+		return
+	}
+	n, err := h.svc.ReadAll(c.Request.Context(), cl.UserID)
+	respond(c, gin.H{"updated": n}, err)
 }
 
 // UnreadCount GET /notification/unread-count

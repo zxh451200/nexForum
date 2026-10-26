@@ -11,6 +11,8 @@
     "empty": "通知はありません",
     "emptyDesc": "返信・メンション・購読更新・通報の処理結果がここに表示されます。",
     "loadFailed": "通知の読み込みに失敗しました",
-    "loadFailedDesc": "後でもう一度お試しください。"
+    "loadFailedDesc": "後でもう一度お試しください。",
+    "markAllRead": "すべて既読にする",
+    "allRead": "すべて既読にしました"
   }
 }

@@ -17,8 +17,8 @@
 | 前端类型 | `npx tsc --noEmit` | ✅ 通过 |
 | 前端 Lint | `npx eslint src/pages/... src/lib` | ✅ 0 error / 0 warning（改动范围） |
 | 前端构建 | `VITE_MOCK=false npm run build` | ✅ 通过 |
-| OpenAPI | `python data/ops/check_openapi.py` | ✅ 140 路径 / 193 操作 |
-| 路由覆盖 | `python data/ops/check_routes_openapi.py` | ✅ 131/131 internal 路由有契约 |
+| OpenAPI | `python data/ops/check_openapi.py` | ✅ 141 路径 / 194 操作 |
+| 路由覆盖 | `python data/ops/check_routes_openapi.py` | ✅ 132/132 internal 路由有契约 |
 | 迁移 | 启动日志 + 数据库计数 | ✅ 71 个已执行；81 张表（含 `biz_user_2fa_recovery`、`biz_ai_feedback`） |
 | 全新库迁移 | 空库 `nexforum_fresh` + `migrate` | ✅ 71 迁移 / 81 表，rc=0（库已删除） |
 | AI 评测 | `POST /ai-eval/run`（真实 GLM） | ✅ 6/6（中英无答案、正常、广告、注入、多语言） |
@@ -41,11 +41,11 @@
 | 邮件退订 | `data/e2e/verify_unsubscribe.py` | **5/5** |
 | 互动/队列/配额 | `data/e2e/verify_reactions_queue_quota.py` | **14/14** |
 | AI 历史/审计 | `data/e2e/verify_ai_history_audit.py` | **8/8** |
-| 关注/备注/通知 | `data/e2e/verify_follow_note_notify.py` | **14/14** |
-| 移动端 375×812 | `data/e2e/verify_mobile.py` | **22/22** |
+| 关注/备注/通知 | `data/e2e/verify_follow_note_notify.py` | **15/15** |
+| 移动端 375×812 | `data/e2e/verify_mobile.py` | **25/25** |
 | OIDC 登录 | `data/e2e/verify_oidc.py` | PASS（本地 Dex） |
 
-合计 **174 项断言通过**（退订为 API/HTML 断言，配额另有低额度账号实测 429），截图在 `data/e2e/screenshots/`。
+合计 **178 项断言通过**（退订为 API/HTML 断言，配额另有低额度账号实测 429），截图在 `data/e2e/screenshots/`。
 
 ## 三、真实外部联调（凭证只在环境变量 / 本地 `data/`）
 

@@ -798,3 +798,10 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - 审查发现并修复：备注未变化时 MySQL 误报 404；删除分类遗留孤儿关注；举报并发处置重复通知（行锁+`status=pending` 条件更新）；桌面分类树星标未接线；游客仍显示关注/订阅按钮；举报结果通知无用户入口（新增 `/my-notifications` 并四语本地化）。
 - 通知内容改为稳定动作码（hide/delete/reject/resolve），前端按 type 本地化；删除举报时清理关联通知。
 - 验证：`verify_follow_note_notify.py` 14/14；新增移动端 `verify_mobile.py` 22/22（375×812，7 个页面无横向溢出、触控目标≥40）；回归 pages 37/37、i18n 8/8、admin 28/28。
+
+
+### 2026-10-26 续：通知全部已读 / 移动端 / i18n 门禁（已完成 ✅）
+
+- 通知中心：新增 `POST /notification/read-all`、SSE 未读事件触发列表刷新；单条/全部已读与未读数联动。
+- 移动端：`verify_mobile.py` 覆盖 8 个页面 × 375×812，**25/25**（标题、无横向溢出、按钮触控≥40px、无异常 console error）。
+- i18n 门禁：`data/ops/check_i18n_keys.py` 校验 28 组页面语言包的键集合与占位符（zh 为基线），0 问题；已加入 CI contracts job。

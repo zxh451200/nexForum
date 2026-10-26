@@ -11,6 +11,8 @@
     "empty": "暂无通知",
     "emptyDesc": "收到回复、提及、订阅更新或举报处理结果时，会在这里提示。",
     "loadFailed": "通知加载失败",
-    "loadFailedDesc": "请稍后重试。"
+    "loadFailedDesc": "请稍后重试。",
+    "markAllRead": "全部已读",
+    "allRead": "已全部标为已读"
   }
 }
