@@ -149,14 +149,20 @@ func (s *Service) UpdateNote(ctx context.Context, me idgen.ID, f NoteForm) (*Sta
 	if len([]rune(note)) > 500 {
 		return nil, badRequest("备注最多 500 个字符")
 	}
-	res := s.db.WithContext(ctx).Model(&Bookmark{}).
+	var n int64
+	if err := s.db.WithContext(ctx).Model(&Bookmark{}).
 		Where("user_id = ? AND target_type = ? AND target_id = ?", int64(me), tt, int64(tid)).
-		Update("note", note)
-	if res.Error != nil {
-		return nil, res.Error
+		Count(&n).Error; err != nil {
+		return nil, err
 	}
-	if res.RowsAffected == 0 {
+	if n == 0 {
 		return nil, notFound("请先收藏再填写备注")
+	}
+	// MySQL 默认 RowsAffected 只算“变化行”，备注未变时会是 0，不能据此判不存在。
+	if err := s.db.WithContext(ctx).Model(&Bookmark{}).
+		Where("user_id = ? AND target_type = ? AND target_id = ?", int64(me), tt, int64(tid)).
+		Update("note", note).Error; err != nil {
+		return nil, err
 	}
 	return &StatusResult{Bookmarked: true}, nil
 }

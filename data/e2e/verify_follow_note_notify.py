@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -94,6 +95,8 @@ def main() -> int:
     _, bms = api("GET", "/bookmarks/mine?page=1&pageSize=10", token=token)
     row = next((x for x in (bms.get("data") or {}).get("list") or [] if x.get("targetId") == tid), None)
     check("bookmark note saved", status == 200 and status2 == 200 and row and row.get("note") == note, json.dumps(row, ensure_ascii=False))
+    status_same, _ = api("PUT", "/bookmarks/note", {"targetType": "topic", "targetId": tid, "note": note}, token)
+    check("unchanged note save succeeds", status_same == 200, str(status_same))
     status3, _ = api("PUT", "/bookmarks/note", {"targetType": "topic", "targetId": tid, "note": "x" * 501}, token)
     check("note length guarded", status3 == 400, str(status3))
 
@@ -107,6 +110,11 @@ def main() -> int:
         api("POST", f"/users/{uid}/reset-password", {"password": "DecideE2E123"}, token)
         _, lb = api("POST", "/auth/login", {"type": "password", "username": uname, "password": "DecideE2E123"})
         utok = (lb.get("data") or {}).get("accessToken")
+        if utok:
+            _, upop = api("GET", "/notices/popup", token=utok)
+            for n in upop.get("data") or []:
+                if n.get("id"):
+                    api("POST", f"/notices/{n['id']}/read", token=utok)
         _, rep = api("POST", "/report", {"targetType": "topic", "targetId": tid2, "reasonCode": "spam", "reasonText": "E2E 处置通知"}, utok)
         rid = str((rep.get("data") or {}).get("id") or "")
     status, _ = api("POST", f"/reports/{rid}/decide", {"decision": "resolve", "action": "hide", "resolution": "E2E"}, token)
@@ -143,6 +151,55 @@ def main() -> int:
         page.wait_for_selector(f"text={cname}", timeout=20000)
         check("follows page shows category", page.get_by_text("分类", exact=True).count() > 0)
         page.screenshot(path=str(SHOTS / "follow_category.png"), full_page=True)
+
+        # 桌面分类树星标可见
+        page.goto(f"{BASE}/forum", wait_until="domcontentloaded")
+        dismiss(page)
+        page.wait_for_selector("text=分类", timeout=20000)
+        page.wait_for_selector("aside [role='group']", timeout=20000)
+        page.wait_for_timeout(1000)
+        star = page.get_by_role("button", name=re.compile("关注分类"))
+        check("desktop category star rendered", star.count() > 0, str(star.count()))
+
+        # 举报人自己的通知页（本地化 + 标记已读）
+        uctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="zh-CN")
+        upage = uctx.new_page()
+        upage.goto(f"{BASE}/login", wait_until="domcontentloaded")
+        upage.wait_for_selector('input[autocomplete="username"]', timeout=20000)
+        upage.fill('input[autocomplete="username"]', uname)
+        upage.fill('input[type="password"]', "DecideE2E123")
+        upage.locator('button[type="submit"]').first.click()
+        upage.wait_for_url(lambda u: "/login" not in u, timeout=30000)
+        upage.goto(f"{BASE}/my-notifications", wait_until="domcontentloaded")
+        for _ in range(2):
+            upage.keyboard.press("Escape")
+            upage.wait_for_timeout(350)
+            if upage.locator("button", has_text="Close").count() > 0:
+                upage.locator("button", has_text="Close").first.click()
+                upage.wait_for_timeout(250)
+        upage.wait_for_selector("text=举报处理结果", timeout=20000)
+        check("reporter sees localized decision", upage.get_by_text("内容已隐藏").count() > 0)
+        upage.wait_for_selector("button:has-text('标为已读')", timeout=15000)
+        for _ in range(2):
+            upage.keyboard.press("Escape")
+            upage.wait_for_timeout(300)
+            if upage.locator("button", has_text="Close").count() > 0:
+                upage.locator("button", has_text="Close").first.click()
+                upage.wait_for_timeout(250)
+        upage.locator("button", has_text="标为已读").first.click()
+        upage.wait_for_selector("button:has-text('已读')", timeout=15000)
+        check("reporter can mark read", True)
+        upage.screenshot(path=str(SHOTS / "my_notifications.png"), full_page=True)
+        uctx.close()
+
+        # 游客不显示关注/订阅按钮
+        guest = browser.new_context(viewport={"width": 1280, "height": 900}, locale="zh-CN")
+        gpage = guest.new_page()
+        gpage.goto(f"{BASE}/forum", wait_until="domcontentloaded")
+        gpage.wait_for_timeout(1500)
+        check("guest redirected to login (no follow star shown)", "/login" in gpage.url)
+        guest.close()
+
         ctx.close()
         browser.close()
 

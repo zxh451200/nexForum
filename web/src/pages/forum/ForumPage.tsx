@@ -98,7 +98,7 @@ export default function ForumPage() {
   const blockedIds = useBlockedIds()
   const categorySubscriptions = useMySubscriptions('category', !!me?.id)
   const subscription = useToggleSubscription()
-  const follows = useFollowsMine(!!me?.id)
+  const follows = useFollowsMine(!!me?.id, 'category')
   const followToggle = useFollowToggle()
   const tree = categories.data ?? []
   const subscribedCategoryIds = new Set(
@@ -185,8 +185,14 @@ export default function ForumPage() {
                   loading={categories.isLoading}
                   onSelect={chooseCategory}
                   subscribedIds={subscribedCategoryIds}
-                  onToggleSubscribe={(id, subscribed) =>
-                    void toggleCategorySubscribe(id, subscribed)
+                  onToggleSubscribe={
+                    me?.id
+                      ? (id, subscribed) => void toggleCategorySubscribe(id, subscribed)
+                      : undefined
+                  }
+                  followedIds={followedCategoryIds}
+                  onToggleFollow={
+                    me?.id ? (id, followed) => void toggleCategoryFollow(id, followed) : undefined
                   }
                 />
               )}
@@ -203,7 +209,7 @@ export default function ForumPage() {
               placeholder={t('forum.category.pick')}
               allowClear
             />
-            {categoryId ? (
+            {me?.id && categoryId ? (
               <Button
                 type="button"
                 variant={subscribedCategoryIds.has(categoryId) ? 'secondary' : 'outline'}
@@ -227,7 +233,7 @@ export default function ForumPage() {
                   : t('forum.category.subscribe')}
               </Button>
             ) : null}
-            {categoryId ? (
+            {me?.id && categoryId ? (
               <Button
                 type="button"
                 variant={followedCategoryIds.has(categoryId) ? 'secondary' : 'outline'}

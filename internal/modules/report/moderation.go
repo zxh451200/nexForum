@@ -7,6 +7,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 
 	"nexforum--git/core/auth"
 	"nexforum--git/core/response"
@@ -196,7 +197,8 @@ func (s *Service) Decide(ctx context.Context, id idgen.ID, decision, action, res
 	targetStatus := validActions[action]
 	return s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var rep Report
-		err := tx.Where("id = ? AND status = ?", int64(id), StatusPending).Take(&rep).Error
+		err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
+			Where("id = ? AND status = ?", int64(id), StatusPending).Take(&rep).Error
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return response.Conflict("error.conflict").WithMsg("该举报不存在或已处理")
 		}
@@ -208,26 +210,30 @@ func (s *Service) Decide(ctx context.Context, id idgen.ID, decision, action, res
 				return err
 			}
 		}
-		if err := tx.Model(&Report{}).Where("id = ?", int64(id)).Updates(map[string]any{
+		res := tx.Model(&Report{}).Where("id = ? AND status = ?", int64(id), StatusPending).Updates(map[string]any{
 			"status":       status,
 			"resolved_by":  int64(actor),
 			"resolution":   strings.TrimSpace(resolution),
 			"action_taken": action,
-		}).Error; err != nil {
-			return err
+		})
+		if res.Error != nil {
+			return res.Error
 		}
-		// 处置结果通知举报人：内容只描述动作，不复述被举报原文。
-		label := "你的举报已处理"
+		if res.RowsAffected == 0 {
+			return response.Conflict("error.conflict").WithMsg("该举报已被处理")
+		}
+		// 处置结果通知举报人：content 存稳定动作码（hide/delete/reject/resolve），由前端本地化。
+		code := "resolve"
 		switch {
 		case decision == DecisionReject:
-			label = "你的举报已驳回"
+			code = "reject"
 		case action == ActionHide:
-			label = "你的举报已处理：内容已隐藏"
+			code = "hide"
 		case action == ActionDelete:
-			label = "你的举报已处理：内容已删除"
+			code = "delete"
 		}
 		if err := notification.Notify(ctx, tx, rep.ReporterID, actor, notification.TypeModerationDecision,
-			"举报处理结果", label, notification.SubjectReport, rep.ID); err != nil {
+			"moderation.decision", code, notification.SubjectReport, rep.ID); err != nil {
 			return err
 		}
 		return nil

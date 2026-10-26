@@ -1,0 +1,16 @@
+{
+  "myNotifications": {
+    "menu": "我的通知",
+    "title": "我的通知",
+    "description": "共 {{count}} 条未读",
+    "unreadCount": "{{count}} 条未读",
+    "unread": "未读",
+    "read": "已读",
+    "markRead": "标为已读",
+    "markFailed": "操作失败，请稍后重试",
+    "empty": "暂无通知",
+    "emptyDesc": "收到回复、提及、订阅更新或举报处理结果时，会在这里提示。",
+    "loadFailed": "通知加载失败",
+    "loadFailedDesc": "请稍后重试。"
+  }
+}

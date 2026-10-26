@@ -13,6 +13,7 @@ import { RemoteSelect } from '@/framework/components/RemoteSelect'
 import { Button } from '@/framework/ui/button'
 import { Input } from '@/framework/ui/input'
 import { useDeleteNotifications, useNotificationList, type Notification, type NotificationQuery } from './api'
+import { isModerationNotice, moderationContentKey } from '@/lib/notificationText'
 import { NotificationFormDialog } from './NotificationFormDialog'
 
 export default function NotificationPage() {
@@ -80,17 +81,34 @@ export default function NotificationPage() {
       key: 'title',
       title: t('notification.field.title'),
       mobile: 'title',
+      render: (r) => (isModerationNotice(r.type) ? t('notification.moderation.title') : r.title),
     },
     {
       key: 'content',
       title: t('notification.field.content'),
       mobile: 'hidden',
-      render: (r) => <span className="line-clamp-2 max-w-sm">{r.content}</span>,
+      render: (r) => (
+        <span className="line-clamp-2 max-w-sm">
+          {isModerationNotice(r.type) ? t(moderationContentKey(r.content)) : r.content}
+        </span>
+      ),
     },
     {
       key: 'type',
       title: t('notification.field.type'),
       mobile: 'sub',
+      render: (r) => {
+        const key =
+          {
+            'reply.created': 'reply',
+            'mention.user': 'mention',
+            'dm.message': 'dm',
+            'subscription.reply': 'subscriptionReply',
+            'subscription.topic': 'subscriptionTopic',
+            'moderation.decision': 'moderation',
+          }[r.type] ?? 'other'
+        return t(`notification.type.${key}`, { defaultValue: r.type })
+      },
     },
     {
       key: 'isRead',

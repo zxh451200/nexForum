@@ -17,6 +17,22 @@
     },
     "validation": {
       "titleRequired": "Title不能为空"
+    },
+    "type": {
+      "reply": "回复",
+      "mention": "提及",
+      "dm": "私信",
+      "subscriptionReply": "订阅回复",
+      "subscriptionTopic": "订阅主题",
+      "moderation": "举报处理",
+      "other": "{{type}}"
+    },
+    "moderation": {
+      "title": "举报处理结果",
+      "hide": "内容已隐藏",
+      "delete": "内容已删除",
+      "reject": "举报已驳回",
+      "resolve": "举报已处理"
     }
   }
 }

@@ -17,6 +17,22 @@
     },
     "validation": {
       "titleRequired": "العنوان مطلوب"
+    },
+    "type": {
+      "reply": "رد",
+      "mention": "إشارة",
+      "dm": "رسالة مباشرة",
+      "subscriptionReply": "رد مشترك",
+      "subscriptionTopic": "موضوع مشترك",
+      "moderation": "نتيجة البلاغ",
+      "other": "{{type}}"
+    },
+    "moderation": {
+      "title": "نتيجة البلاغ",
+      "hide": "تم إخفاء المحتوى",
+      "delete": "تم حذف المحتوى",
+      "reject": "تم رفض البلاغ",
+      "resolve": "تمت معالجة البلاغ"
     }
   }
 }

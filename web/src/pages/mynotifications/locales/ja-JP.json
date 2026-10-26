@@ -1,0 +1,16 @@
+{
+  "myNotifications": {
+    "menu": "通知",
+    "title": "通知",
+    "description": "未読 {{count}} 件",
+    "unreadCount": "未読 {{count}} 件",
+    "unread": "未読",
+    "read": "既読",
+    "markRead": "既読にする",
+    "markFailed": "操作に失敗しました。後でもう一度お試しください",
+    "empty": "通知はありません",
+    "emptyDesc": "返信・メンション・購読更新・通報の処理結果がここに表示されます。",
+    "loadFailed": "通知の読み込みに失敗しました",
+    "loadFailedDesc": "後でもう一度お試しください。"
+  }
+}

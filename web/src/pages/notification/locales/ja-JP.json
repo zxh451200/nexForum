@@ -17,6 +17,22 @@
     },
     "validation": {
       "titleRequired": "タイトルは必須です"
+    },
+    "type": {
+      "reply": "返信",
+      "mention": "メンション",
+      "dm": "ダイレクトメッセージ",
+      "subscriptionReply": "購読返信",
+      "subscriptionTopic": "購読トピック",
+      "moderation": "通報処理",
+      "other": "{{type}}"
+    },
+    "moderation": {
+      "title": "通報の処理結果",
+      "hide": "コンテンツを非表示にしました",
+      "delete": "コンテンツを削除しました",
+      "reject": "通報を却下しました",
+      "resolve": "通報を処理しました"
     }
   }
 }

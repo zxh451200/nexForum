@@ -31,7 +31,7 @@
   ```bash
   python data/ops/check_routes_openapi.py
   sha256sum bin/nexforum-server-linux-amd64
-  # 3dc0b3c7e95d6480aee7873cc45cf0542753df790a210d5b258d36a0159163e0
+  # 615b3b23811fec7b3f11871ba8b69ee52967cd8e65acc4ee8392b69d0a9236f6
   ```
 - [ ] 制品冒烟（本机或预发）：`/`、公开门户、sitemap、robots、登录接口均 200
 - [ ] 记录构建工具链版本（本版本：Go 1.27.3 / Node v26.11.1 / PostgreSQL 18.6）

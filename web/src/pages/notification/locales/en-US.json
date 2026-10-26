@@ -17,6 +17,22 @@
     },
     "validation": {
       "titleRequired": "Title is required"
+    },
+    "type": {
+      "reply": "Reply",
+      "mention": "Mention",
+      "dm": "Direct message",
+      "subscriptionReply": "Subscribed reply",
+      "subscriptionTopic": "Subscribed topic",
+      "moderation": "Moderation result",
+      "other": "{{type}}"
+    },
+    "moderation": {
+      "title": "Moderation result",
+      "hide": "Content hidden",
+      "delete": "Content deleted",
+      "reject": "Report rejected",
+      "resolve": "Report handled"
     }
   }
 }

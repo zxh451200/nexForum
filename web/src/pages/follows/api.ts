@@ -41,10 +41,15 @@ export function errorMessage(error: unknown, fallback: string): string {
   return error instanceof ApiError && error.message ? error.message : fallback
 }
 
-export function useFollowsMine(enabled = true) {
+export function useFollowsMine(enabled = true, targetType?: string) {
   return useQuery({
-    queryKey: followKeys.mine,
-    queryFn: () => api.get<FollowItem[]>('/follows/mine', undefined, { silent: true }),
+    queryKey: [...followKeys.mine, targetType ?? 'all'],
+    queryFn: () =>
+      api.get<FollowItem[]>(
+        '/follows/mine',
+        targetType ? { targetType } : undefined,
+        { silent: true },
+      ),
     enabled,
     staleTime: 30_000,
   })

@@ -8,6 +8,7 @@ import (
 	"gorm.io/gorm"
 
 	"nexforum--git/core/response"
+	"nexforum--git/internal/modules/notification"
 	"nexforum--git/pkg/idgen"
 )
 
@@ -206,6 +207,9 @@ func (s *Service) Delete(ctx context.Context, ids []idgen.ID) error {
 	raw := ids64(ids)
 	return s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.Exec("DELETE FROM biz_report_appeal WHERE report_id IN ?", raw).Error; err != nil {
+			return err
+		}
+		if err := notification.RemoveBySubject(ctx, tx, notification.SubjectReport, raw); err != nil {
 			return err
 		}
 		return tx.Where("id IN ?", raw).Delete(&Report{}).Error

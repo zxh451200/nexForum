@@ -41,10 +41,11 @@
 | 邮件退订 | `data/e2e/verify_unsubscribe.py` | **5/5** |
 | 互动/队列/配额 | `data/e2e/verify_reactions_queue_quota.py` | **14/14** |
 | AI 历史/审计 | `data/e2e/verify_ai_history_audit.py` | **8/8** |
-| 关注/备注/通知 | `data/e2e/verify_follow_note_notify.py` | **9/9** |
+| 关注/备注/通知 | `data/e2e/verify_follow_note_notify.py` | **14/14** |
+| 移动端 375×812 | `data/e2e/verify_mobile.py` | **22/22** |
 | OIDC 登录 | `data/e2e/verify_oidc.py` | PASS（本地 Dex） |
 
-合计 **147 项断言通过**（退订为 API/HTML 断言，配额另有低额度账号实测 429），截图在 `data/e2e/screenshots/`。
+合计 **174 项断言通过**（退订为 API/HTML 断言，配额另有低额度账号实测 429），截图在 `data/e2e/screenshots/`。
 
 ## 三、真实外部联调（凭证只在环境变量 / 本地 `data/`）
 
@@ -64,7 +65,7 @@
 - 用户时区生效：统一 `nex-timezone` 格式化；跨时区渲染已断言。
 - 管理端 ja/ar：1433 条框架文案全量本地化，补齐 3 个全语言缺失键，统一术语；ar 复数补 `_zero/_two/_few/_many`。
 - OpenAPI 补 8 条新端点并新增“路由 ↔ 契约”检查脚本；ADR 0009–0014 记录恢复码、插件市场、时区、GORM 偏离、审核队列、AI 配额。
-- 互动 5 类（互斥切换）、审核队列页面、AI 日配额、AI 历史/反馈（仅元数据）、敏感操作审计、关注分类（feed 合并）、收藏备注、举报处置结果通知。
+- 互动 5 类（互斥切换）、审核队列页面、AI 日配额、AI 历史/反馈（仅元数据）、敏感操作审计、关注分类（feed 合并）、收藏备注、举报处置结果通知、通知中心 `/my-notifications`。
 
 ## 五、已知限制（如实）
 

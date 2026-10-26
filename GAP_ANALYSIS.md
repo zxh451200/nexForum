@@ -791,3 +791,10 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - 收藏备注：`biz_bookmark.note`（迁移 052，三引擎），`PUT /bookmarks/note`（≤500 字、必须先收藏），列表返回 note，收藏页可编辑/展示。
 - 处置通知：`report.Decide` 事务内给举报人写 `moderation.decision` 站内通知（隐藏/删除/驳回三种措辞），不复述原文。
 - 验证：`verify_follow_note_notify.py` 9/9；回归 pages 37/37、i18n 8/8、admin 28/28；OpenAPI 140/193、路由 131/131。
+
+
+### 2026-10-26 续：审查修复与通知中心（已完成 ✅）
+
+- 审查发现并修复：备注未变化时 MySQL 误报 404；删除分类遗留孤儿关注；举报并发处置重复通知（行锁+`status=pending` 条件更新）；桌面分类树星标未接线；游客仍显示关注/订阅按钮；举报结果通知无用户入口（新增 `/my-notifications` 并四语本地化）。
+- 通知内容改为稳定动作码（hide/delete/reject/resolve），前端按 type 本地化；删除举报时清理关联通知。
+- 验证：`verify_follow_note_notify.py` 14/14；新增移动端 `verify_mobile.py` 22/22（375×812，7 个页面无横向溢出、触控目标≥40）；回归 pages 37/37、i18n 8/8、admin 28/28。

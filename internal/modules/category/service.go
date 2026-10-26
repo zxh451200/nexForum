@@ -147,6 +147,9 @@ func (s *Service) Delete(ctx context.Context, ids []idgen.ID) error {
 		if err := tx.Exec("DELETE FROM biz_subscription WHERE target_type = ? AND target_id IN ?", "category", raw).Error; err != nil {
 			return err
 		}
+		if err := tx.Exec("DELETE FROM biz_follow WHERE target_type = ? AND target_id IN ?", "category", raw).Error; err != nil {
+			return err
+		}
 		return tx.Where("id IN ?", raw).Delete(&Category{}).Error
 	})
 }
