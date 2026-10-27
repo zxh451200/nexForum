@@ -27,6 +27,7 @@ FILES = [
     ("RELEASE_NOTES_v1.0.0.md", "docs/RELEASE_NOTES_v1.0.0.md"),
     ("RELEASE_CHECKLIST_v1.0.0.md", "docs/RELEASE_CHECKLIST_v1.0.0.md"),
     ("OPS_RUNBOOK.md", "docs/OPS_RUNBOOK.md"),
+    ("PRODUCTION_DEPLOYMENT.md", "docs/PRODUCTION_DEPLOYMENT.md"),
     ("FINAL_ACCEPTANCE_REPORT.md", "docs/FINAL_ACCEPTANCE_REPORT.md"),
     ("AGENTS.md", "docs/AGENTS.md"),
     ("api/openapi/openapi.yaml", "api/openapi.yaml"),
