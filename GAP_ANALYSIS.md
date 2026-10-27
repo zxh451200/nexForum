@@ -819,3 +819,11 @@ Embedding 向量召回仍是未来优化项（LIKE→向量替换即可，接口
 - 发现并修复：`/my-notifications`、`/review-queue` 只有前端 `route.menu`，未写 `sys_menu`，登录后侧栏不出现；已在 notification/report 模块 Seed 中补齐（后者带 `report:list` 权限）。
 - 本地演示数据清理：按 E2E/DBG 前缀删除 14 个举报、20 个主题、11 个分类、13 个测试用户（API 级联），清理脚本 `data/e2e/cleanup_e2e_data.py`。
 - 回归：pages 37/37（含新菜单断言）、移动端 25/25、i18n 8/8、admin 28/28。
+
+
+### 2026-10-27 续：Windows 脚本与 MySQL 链路（已完成 ✅）
+
+- 新增 `scripts/*.cmd + *.ps1`：初始化、启动、停止、恢复出厂；双击可用、Y/N 确认、`-DryRun/-Yes/-NoPause` 自动化开关；随包发布。
+- 新增 `tools/dbadmin`（PG/MySQL 列库/删库）并打入交付包；reset 默认只删当前 config 指向的库，其它 `nexforum*` 仅列出（`-AllNexforum` 才删）。
+- 真实 MySQL 8 验证时发现 047_digest 迁移 `sent_onDATE` 语法错误，已修复 mysql/mariadb 两份；随后 MySQL「init→start→login→reset」全链路通过，重启后 PG 链路不受影响。
+- 交付包补齐 migrations/、plugins/、config/locales/、scripts/、dbadmin，并实测“解压→初始化→启动→/healthz→停止”。

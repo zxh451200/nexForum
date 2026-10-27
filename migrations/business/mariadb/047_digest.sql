@@ -3,7 +3,7 @@ CREATE TABLE biz_digest_log (
   id BIGINT NOT NULL,
   tenant_id BIGINT NOT NULL,
   user_id BIGINT NOT NULL,
-  sent_onDATE NOT NULL,
+  sent_on DATE NOT NULL,
   items INT NOT NULL DEFAULT 0,
   created_at DATETIME(3) NOT NULL,
   updated_at DATETIME(3) NOT NULL,

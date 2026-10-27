@@ -68,6 +68,8 @@ $paths = @(
     "data\logs",
     "data\tokens",
     "data\cache",
+    "data\run",
+    "logs",
     "init.yaml"
 )
 $fileTargets = @()

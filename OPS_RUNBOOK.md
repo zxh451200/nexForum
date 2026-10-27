@@ -389,7 +389,7 @@ python pack-release.py
 ```
 
 - 内容（272 个文件 / 约 39.7 MB）：Win/Linux 二进制 + `nexforum-dbadmin`、`migrations/`、`plugins/`、`config/default.yaml` 与 `config/locales/`、`scripts/`（Windows 双击脚本）、README/LICENSE、发布说明/检查单/运维手册/验收报告/ADR、OpenAPI、`.env.example`，以及包内 `SHA256SUMS`。
-- 当前包：`dist/nexforum-v1.0.0-2026-10-27.zip`，sha256 `983dd5e2…`。
+- 当前包：`dist/nexforum-v1.0.0-2026-10-27.zip`，sha256 `066c66f2…`。
 - 不含：`config/config.yaml`（本地凭据）、`data/`、源码与 node_modules。
 - 校验：`unzip -l <zip>` 看清单；`sha256sum <zip>` 与发布记录比对；解包后在包内目录执行 `sha256sum -c SHA256SUMS`。
 

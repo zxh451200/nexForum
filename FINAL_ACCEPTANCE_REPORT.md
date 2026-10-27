@@ -86,4 +86,4 @@
 - `bin/nexforum-server-linux-amd64`（Linux 静态）
 - 哈希见 `RELEASE_NOTES_v1.0.0.md` 与 `RELEASE_CHECKLIST_v1.0.0.md`。
 - 全量回归报告：`TEST_REPORT_2026-10-26.md`（188 断言 + OIDC + AI 评测 6/6）
-- 交付包：`dist/nexforum-v1.0.0-2026-10-27.zip`（272 文件 / 39.7 MB / sha256 `983dd5e2…`），含 `migrations/`、Windows 一键脚本（初始化/启动/停止/重置）、`nexforum-dbadmin`、`SHA256SUMS`，不含本地密钥与 `data/`；已实测“解压→初始化→启动→健康检查→停止”。
+- 交付包：`dist/nexforum-v1.0.0-2026-10-27.zip`（272 文件 / 39.7 MB / sha256 `066c66f2…`），含 `migrations/`、Windows 一键脚本（初始化/启动/停止/重置）、`nexforum-dbadmin`、`SHA256SUMS`，不含本地密钥与 `data/`；已实测“解压→初始化→启动→健康检查→停止”；MySQL 8 另行验证 init→start→login→reset 全链路。
