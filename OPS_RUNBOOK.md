@@ -389,7 +389,7 @@ python pack-release.py
 ```
 
 - 内容（272 个文件 / 约 39.7 MB）：Win/Linux 二进制 + `nexforum-dbadmin`、`migrations/`、`plugins/`、`config/default.yaml` 与 `config/locales/`、`scripts/`（Windows 双击脚本）、README/LICENSE、发布说明/检查单/运维手册/验收报告/ADR、OpenAPI、`.env.example`，以及包内 `SHA256SUMS`。
-- 当前包：`dist/nexforum-v1.0.0-2026-10-27.zip`，sha256 `56384c18…`。
+- 当前包：`dist/nexforum-v1.0.0-2026-10-27.zip`，sha256 `983dd5e2…`。
 - 不含：`config/config.yaml`（本地凭据）、`data/`、源码与 node_modules。
 - 校验：`unzip -l <zip>` 看清单；`sha256sum <zip>` 与发布记录比对；解包后在包内目录执行 `sha256sum -c SHA256SUMS`。
 
@@ -410,4 +410,5 @@ python pack-release.py
 - `reset` 默认只删 `config/config.yaml` 指向的库；同实例的其它 `nexforum*` 库只列出、不删除，需加 `-AllNexforum`。
 - 端口取自 `config/config.yaml` 的 `server.port`（未设置时用 `default.yaml` 的 8080）；启动前会检测端口是否被其它程序占用。
 - 脚本支持 `-DryRun`（只列清单/状态）与 `-NoPause`（自动化），例如：
-  `powershell -ExecutionPolicy Bypass -File scriptseset-nexforum.ps1 -DryRun`
+  `powershell -ExecutionPolicy Bypass -File scripts
+eset-nexforum.ps1 -DryRun`

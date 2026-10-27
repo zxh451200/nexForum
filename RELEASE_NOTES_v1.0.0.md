@@ -33,7 +33,7 @@
 - 投票：单选/多选、截止时间、改票/撤票、作者/超管创建
 - 订阅：主题/分类订阅，站内通知 + 邮件（偏好开关）
 - 全量回归封板：12 个套件 + OIDC + AI 评测全部通过（188 项断言），报告见 `TEST_REPORT_2026-10-26.md`；修复插件市场移动端下拉触控高度
-- 交付包：`python pack-release.py` 生成 `dist/nexforum-v1.0.0-2026-10-26.zip`（272 文件 / 39.7 MB，sha256 `56384c18…`，含 migrations/、Windows 双击脚本、dbadmin；不含本地密钥与 data/）
+- 交付包：`python pack-release.py` 生成 `dist/nexforum-v1.0.0-2026-10-26.zip`（272 文件 / 39.7 MB，sha256 `983dd5e2…`，含 migrations/、Windows 双击脚本、dbadmin；不含本地密钥与 data/）
 - 侧栏菜单：「我的通知」与「审核队列」已种入数据库菜单（前者所有登录用户、后者需 report:list），不再只靠前端路由元数据
 - 全新安装：空库 + `init --config` 非交互初始化 → 迁移/种子/管理员全部完成，登录后创建首个分类与主题、游客列表可见（验证后删库）
 - 通知中心：回复、提及、私信、订阅、申诉结果；邮件按偏好异步发送
@@ -111,7 +111,7 @@
 - GitHub OAuth：真实 OAuth App（callback `http://localhost:28080/login/oauth/github`）完成「授权 → code 换 token → 邮箱匹配本地账号 → 落 `/dashboard`」，`/auth/me` 返回 `github-e2e`；后端经 `HTTPS_PROXY` 访问 github.com
 - 安全修复：公开搜索的**回复**结果原先只按 status 过滤，私有分类下主题的回复可被匿名搜到；现按「公开分类 + 已发布主题 + 非组织主题」过滤（与主题分支一致）。真实数据验证：私有回复 total=0、公开回复 total=1
 - 全量回归封板：12 个套件 + OIDC + AI 评测全部通过（188 项断言），报告见 `TEST_REPORT_2026-10-26.md`；修复插件市场移动端下拉触控高度
-- 交付包：`python pack-release.py` 生成 `dist/nexforum-v1.0.0-2026-10-26.zip`（272 文件 / 39.7 MB，sha256 `56384c18…`，含 migrations/、Windows 双击脚本、dbadmin；不含本地密钥与 data/）
+- 交付包：`python pack-release.py` 生成 `dist/nexforum-v1.0.0-2026-10-26.zip`（272 文件 / 39.7 MB，sha256 `983dd5e2…`，含 migrations/、Windows 双击脚本、dbadmin；不含本地密钥与 data/）
 - 侧栏菜单：「我的通知」与「审核队列」已种入数据库菜单（前者所有登录用户、后者需 report:list），不再只靠前端路由元数据
 - 全新安装：空库 + `init --config` 非交互初始化 → 迁移/种子/管理员全部完成，登录后创建首个分类与主题、游客列表可见（验证后删库）
 - 通知中心：新增 `/my-notifications`（个人中心分组），展示回复/提及/私信/订阅/举报处理结果，支持未读计数、单条已读、全部已读与 SSE 实时刷新；举报结果按四语本地化
