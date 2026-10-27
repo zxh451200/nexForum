@@ -20,6 +20,8 @@ OUT = DIST / f"nexforum-v{VERSION}-{date.today().isoformat()}.zip"
 FILES = [
     ("bin/nexforum-server", "bin/nexforum-server-windows-amd64.exe"),
     ("bin/nexforum-server-linux-amd64", "bin/nexforum-server-linux-amd64"),
+    ("bin/nexforum-dbadmin.exe", "bin/nexforum-dbadmin.exe"),
+    ("bin/nexforum-dbadmin-linux-amd64", "bin/nexforum-dbadmin-linux-amd64"),
     ("README.md", "README.md"),
     ("LICENSE", "LICENSE"),
     ("RELEASE_NOTES_v1.0.0.md", "docs/RELEASE_NOTES_v1.0.0.md"),
@@ -32,7 +34,13 @@ FILES = [
     ("config/default.yaml", "config/default.yaml"),
     (".env.example", ".env.example"),
 ]
-DIRS = [("adr", "docs/adr")]
+DIRS = [
+    ("adr", "docs/adr"),
+    ("migrations", "migrations"),
+    ("config/locales", "config/locales"),
+    ("plugins", "plugins"),
+    ("scripts", "scripts"),
+]
 
 
 def sha256(path: Path) -> str:
